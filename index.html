@@ -2163,6 +2163,125 @@
   .start ol{margin:0;padding-left:1.15em;color:#c9c2d1;font-size:.93rem;line-height:1.8}
   .start-line{margin:16px 0 0;color:var(--muted);font-size:.85rem}
   .foot .mail{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--ink)}
+
+  /* ---- Video works (2026-12-17): thumbnail grid + full-screen player ---- */
+  #videos .vgroup{
+    display:flex;align-items:center;gap:12px;margin:clamp(30px,3.8vw,46px) 0 0;
+    font-family:var(--sans-mixed);font-weight:400;font-size:.78rem;
+    letter-spacing:.16em;text-transform:uppercase;color:var(--muted);
+  }
+  #videos .vgroup:first-of-type{margin-top:clamp(22px,2.8vw,34px)}
+  #videos .vgroup b{font-weight:400;color:var(--accent);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  #videos .vgroup::after{content:'';flex:1;height:1px;background:var(--line-soft)}
+  html[lang="zh"] #videos .vgroup{letter-spacing:.12em}
+  #videos .vgrid{margin-top:clamp(16px,2vw,22px);display:grid;gap:clamp(24px,2.8vw,36px) clamp(14px,1.8vw,24px);align-items:stretch}
+  #videos .vgrid.vert{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #videos .vgrid.film{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .vcard{display:flex;flex-direction:column;min-width:0}
+  .vshot{
+    position:relative;display:block;overflow:hidden;border:1px solid var(--line);
+    border-radius:4px;background:#15121c;aspect-ratio:16/9;
+  }
+  .vcard.vert .vshot{aspect-ratio:9/16}
+  .vshot img{width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+  .vshot:hover img{transform:scale(1.035)}
+  .vplay{
+    position:absolute;left:50%;top:50%;width:52px;height:52px;margin:-26px 0 0 -26px;
+    border-radius:50%;display:grid;place-items:center;
+    background:rgba(11,10,16,.55);border:1px solid rgba(255,255,255,.45);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+    transition:background .25s,border-color .25s,transform .25s;
+  }
+  .vplay::after{content:'';display:block;width:0;height:0;margin-left:3px;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #fff}
+  .vshot:hover .vplay,.vshot:focus-visible .vplay{background:var(--accent);border-color:var(--accent);transform:scale(1.06)}
+  .vcard.vert .vplay{width:44px;height:44px;margin:-22px 0 0 -22px}
+  .vdur{
+    position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:999px;
+    background:rgba(11,10,16,.74);color:#fff;font-size:.72rem;letter-spacing:.04em;
+    font-variant-numeric:tabular-nums;line-height:1.45;
+  }
+  .vproj{margin:13px 0 5px;color:var(--accent);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;line-height:1.5}
+  .vtitle{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:1.06rem;line-height:1.3;letter-spacing:.004em;color:var(--ink)}
+  html[lang="zh"] .vtitle{line-height:1.5}
+  .vcap{margin:0 0 12px;font-size:.9rem;line-height:1.58;color:#c9c2d1;text-wrap:pretty}
+  html[lang="zh"] .vcap{line-height:1.8}
+  .vcase{
+    margin-top:auto;align-self:flex-start;font-size:.82rem;color:var(--accent);
+    text-decoration:none;border-bottom:1px solid rgba(255,143,208,.35);padding-bottom:1px;
+  }
+  .vcase:hover{border-bottom-color:var(--accent)}
+  @media (max-width:860px){
+    #videos .vgrid.film{grid-template-columns:1fr}
+  }
+  @media (max-width:640px){
+    #videos .vgrid.vert{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .vtitle{font-size:.96rem}
+    .vcap{font-size:.86rem}
+  }
+
+  /* Player: one overlay, one video, swipe / scroll / arrow keys between clips. */
+  body.vlock{overflow:hidden}
+  .reel{
+    position:fixed;inset:0;z-index:90;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:clamp(44px,6vh,64px) 12px clamp(14px,2.4vh,26px);
+    background:rgba(6,5,10,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    opacity:0;visibility:hidden;transition:opacity .26s ease,visibility 0s linear .26s;
+  }
+  .reel.on{opacity:1;visibility:visible;transition:opacity .26s ease}
+  .reel-bar{position:absolute;left:0;right:0;top:0;height:52px;padding:0 clamp(12px,2.4vw,24px);display:flex;align-items:center;justify-content:space-between;z-index:3}
+  .reel-count{font-size:.78rem;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+  .reel-hint{
+    position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;white-space:nowrap;
+    font-size:.74rem;letter-spacing:.08em;color:var(--muted);text-align:center;pointer-events:none;
+  }
+  @media (max-width:600px){ .reel-hint{display:none} }
+  .reel-x,.reel-step,.reel-snd{
+    font:inherit;line-height:1;color:#fff;cursor:pointer;border-radius:50%;
+    background:rgba(22,19,30,.72);border:1px solid rgba(255,255,255,.24);
+    display:grid;place-items:center;transition:background .2s,border-color .2s,color .2s;
+  }
+  .reel-x{width:38px;height:38px;font-size:.92rem}
+  .reel-x:hover,.reel-step:hover,.reel-snd:hover{background:var(--accent);border-color:var(--accent);color:#0b0a10}
+  .reel-body{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.6vw,20px);width:100%;height:100%;min-height:0}
+  .reel-col{display:flex;flex-direction:column;align-items:stretch;min-width:0;width:min(94vw,1040px,122dvh)}
+  .reel-col.vert{width:min(94vw,420px,calc(min(68dvh,720px) * 9 / 16))}
+  .reel-col.vert .reel-text{font-size:.88rem}
+  .reel-frame{position:relative;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.6);cursor:pointer}
+  .reel-col.vert .reel-frame{aspect-ratio:9/16}
+  .reel-frame video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+  .reel-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.18);pointer-events:none}
+  .reel-prog i{display:block;height:100%;width:0;background:var(--accent)}
+  .reel-snd{position:absolute;right:10px;bottom:10px;width:38px;height:38px;background:rgba(11,10,16,.66)}
+  .reel-snd svg{width:18px;height:18px;display:block}
+  .reel-snd .sl{display:none}
+  .reel-snd.is-muted .wv{display:none}
+  .reel-snd.is-muted .sl{display:block}
+  .reel-paused{
+    position:absolute;left:50%;top:50%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;
+    background:rgba(11,10,16,.58);display:none;place-items:center;pointer-events:none;
+  }
+  .reel-paused::after{content:'';display:block;width:0;height:0;margin-left:5px;border-style:solid;border-width:10px 0 10px 17px;border-color:transparent transparent transparent #fff}
+  .reel-frame.paused .reel-paused{display:grid}
+  .reel-cap{padding:14px 2px 0}
+  html[lang="zh"] .reel-title{line-height:1.45}
+  .reel-meta{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 6px;color:var(--accent);font-size:.7rem;letter-spacing:.15em;text-transform:uppercase}
+  .reel-dur{color:var(--muted);letter-spacing:.06em;font-variant-numeric:tabular-nums}
+  .reel-title{margin:0 0 6px;font-family:var(--serif);font-weight:400;font-size:clamp(1.05rem,1.6vw,1.28rem);line-height:1.3;color:var(--ink)}
+  .reel-text{margin:0;font-size:.93rem;line-height:1.6;color:#c9c2d1;max-width:64ch}
+  .reel-link{display:inline-block;margin-top:12px;font-size:.86rem;color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(255,143,208,.4);padding-bottom:1px}
+  .reel-link:hover{border-bottom-color:var(--accent)}
+  .reel-steps{display:flex;flex-direction:column;gap:10px}
+  .reel-step{width:42px;height:42px;font-size:1rem}
+  @keyframes reelIn{from{opacity:.25;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .reel.swap .reel-col{animation:reelIn .3s cubic-bezier(.22,.8,.24,1)}
+  @media (max-width:720px){
+    .reel-step{display:none}
+    .reel{padding:48px 10px 12px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .reel,.reel.swap .reel-col{transition:none;animation:none}
+    .vshot img{transition:none}
+  }
 </style>
 </head>
 <body>
@@ -2173,6 +2292,7 @@
     <div class="sig">Lareesa Hu</div>
     <nav>
       <a href="#work" data-en="Work" data-zh="案例">Work</a>
+      <a href="#videos" data-en="Videos" data-zh="视频">Videos</a>
       <a href="#how" data-en="How I work" data-zh="工作方式">How I work</a>
       <a href="#ways" data-en="Work together" data-zh="合作方式">Work together</a>
       <a href="resume.html" data-en="Résumé" data-zh="简历">Résumé</a>
@@ -2214,6 +2334,157 @@
     </div>
     </div>
   </div>
+</div>
+
+<div class="wrap">
+  <section id="videos">
+    <p class="label" data-en="Video works" data-zh="视频作品">Video works</p>
+    <h2 data-en="Twelve videos I made, from a 14-second ad to a four-minute interview."
+        data-zh="我做的 12 支视频，从 14 秒的竖版广告，到 4 分多钟的访谈。">Twelve videos I made, from a 14-second ad to a four-minute interview.</h2>
+    <p class="section-intro"
+       data-en="Vertical ads for the feed, a studio showreel, and interview films for ELG, NeoLabCare, Xiersen and Pulse Instinct. Tap a thumbnail to open the player, then scroll or swipe for the next one. Where a project has a case study, the link sits under the video."
+       data-zh="有给信息流做的竖版广告，有工作室的宣传片，也有给 ELG、NeoLabCare、Xiersen 和 Pulse Instinct 拍的访谈片。点缩略图进入播放，滚动或滑动看下一支。项目有案例页的，链接就放在视频下面。">Vertical ads for the feed, a studio showreel, and interview films for ELG, NeoLabCare, Xiersen and Pulse Instinct. Tap a thumbnail to open the player, then scroll or swipe for the next one. Where a project has a case study, the link sits under the video.</p>
+
+    <h3 class="vgroup"><span data-en="Vertical ads" data-zh="竖版广告">Vertical ads</span><b>4</b></h3>
+    <div class="vgrid vert">
+      <article class="vcard vert">
+        <a class="vshot" href="videos/firefly-quiz-talking-head.mp4" data-v="firefly-quiz-talking-head" aria-label="Play: Find your match, in two minutes">
+          <img src="videos/thumbs/firefly-quiz-talking-head.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:16</span>
+        </a>
+        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
+        <h4 class="vtitle" data-en="Find your match, in two minutes" data-zh="两分钟，找到合适的咨询师">Find your match, in two minutes</h4>
+        <p class="vcap" data-en="A 16-second vertical ad for Firefly Global&#x27;s California mental-health matching quiz: the search, the provider cards, then the call to action." data-zh="给 Firefly Global 的加州心理健康匹配问卷做的 16 秒竖版广告：先说「怎么找」，再给医生卡片，最后落到行动按钮。">A 16-second vertical ad for Firefly Global's California mental-health matching quiz: the search, the provider cards, then the call to action.</p>
+        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
+      </article>
+      <article class="vcard vert">
+        <a class="vshot" href="videos/firefly-quiz-graphic.mp4" data-v="firefly-quiz-graphic" aria-label="Play: The same quiz, as motion graphics">
+          <img src="videos/thumbs/firefly-quiz-graphic.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:14</span>
+        </a>
+        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
+        <h4 class="vtitle" data-en="The same quiz, as motion graphics" data-zh="同一份问卷的图形版">The same quiz, as motion graphics</h4>
+        <p class="vcap" data-en="Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match." data-zh="14 秒，只有文字和界面：从哪儿开始、你在意什么、比一比细节、找到合适的人。">Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match.</p>
+        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
+      </article>
+      <article class="vcard vert">
+        <a class="vshot" href="videos/neolabcare-ceo.mp4" data-v="neolabcare-ceo" aria-label="Play: The CEO skit">
+          <img src="videos/thumbs/neolabcare-ceo.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:15</span>
+        </a>
+        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
+        <h4 class="vtitle" data-en="The CEO skit" data-zh="霸总篇">The CEO skit</h4>
+        <p class="vcap" data-en="A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in." data-zh="15 秒爽剧整活：霸总把精华液当成公司机密护着，最后一句点题——隔绝阳光和空气，锁住活性。">A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
+      </article>
+      <article class="vcard vert">
+        <a class="vshot" href="videos/neolabcare-tangmonk.mp4" data-v="neolabcare-tangmonk" aria-label="Play: The Tang Monk skit">
+          <img src="videos/thumbs/neolabcare-tangmonk.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:15</span>
+        </a>
+        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
+        <h4 class="vtitle" data-en="The Tang Monk skit" data-zh="吃唐僧肉篇">The Tang Monk skit</h4>
+        <p class="vcap" data-en="A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all." data-zh="15 秒《西游记》整活：妖精也想长生不老，片子的包袱是——保湿修护焕新，何必求唐僧。">A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
+      </article>
+    </div>
+
+    <h3 class="vgroup"><span data-en="Brand films and interviews" data-zh="品牌片与访谈">Brand films and interviews</span><b>8</b></h3>
+    <div class="vgrid film">
+      <article class="vcard">
+        <a class="vshot" href="videos/pulse-branding-showreel.mp4" data-v="pulse-branding-showreel" aria-label="Play: The studio showreel, sixty seconds">
+          <img src="videos/thumbs/pulse-branding-showreel.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">1:00</span>
+        </a>
+        <p class="vproj" data-en="Pulse Branding" data-zh="Pulse Branding">Pulse Branding</p>
+        <h4 class="vtitle" data-en="The studio showreel, sixty seconds" data-zh="工作室宣传片，60 秒">The studio showreel, sixty seconds</h4>
+        <p class="vcap" data-en="Sixty seconds across the studio&#x27;s work: TTELG, Special Slices, Westlake University, Pulse Instinct, with the line the studio works by." data-zh="60 秒串起工作室做过的项目：TTELG、非凡剪影、西湖大学、Pulse Instinct。">Sixty seconds across the studio's work: TTELG, Special Slices, Westlake University, Pulse Instinct, with the line the studio works by.</p>
+        <a class="vcase" href="https://pulse-branding.com/work.html" target="_blank" rel="noopener" data-en="See all Pulse Branding work ↗" data-zh="看 Pulse Branding 的全部作品 ↗">See all Pulse Branding work ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/neolabcare-intro.mp4" data-v="neolabcare-intro" aria-label="Play: NeoLabCare, freshly made">
+          <img src="videos/thumbs/neolabcare-intro.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">1:00</span>
+        </a>
+        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
+        <h4 class="vtitle" data-en="NeoLabCare, freshly made" data-zh="NeoLabCare：新鲜制作">NeoLabCare, freshly made</h4>
+        <p class="vcap" data-en="The one-minute brand film: a serum bottle in orbit, skin cells, cream, and the claim in two lines — freshly made, delivered at peak potency." data-zh="一分钟品牌片：悬在光里的精华瓶、皮肤细胞、乳霜，最后落在两句话——新鲜制作，活性峰值送达。">The one-minute brand film: a serum bottle in orbit, skin cells, cream, and the claim in two lines — freshly made, delivered at peak potency.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/pulse-instinct-intro.mp4" data-v="pulse-instinct-intro" aria-label="Play: Pulse Instinct, in 72 seconds">
+          <img src="videos/thumbs/pulse-instinct-intro.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">1:12</span>
+        </a>
+        <p class="vproj" data-en="Pulse Instinct" data-zh="Pulse Instinct">Pulse Instinct</p>
+        <h4 class="vtitle" data-en="Pulse Instinct, in 72 seconds" data-zh="72 秒看懂 Pulse Instinct">Pulse Instinct, in 72 seconds</h4>
+        <p class="vcap" data-en="The app film: time-limited choices that get past what people say they prefer, and return numbers instead of opinions." data-zh="产品介绍片：限时快速选择，绕过嘴上说的偏好，最后给出数字，不给观点。">The app film: time-limited choices that get past what people say they prefer, and return numbers instead of opinions.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/pulse-instinct.html" target="_blank" rel="noopener" data-en="Read the Pulse Instinct case ↗" data-zh="看 Pulse Instinct 案例 ↗">Read the Pulse Instinct case ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/xiersen-founder-intro.mp4" data-v="xiersen-founder-intro" aria-label="Play: Xiersen, from its founder">
+          <img src="videos/thumbs/xiersen-founder-intro.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">1:44</span>
+        </a>
+        <p class="vproj" data-en="Xiersen" data-zh="Xiersen">Xiersen</p>
+        <h4 class="vtitle" data-en="Xiersen, from its founder" data-zh="Xiersen 创始人访谈">Xiersen, from its founder</h4>
+        <p class="vcap" data-en="Xiersen&#x27;s founder tells the story in his own words, intercut with the Special Slices comic drawn for the same cause." data-zh="Xiersen 创始人在镜头前讲自己的故事，中间穿插《非凡剪影》为同一个议题画的漫画角色。">Xiersen's founder tells the story in his own words, intercut with the Special Slices comic drawn for the same cause.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/xiersen.html" target="_blank" rel="noopener" data-en="Read the Xiersen case ↗" data-zh="看 Xiersen 案例 ↗">Read the Xiersen case ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/elg-community.mp4" data-v="elg-community" aria-label="Play: We welcome, we support, we laugh">
+          <img src="videos/thumbs/elg-community.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:37</span>
+        </a>
+        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
+        <h4 class="vtitle" data-en="We welcome, we support, we laugh" data-zh="欢迎、支持、欢笑、庆祝">We welcome, we support, we laugh</h4>
+        <p class="vcap" data-en="Thirty-seven seconds of community life at ELG, one verb per scene, ending on #elgcommunity." data-zh="37 秒的 ELG 社区日常：欢迎、支持、欢笑、一起庆祝，最后落在 #学建社区。">Thirty-seven seconds of community life at ELG, one verb per scene, ending on #elgcommunity.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/elg-philosophy.mp4" data-v="elg-philosophy" aria-label="Play: Dr Shari Rosen explains the ELG approach">
+          <img src="videos/thumbs/elg-philosophy.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">4:18</span>
+        </a>
+        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
+        <h4 class="vtitle" data-en="Dr Shari Rosen explains the ELG approach" data-zh="Shari Rosen 博士讲 ELG 的做法">Dr Shari Rosen explains the ELG approach</h4>
+        <p class="vcap" data-en="ELG&#x27;s co-founder on neurodivergence, integrated teams, transactional support and the SCERTS framework — the thinking behind the school." data-zh="ELG 联合创始人 Shari Rosen 博士讲她的思路：神经多样性、整合团队、Transactional Support，还有 SCERTS 框架。">ELG's co-founder on neurodivergence, integrated teams, transactional support and the SCERTS framework — the thinking behind the school.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/elg-parents-of-wynzel.mp4" data-v="elg-parents-of-wynzel" aria-label="Play: Parents of Wynzel">
+          <img src="videos/thumbs/elg-parents-of-wynzel.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">2:30</span>
+        </a>
+        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
+        <h4 class="vtitle" data-en="Parents of Wynzel" data-zh="Wynzel 的爸爸妈妈">Parents of Wynzel</h4>
+        <p class="vcap" data-en="A mother and father at ELG, on what they would say to other families of children with special needs." data-zh="Wynzel 的爸爸妈妈，聊他们想对其他特殊家庭的妈妈们说的话。">A mother and father at ELG, on what they would say to other families of children with special needs.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
+      </article>
+      <article class="vcard">
+        <a class="vshot" href="videos/elg-supporting-parents.mp4" data-v="elg-supporting-parents" aria-label="Play: How do we support parents at ELG?">
+          <img src="videos/thumbs/elg-supporting-parents.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">2:49</span>
+        </a>
+        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
+        <h4 class="vtitle" data-en="How do we support parents at ELG?" data-zh="ELG 怎么支持家长？">How do we support parents at ELG?</h4>
+        <p class="vcap" data-en="Teachers, therapists and a parent answer the question in the title, from three different sides." data-zh="老师、治疗师和家长，从三个不同的角度回答标题里的问题。">Teachers, therapists and a parent answer the question in the title, from three different sides.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
+      </article>
+    </div>
+  </section>
 </div>
 
 <div class="wrap">
@@ -2741,5 +3012,236 @@
   });
 })();
 </script>
+
+<script>
+/* Video works player. The gallery cards are the only source of copy and paths:
+   each card's href is the mp4, its attributes are the captions in both languages,
+   so the player never holds a second copy of the text. */
+(function () {
+  var sec = document.getElementById('videos');
+  if (!sec) return;
+  var shots = [].slice.call(sec.querySelectorAll('.vshot'));
+  if (!shots.length) return;
+
+  var T = {
+    hint:     { en: 'Scroll, swipe or use \u2191 \u2193 for the next video', zh: '\u6eda\u52a8\u3001\u6ed1\u52a8\u6216\u6309 \u2191 \u2193 \u770b\u4e0b\u4e00\u652f' },
+    soundOff: { en: 'Turn sound on', zh: '\u6253\u5f00\u58f0\u97f3' },
+    soundOn:  { en: 'Turn sound off', zh: '\u9759\u97f3' },
+    close:    { en: 'Close video player', zh: '\u5173\u95ed\u64ad\u653e\u5668' },
+    prev:     { en: 'Previous video', zh: '\u4e0a\u4e00\u652f' },
+    next:     { en: 'Next video', zh: '\u4e0b\u4e00\u652f' }
+  };
+  function lang() { return document.documentElement.lang === 'zh' ? 'zh' : 'en'; }
+
+  function copy(el) {
+    if (!el) return { en: '', zh: '' };
+    var en = el.getAttribute('data-en') || el.textContent.trim();
+    return { en: en, zh: el.getAttribute('data-zh') || en };
+  }
+
+  var DATA = shots.map(function (a, i) {
+    a.setAttribute('data-i', String(i));
+    var card = a.parentNode, img = a.querySelector('img'), link = card.querySelector('.vcase');
+    return {
+      src: a.getAttribute('href'),
+      slug: a.getAttribute('data-v'),
+      thumb: img ? img.getAttribute('src') : '',
+      vert: card.classList.contains('vert'),
+      dur: (card.querySelector('.vdur') || { textContent: '' }).textContent,
+      proj: copy(card.querySelector('.vproj')),
+      title: copy(card.querySelector('.vtitle')),
+      cap: copy(card.querySelector('.vcap')),
+      link: link ? { href: link.getAttribute('href'), text: copy(link) } : null
+    };
+  });
+
+  var SVG = '<svg viewBox="0 0 24 24" aria-hidden="true">'
+    + '<path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/>'
+    + '<path class="wv" d="M16.2 8.6a4.8 4.8 0 0 1 0 6.8M18.8 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+    + '<path class="sl" d="M16.5 9.2l4.8 5.6M21.3 9.2l-4.8 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>'
+    + '</svg>';
+
+  var reel = document.createElement('div');
+  reel.className = 'reel';
+  reel.id = 'reel';
+  reel.setAttribute('role', 'dialog');
+  reel.setAttribute('aria-modal', 'true');
+  reel.innerHTML =
+    '<div class="reel-bar">' +
+      '<span class="reel-count" id="reelCount"></span>' +
+      '<p class="reel-hint" id="reelHint"></p>' +
+      '<button class="reel-x" id="reelX" type="button"><span aria-hidden="true">\u2715</span></button>' +
+    '</div>' +
+    '<div class="reel-body">' +
+      '<div class="reel-col">' +
+        '<div class="reel-frame" id="reelFrame">' +
+          '<video id="reelVideo" playsinline loop preload="auto"></video>' +
+          '<div class="reel-prog"><i id="reelProg"></i></div>' +
+          '<button class="reel-snd" id="reelSnd" type="button" aria-pressed="false">' + SVG + '</button>' +
+          '<div class="reel-paused" aria-hidden="true"></div>' +
+        '</div>' +
+        '<div class="reel-cap">' +
+          '<p class="reel-meta"><span class="reel-proj" id="reelProj"></span><span class="reel-dur" id="reelDur"></span></p>' +
+          '<p class="reel-title" id="reelTitle"></p>' +
+          '<p class="reel-text" id="reelText"></p>' +
+          '<a class="reel-link" id="reelLink" target="_blank" rel="noopener"></a>' +
+        '</div>' +
+      '</div>' +
+      '<div class="reel-steps">' +
+        '<button class="reel-step" id="reelUp" type="button"><span aria-hidden="true">\u2191</span></button>' +
+        '<button class="reel-step" id="reelDn" type="button"><span aria-hidden="true">\u2193</span></button>' +
+      '</div>' +
+    '</div>';
+  document.body.appendChild(reel);
+
+  function $(id) { return document.getElementById(id); }
+  var vid = $('reelVideo'), frame = $('reelFrame'), snd = $('reelSnd'), x = $('reelX'),
+      up = $('reelUp'), dn = $('reelDn'), prog = $('reelProg'), count = $('reelCount'),
+      proj = $('reelProj'), dur = $('reelDur'), ttl = $('reelTitle'), txt = $('reelText'),
+      lnk = $('reelLink'), hint = $('reelHint');
+
+  var idx = -1, sound = false, lastFocus = null, wheelAt = 0, switching = false;
+
+  function paint() {
+    var d = DATA[idx], l = lang();
+    reel.setAttribute('aria-label', d.title[l] || 'Video player');
+    x.setAttribute('aria-label', T.close[l]);
+    up.setAttribute('aria-label', T.prev[l]);
+    dn.setAttribute('aria-label', T.next[l]);
+    hint.textContent = T.hint[l];
+    snd.setAttribute('aria-label', sound ? T.soundOn[l] : T.soundOff[l]);
+    proj.textContent = d.proj[l];
+    dur.textContent = d.dur;
+    ttl.textContent = d.title[l];
+    txt.textContent = d.cap[l];
+    if (d.link) { lnk.href = d.link.href; lnk.textContent = d.link.text[l]; lnk.hidden = false; }
+    else { lnk.hidden = true; }
+  }
+
+  function play() {
+    var p = vid.play();
+    if (p && p.catch) p.catch(function () {
+      /* autoplay with sound was refused: drop to muted and try again */
+      if (!vid.muted) { vid.muted = true; snd.classList.add('is-muted'); snd.setAttribute('aria-pressed', 'false'); p2(); }
+    });
+  }
+  function p2() { var q = vid.play(); if (q && q.catch) q.catch(function () {}); }
+
+  function show(i, animate) {
+    idx = (i + DATA.length) % DATA.length;
+    switching = true;
+    var d = DATA[idx];
+    frame.parentNode.classList.toggle('vert', !!d.vert);
+    frame.classList.remove('paused');
+    vid.pause();
+    vid.muted = !sound;
+    snd.classList.toggle('is-muted', !sound);
+    snd.setAttribute('aria-pressed', sound ? 'true' : 'false');
+    vid.poster = d.thumb;
+    vid.src = d.src;
+    prog.style.width = '0';
+    play();
+    count.textContent = (idx + 1) + ' / ' + DATA.length;
+    paint();
+    if (animate) { reel.classList.remove('swap'); void reel.offsetWidth; reel.classList.add('swap'); }
+    try { history.replaceState(null, '', '#video-' + d.slug); } catch (err) {}
+  }
+
+  function open(i) {
+    if (!reel.classList.contains('on')) lastFocus = document.activeElement;
+    reel.classList.add('on');
+    document.body.classList.add('vlock');
+    document.documentElement.style.overflow = 'hidden';
+    show(i, false);
+    setTimeout(function () { x.focus(); }, 30);
+  }
+  function close() {
+    reel.classList.remove('on');
+    document.body.classList.remove('vlock');
+    document.documentElement.style.overflow = '';
+    vid.pause();
+    vid.removeAttribute('src');
+    vid.load();
+    try { history.replaceState(null, '', location.pathname + location.search); } catch (err) {}
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+  function step(n) { show(idx + n, true); }
+  function setSound(v) {
+    sound = v;
+    vid.muted = !sound;
+    snd.classList.toggle('is-muted', !sound);
+    snd.setAttribute('aria-pressed', sound ? 'true' : 'false');
+    paint();
+  }
+
+  sec.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a.vshot') : null;
+    if (!a || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button) return;
+    ev.preventDefault();
+    open(parseInt(a.getAttribute('data-i'), 10) || 0);
+  });
+
+  x.addEventListener('click', close);
+  up.addEventListener('click', function () { step(-1); });
+  dn.addEventListener('click', function () { step(1); });
+  snd.addEventListener('click', function (ev) { ev.stopPropagation(); setSound(!sound); });
+  frame.addEventListener('click', function () {
+    if (vid.paused) p2(); else vid.pause();
+  });
+  reel.addEventListener('click', function (ev) {
+    if (ev.target === reel || ev.target.classList.contains('reel-body')) close();
+  });
+
+  vid.addEventListener('playing', function () { switching = false; frame.classList.remove('paused'); });
+  vid.addEventListener('pause', function () {
+    /* only a visitor-paused clip gets the play glyph; a switch does not */
+    if (!switching && reel.classList.contains('on') && idx >= 0) frame.classList.add('paused');
+  });
+  vid.addEventListener('timeupdate', function () {
+    if (vid.duration && isFinite(vid.duration)) prog.style.width = (vid.currentTime / vid.duration * 100).toFixed(2) + '%';
+  });
+
+  reel.addEventListener('wheel', function (ev) {
+    if (Math.abs(ev.deltaY) < 20) return;
+    ev.preventDefault();
+    var now = Date.now();
+    if (now < wheelAt) return;
+    wheelAt = now + 650;
+    step(ev.deltaY > 0 ? 1 : -1);
+  }, { passive: false });
+
+  var ty = null, tx = null;
+  reel.addEventListener('touchstart', function (ev) { ty = ev.touches[0].clientY; tx = ev.touches[0].clientX; }, { passive: true });
+  reel.addEventListener('touchend', function (ev) {
+    if (ty === null) return;
+    var dy = ev.changedTouches[0].clientY - ty, dx = ev.changedTouches[0].clientX - tx;
+    ty = null;
+    if (Math.abs(dy) > 48 && Math.abs(dy) > Math.abs(dx)) step(dy < 0 ? 1 : -1);
+  }, { passive: true });
+
+  document.addEventListener('keydown', function (ev) {
+    if (!reel.classList.contains('on')) return;
+    if (ev.key === 'Escape') { close(); }
+    else if (ev.key === 'ArrowDown' || ev.key === 'PageDown') { ev.preventDefault(); step(1); }
+    else if (ev.key === 'ArrowUp' || ev.key === 'PageUp') { ev.preventDefault(); step(-1); }
+    else if (ev.key === ' ' || ev.key === 'k') { ev.preventDefault(); if (vid.paused) p2(); else vid.pause(); }
+    else if (ev.key === 'm' || ev.key === 'M') { setSound(!sound); }
+  });
+
+  if (window.MutationObserver) {
+    new MutationObserver(function () { if (idx >= 0) paint(); })
+      .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  }
+
+  /* #video-<slug> opens straight into the player (shareable link) */
+  var m = (location.hash || '').match(/^#video-(.+)$/);
+  if (m) {
+    for (var i = 0; i < DATA.length; i++) {
+      if (DATA[i].slug === m[1]) { open(i); break; }
+    }
+  }
+})();
+</script>
+
 </body>
 </html>
