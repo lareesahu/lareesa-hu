@@ -2282,6 +2282,61 @@
     .reel,.reel.swap .reel-col{transition:none;animation:none}
     .vshot img{transition:none}
   }
+
+  /* ---- Capability strip, spec rows and engagement options (2026-09-24) ---- */
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin:clamp(20px,2.6vw,28px) 0 0}
+  .btn{
+    display:inline-block;font-size:.85rem;letter-spacing:.04em;text-decoration:none;
+    padding:12px 20px;border:1px solid var(--line);border-radius:999px;color:var(--ink);
+    transition:border-color .25s,color .25s,background .25s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+
+  .strip{padding:clamp(22px,3vw,30px) 0 clamp(26px,3.4vw,34px);border-top:1px solid var(--line-soft)}
+  .strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+  .strip li{
+    font-size:.82rem;letter-spacing:.04em;color:#dcd6e2;
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+  }
+  .strip .fact{margin:16px 0 0;color:var(--muted);font-size:.88rem}
+
+  .label.sub{margin-top:clamp(44px,5vw,64px)}
+  .card .one{margin:0 0 14px;font-size:.95rem;color:#dcd6e2}
+  .card .spec{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 14px}
+  .card .spec dt{
+    margin:0;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--accent);padding-top:.35em;
+  }
+  .card .spec dd{margin:0;font-size:.88rem;line-height:1.6;color:#c9c2d1}
+  .card .spec .proof a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
+  .card .spec .proof a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .card .proof-zh{display:none}
+  .grid.more{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--gap)}
+  .card.compact .spec{grid-template-columns:1fr;gap:2px}
+  .card.compact .spec dt{padding-top:.6em}
+
+  #how .rows,#ways .options{margin-top:clamp(26px,3.4vw,40px);display:grid;gap:var(--gap);
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+  #how .row{border-top:1px solid var(--line);padding-top:16px}
+  #how .row h4{margin:0 0 8px;font-family:var(--sans-mixed);font-size:.95rem;letter-spacing:.02em}
+  #how .row p{margin:0;font-size:.92rem;color:#c9c2d1}
+  .section-intro.tight{margin-top:clamp(24px,3vw,34px)}
+
+  #ways .option{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;
+    padding:clamp(18px,2.2vw,24px);background:rgba(255,255,255,.015)}
+  .opt-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
+  .opt-head h3{margin:0;font-family:var(--sans-mixed);font-size:1rem;font-weight:600}
+  .opt-len{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+  #ways .option p{margin:12px 0 0;font-size:.92rem;color:#c9c2d1}
+  #ways .opt-need{margin-top:auto;padding-top:14px;color:var(--muted);font-size:.85rem}
+  #ways .opt-need span:first-child{color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
+  .start{margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line);padding-top:clamp(22px,3vw,30px)}
+  .start h4{margin:0 0 12px;font-family:var(--sans-mixed);font-size:1rem}
+  .start ol{margin:0;padding-left:1.15em;color:#c9c2d1;font-size:.93rem;line-height:1.8}
+  .start-line{margin:16px 0 0;color:var(--muted);font-size:.85rem}
+  .foot .mail{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--ink)}
 </style>
 </head>
 <body>
@@ -2292,7 +2347,6 @@
     <div class="sig">Lareesa Hu</div>
     <nav>
       <a href="#work" data-en="Work" data-zh="案例">Work</a>
-      <a href="#videos" data-en="Videos" data-zh="视频">Videos</a>
       <a href="#how" data-en="How I work" data-zh="工作方式">How I work</a>
       <a href="#ways" data-en="Work together" data-zh="合作方式">Work together</a>
       <a href="resume.html" data-en="Résumé" data-zh="简历">Résumé</a>
@@ -2334,157 +2388,6 @@
     </div>
     </div>
   </div>
-</div>
-
-<div class="wrap">
-  <section id="videos">
-    <p class="label" data-en="Video works" data-zh="视频作品">Video works</p>
-    <h2 data-en="Twelve videos I made, from a 14-second ad to a four-minute interview."
-        data-zh="我做的 12 支视频，从 14 秒的竖版广告，到 4 分多钟的访谈。">Twelve videos I made, from a 14-second ad to a four-minute interview.</h2>
-    <p class="section-intro"
-       data-en="Vertical ads for the feed, a studio showreel, and interview films for ELG, NeoLabCare, Xiersen and Pulse Instinct. Tap a thumbnail to open the player, then scroll or swipe for the next one. Where a project has a case study, the link sits under the video."
-       data-zh="有给信息流做的竖版广告，有工作室的宣传片，也有给 ELG、NeoLabCare、Xiersen 和 Pulse Instinct 拍的访谈片。点缩略图进入播放，滚动或滑动看下一支。项目有案例页的，链接就放在视频下面。">Vertical ads for the feed, a studio showreel, and interview films for ELG, NeoLabCare, Xiersen and Pulse Instinct. Tap a thumbnail to open the player, then scroll or swipe for the next one. Where a project has a case study, the link sits under the video.</p>
-
-    <h3 class="vgroup"><span data-en="Vertical ads" data-zh="竖版广告">Vertical ads</span><b>4</b></h3>
-    <div class="vgrid vert">
-      <article class="vcard vert">
-        <a class="vshot" href="videos/firefly-quiz-talking-head.mp4" data-v="firefly-quiz-talking-head" aria-label="Play: Find your match, in two minutes">
-          <img src="videos/thumbs/firefly-quiz-talking-head.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:16</span>
-        </a>
-        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
-        <h4 class="vtitle" data-en="Find your match, in two minutes" data-zh="两分钟，找到合适的咨询师">Find your match, in two minutes</h4>
-        <p class="vcap" data-en="A 16-second vertical ad for Firefly Global&#x27;s California mental-health matching quiz: the search, the provider cards, then the call to action." data-zh="给 Firefly Global 的加州心理健康匹配问卷做的 16 秒竖版广告：先说「怎么找」，再给医生卡片，最后落到行动按钮。">A 16-second vertical ad for Firefly Global's California mental-health matching quiz: the search, the provider cards, then the call to action.</p>
-        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
-      </article>
-      <article class="vcard vert">
-        <a class="vshot" href="videos/firefly-quiz-graphic.mp4" data-v="firefly-quiz-graphic" aria-label="Play: The same quiz, as motion graphics">
-          <img src="videos/thumbs/firefly-quiz-graphic.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:14</span>
-        </a>
-        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
-        <h4 class="vtitle" data-en="The same quiz, as motion graphics" data-zh="同一份问卷的图形版">The same quiz, as motion graphics</h4>
-        <p class="vcap" data-en="Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match." data-zh="14 秒，只有文字和界面：从哪儿开始、你在意什么、比一比细节、找到合适的人。">Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match.</p>
-        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
-      </article>
-      <article class="vcard vert">
-        <a class="vshot" href="videos/neolabcare-ceo.mp4" data-v="neolabcare-ceo" aria-label="Play: The CEO skit">
-          <img src="videos/thumbs/neolabcare-ceo.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:15</span>
-        </a>
-        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
-        <h4 class="vtitle" data-en="The CEO skit" data-zh="霸总篇">The CEO skit</h4>
-        <p class="vcap" data-en="A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in." data-zh="15 秒爽剧整活：霸总把精华液当成公司机密护着，最后一句点题——隔绝阳光和空气，锁住活性。">A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
-      </article>
-      <article class="vcard vert">
-        <a class="vshot" href="videos/neolabcare-tangmonk.mp4" data-v="neolabcare-tangmonk" aria-label="Play: The Tang Monk skit">
-          <img src="videos/thumbs/neolabcare-tangmonk.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:15</span>
-        </a>
-        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
-        <h4 class="vtitle" data-en="The Tang Monk skit" data-zh="吃唐僧肉篇">The Tang Monk skit</h4>
-        <p class="vcap" data-en="A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all." data-zh="15 秒《西游记》整活：妖精也想长生不老，片子的包袱是——保湿修护焕新，何必求唐僧。">A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
-      </article>
-    </div>
-
-    <h3 class="vgroup"><span data-en="Brand films and interviews" data-zh="品牌片与访谈">Brand films and interviews</span><b>8</b></h3>
-    <div class="vgrid film">
-      <article class="vcard">
-        <a class="vshot" href="videos/pulse-branding-showreel.mp4" data-v="pulse-branding-showreel" aria-label="Play: The studio showreel, sixty seconds">
-          <img src="videos/thumbs/pulse-branding-showreel.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">1:00</span>
-        </a>
-        <p class="vproj" data-en="Pulse Branding" data-zh="Pulse Branding">Pulse Branding</p>
-        <h4 class="vtitle" data-en="The studio showreel, sixty seconds" data-zh="工作室宣传片，60 秒">The studio showreel, sixty seconds</h4>
-        <p class="vcap" data-en="Sixty seconds across the studio&#x27;s work: TTELG, Special Slices, Westlake University, Pulse Instinct, with the line the studio works by." data-zh="60 秒串起工作室做过的项目：TTELG、非凡剪影、西湖大学、Pulse Instinct。">Sixty seconds across the studio's work: TTELG, Special Slices, Westlake University, Pulse Instinct, with the line the studio works by.</p>
-        <a class="vcase" href="https://pulse-branding.com/work.html" target="_blank" rel="noopener" data-en="See all Pulse Branding work ↗" data-zh="看 Pulse Branding 的全部作品 ↗">See all Pulse Branding work ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/neolabcare-intro.mp4" data-v="neolabcare-intro" aria-label="Play: NeoLabCare, freshly made">
-          <img src="videos/thumbs/neolabcare-intro.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">1:00</span>
-        </a>
-        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
-        <h4 class="vtitle" data-en="NeoLabCare, freshly made" data-zh="NeoLabCare：新鲜制作">NeoLabCare, freshly made</h4>
-        <p class="vcap" data-en="The one-minute brand film: a serum bottle in orbit, skin cells, cream, and the claim in two lines — freshly made, delivered at peak potency." data-zh="一分钟品牌片：悬在光里的精华瓶、皮肤细胞、乳霜，最后落在两句话——新鲜制作，活性峰值送达。">The one-minute brand film: a serum bottle in orbit, skin cells, cream, and the claim in two lines — freshly made, delivered at peak potency.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/pulse-instinct-intro.mp4" data-v="pulse-instinct-intro" aria-label="Play: Pulse Instinct, in 72 seconds">
-          <img src="videos/thumbs/pulse-instinct-intro.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">1:12</span>
-        </a>
-        <p class="vproj" data-en="Pulse Instinct" data-zh="Pulse Instinct">Pulse Instinct</p>
-        <h4 class="vtitle" data-en="Pulse Instinct, in 72 seconds" data-zh="72 秒看懂 Pulse Instinct">Pulse Instinct, in 72 seconds</h4>
-        <p class="vcap" data-en="The app film: time-limited choices that get past what people say they prefer, and return numbers instead of opinions." data-zh="产品介绍片：限时快速选择，绕过嘴上说的偏好，最后给出数字，不给观点。">The app film: time-limited choices that get past what people say they prefer, and return numbers instead of opinions.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/pulse-instinct.html" target="_blank" rel="noopener" data-en="Read the Pulse Instinct case ↗" data-zh="看 Pulse Instinct 案例 ↗">Read the Pulse Instinct case ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/xiersen-founder-intro.mp4" data-v="xiersen-founder-intro" aria-label="Play: Xiersen, from its founder">
-          <img src="videos/thumbs/xiersen-founder-intro.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">1:44</span>
-        </a>
-        <p class="vproj" data-en="Xiersen" data-zh="Xiersen">Xiersen</p>
-        <h4 class="vtitle" data-en="Xiersen, from its founder" data-zh="Xiersen 创始人访谈">Xiersen, from its founder</h4>
-        <p class="vcap" data-en="Xiersen&#x27;s founder tells the story in his own words, intercut with the Special Slices comic drawn for the same cause." data-zh="Xiersen 创始人在镜头前讲自己的故事，中间穿插《非凡剪影》为同一个议题画的漫画角色。">Xiersen's founder tells the story in his own words, intercut with the Special Slices comic drawn for the same cause.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/xiersen.html" target="_blank" rel="noopener" data-en="Read the Xiersen case ↗" data-zh="看 Xiersen 案例 ↗">Read the Xiersen case ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/elg-community.mp4" data-v="elg-community" aria-label="Play: We welcome, we support, we laugh">
-          <img src="videos/thumbs/elg-community.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:37</span>
-        </a>
-        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
-        <h4 class="vtitle" data-en="We welcome, we support, we laugh" data-zh="欢迎、支持、欢笑、庆祝">We welcome, we support, we laugh</h4>
-        <p class="vcap" data-en="Thirty-seven seconds of community life at ELG, one verb per scene, ending on #elgcommunity." data-zh="37 秒的 ELG 社区日常：欢迎、支持、欢笑、一起庆祝，最后落在 #学建社区。">Thirty-seven seconds of community life at ELG, one verb per scene, ending on #elgcommunity.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/elg-philosophy.mp4" data-v="elg-philosophy" aria-label="Play: Dr Shari Rosen explains the ELG approach">
-          <img src="videos/thumbs/elg-philosophy.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">4:18</span>
-        </a>
-        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
-        <h4 class="vtitle" data-en="Dr Shari Rosen explains the ELG approach" data-zh="Shari Rosen 博士讲 ELG 的做法">Dr Shari Rosen explains the ELG approach</h4>
-        <p class="vcap" data-en="ELG&#x27;s co-founder on neurodivergence, integrated teams, transactional support and the SCERTS framework — the thinking behind the school." data-zh="ELG 联合创始人 Shari Rosen 博士讲她的思路：神经多样性、整合团队、Transactional Support，还有 SCERTS 框架。">ELG's co-founder on neurodivergence, integrated teams, transactional support and the SCERTS framework — the thinking behind the school.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/elg-parents-of-wynzel.mp4" data-v="elg-parents-of-wynzel" aria-label="Play: Parents of Wynzel">
-          <img src="videos/thumbs/elg-parents-of-wynzel.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">2:30</span>
-        </a>
-        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
-        <h4 class="vtitle" data-en="Parents of Wynzel" data-zh="Wynzel 的爸爸妈妈">Parents of Wynzel</h4>
-        <p class="vcap" data-en="A mother and father at ELG, on what they would say to other families of children with special needs." data-zh="Wynzel 的爸爸妈妈，聊他们想对其他特殊家庭的妈妈们说的话。">A mother and father at ELG, on what they would say to other families of children with special needs.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
-      </article>
-      <article class="vcard">
-        <a class="vshot" href="videos/elg-supporting-parents.mp4" data-v="elg-supporting-parents" aria-label="Play: How do we support parents at ELG?">
-          <img src="videos/thumbs/elg-supporting-parents.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">2:49</span>
-        </a>
-        <p class="vproj" data-en="ELG" data-zh="ELG">ELG</p>
-        <h4 class="vtitle" data-en="How do we support parents at ELG?" data-zh="ELG 怎么支持家长？">How do we support parents at ELG?</h4>
-        <p class="vcap" data-en="Teachers, therapists and a parent answer the question in the title, from three different sides." data-zh="老师、治疗师和家长，从三个不同的角度回答标题里的问题。">Teachers, therapists and a parent answer the question in the title, from three different sides.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
-      </article>
-    </div>
-  </section>
 </div>
 
 <div class="wrap">
