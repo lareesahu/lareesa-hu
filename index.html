@@ -370,11 +370,12 @@
   .card.compact .spec dt{padding-top:.6em}
   .card .proof-zh{display:none}
   .card.compact .spec dt{padding-top:.6em}</style>
+<link rel="stylesheet" href="assets/opener/opener.css">
 </head>
-<body>
+<body class="has-opener">
 <canvas class="ridges" id="bg" aria-hidden="true"></canvas>
 
-<div class="wrap">
+<div class="wrap site-nav">
   <header class="top">
     <div class="sig">Lareesa Hu</div>
     <nav>
@@ -390,13 +391,25 @@
     </nav>
   </header>
 </div>
-<hr class="rule">
 
 <main>
-<div class="wrap">
-  <div class="hero">
-    <div class="hero-grid">
-    <div class="hero-copy">
+<section class="opener" id="opener" data-opener aria-label="Intro sequence">
+  <div class="opener__pin">
+    <div class="opener__stage" aria-hidden="true">
+      <video class="opener__clip is-active" data-clip="0" data-dur="4.04"
+             src="assets/opener/01-gaze.mp4" poster="assets/opener/01-gaze.jpg"
+             muted playsinline preload="auto"></video>
+      <video class="opener__clip" data-clip="1" data-dur="5.04"
+             src="assets/opener/02-rise.mp4" poster="assets/opener/02-rise.jpg"
+             muted playsinline preload="auto"></video>
+      <video class="opener__clip" data-clip="2"
+             src="assets/opener/03-hand.mp4" poster="assets/opener/03-hand.jpg"
+             muted playsinline preload="auto"></video>
+      <div class="opener__shade opener__shade--intro"></div>
+      <div class="opener__shade opener__shade--finale"></div>
+    </div>
+
+    <div class="opener__copy hero-copy">
     <p class="kicker rise" data-en="Brand · Product · AI systems" data-zh="品牌 · 产品 · AI 系统">Brand · Product · AI systems</p>
     <h1 class="rise" data-en="I turn business problems&lt;br&gt;into things that ship."
         data-zh="把业务问题<span class='h1b'>做成能上线的产品</span><span class='svc'>策略-产品-品牌-设计-开发-增长</span>">I turn business problems<br>into things that ship.</h1>
@@ -419,9 +432,22 @@
       <a href="mailto:Lareesahu@gmail.com">Lareesahu@gmail.com</a>
     </div>
     </div>
+
+    <div class="opener__chrome" aria-hidden="true">
+      <div class="opener__rail"><i></i></div>
+      <span class="opener__hint"><span data-en="Scroll" data-zh="向下滚动">Scroll</span><i></i></span>
+    </div>
+
+    <div class="opener__curtain">
+      <p class="kicker" data-en="Now — the work" data-zh="接下来 · 看作品">Now — the work</p>
+      <h2 data-en="Now see what shipped." data-zh="现在，看看已经上线的东西。">Now see what shipped.</h2>
+      <div class="cta">
+        <a class="btn primary" href="#work" data-en="See the work" data-zh="看案例">See the work</a>
+        <a class="btn" href="#ways" data-en="Bring me a project" data-zh="找我做项目">Bring me a project</a>
+      </div>
     </div>
   </div>
-</div>
+</section>
 
 <div class="wrap">
   <section class="strip" aria-label="Capabilities">
@@ -921,5 +947,6 @@
   });
 })();
 </script>
+<script src="assets/opener/opener.js" defer></script>
 </body>
 </html>

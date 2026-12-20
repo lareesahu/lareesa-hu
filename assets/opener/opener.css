@@ -1,0 +1,170 @@
+/* ------------------------------------------------------------------
+   Opener sequence — scroll-scrubbed hero, the way will-swan-portfolio
+   does it: the stage pins, scroll drives the frames, and the last clip
+   plays once as the payoff before the page lets go.
+
+   Loaded after the inline <style> in index.html; scoped to .opener and
+   body.has-opener so nothing else on the page moves.
+   ------------------------------------------------------------------ */
+
+body.has-opener .site-nav{
+  position:absolute;inset:0 0 auto 0;z-index:50;
+}
+
+.opener{
+  --opener-dist:330svh;          /* scroll distance that scrubs clips 1 + 2 */
+  --gold:#f2c36b;
+  position:relative;z-index:2;
+  height:calc(100vh + var(--opener-dist));
+  height:calc(100svh + var(--opener-dist));
+  background:#07060c;
+}
+.opener__pin{
+  position:sticky;top:0;overflow:hidden;isolation:isolate;
+  height:100vh;height:100svh;
+  background:#07060c;
+}
+/* Soft top fade so the overlaid nav stays readable on every frame. */
+.opener__pin::before{
+  content:'';position:absolute;inset:0 0 auto 0;height:22%;
+  z-index:2;pointer-events:none;
+  background:linear-gradient(to bottom,rgba(7,6,12,.58) 0%,rgba(7,6,12,.22) 46%,rgba(7,6,12,0) 100%);
+}
+
+/* ---- media layering ---- */
+.opener__stage{position:absolute;inset:0;z-index:1;background:#07060c}
+.opener__clip{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:0;pointer-events:none;
+  transition:opacity .3s ease;
+}
+.opener__clip[data-clip="0"]{object-position:58% 46%}
+.opener__clip[data-clip="1"]{object-position:52% 46%}
+.opener__clip[data-clip="2"]{object-position:52% 50%}
+.opener__clip.is-active{opacity:1}
+
+.opener__shade{position:absolute;inset:0;pointer-events:none;z-index:2;transition:opacity .55s ease}
+.opener__shade--intro{
+  opacity:1;
+  background:
+    linear-gradient(90deg,rgba(7,6,12,.93) 0%,rgba(7,6,12,.80) 27%,rgba(7,6,12,.32) 54%,rgba(7,6,12,0) 76%),
+    linear-gradient(to top,rgba(7,6,12,.58) 0%,rgba(7,6,12,0) 28%);
+}
+.opener.is-lifted .opener__shade--intro{opacity:0}
+.opener__shade--finale{
+  opacity:0;
+  background:
+    radial-gradient(115% 95% at 0% 100%,rgba(7,6,12,.94) 0%,rgba(7,6,12,.66) 38%,rgba(7,6,12,0) 70%),
+    linear-gradient(to top,rgba(7,6,12,.72) 0%,rgba(7,6,12,0) 30%);
+}
+.opener.is-curtain .opener__shade--finale{opacity:1}
+
+/* ---- opening copy (the old hero, same wording, same language toggle) ---- */
+.opener__copy{
+  position:absolute;inset:0;z-index:3;
+  display:flex;flex-direction:column;justify-content:center;align-items:flex-start;
+  width:100%;max-width:1180px;margin:0 auto;
+  padding:clamp(92px,13vh,138px) var(--pad) clamp(58px,9vh,92px);
+  transition:opacity .42s cubic-bezier(.22,.8,.24,1),transform .42s cubic-bezier(.22,.8,.24,1);
+  will-change:opacity,transform;
+}
+.opener.is-copy-out .opener__copy{
+  opacity:0;transform:translateY(-28px);pointer-events:none;
+  transition-duration:.3s;
+}
+.opener__copy .kicker{margin-bottom:clamp(12px,1.5vw,18px)}
+.opener__copy h1{font-size:clamp(2.25rem,4vw,3.55rem);max-width:22ch}
+.opener__copy .lede{max-width:44ch;font-size:clamp(1rem,1.35vw,1.14rem)}
+.opener__copy .meta{margin-top:clamp(16px,2vw,22px)}
+
+/* ---- bottom chrome: progress rail + scroll hint ---- */
+.opener__chrome{
+  position:absolute;left:0;right:0;bottom:0;z-index:4;
+  display:flex;align-items:flex-end;justify-content:space-between;gap:20px;
+  width:100%;max-width:1180px;margin:0 auto;
+  padding:0 var(--pad) clamp(18px,2.8vh,28px);
+  pointer-events:none;
+}
+.opener__rail{
+  position:relative;flex:0 1 clamp(120px,19vw,220px);height:2px;
+  background:rgba(255,255,255,.18);overflow:hidden;border-radius:2px;
+  margin-bottom:4px;
+}
+.opener__rail i{
+  position:absolute;inset:0;display:block;border-radius:2px;
+  background:linear-gradient(90deg,#ff8fd0 0%,var(--gold) 100%);
+  transform-origin:0 50%;transform:scaleX(0);
+}
+.opener__hint{
+  display:inline-flex;align-items:center;gap:12px;
+  font-family:var(--sans);font-size:.7rem;line-height:1;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(244,242,247,.74);
+  transition:opacity .3s ease;
+}
+.opener.is-copy-out .opener__hint{opacity:0}
+.opener__hint i{position:relative;display:block;width:1px;height:26px;overflow:hidden;
+  background:linear-gradient(to bottom,rgba(255,255,255,.7),rgba(255,255,255,.08))}
+.opener__hint i::after{
+  content:'';position:absolute;left:-1px;top:0;width:3px;height:11px;border-radius:2px;
+  background:var(--gold);animation:hintDrop 2.1s cubic-bezier(.45,.05,.25,1) infinite;
+}
+@keyframes hintDrop{
+  0%{transform:translateY(-12px);opacity:0}
+  25%{opacity:1}
+  100%{transform:translateY(28px);opacity:0}
+}
+
+/* ---- finale curtain (appears when the last clip starts playing) ---- */
+.opener__curtain{
+  position:absolute;inset:0;z-index:5;
+  display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;
+  width:100%;max-width:1180px;margin:0 auto;
+  padding:0 var(--pad) clamp(70px,12vh,112px);
+  opacity:0;transform:translateY(16px);pointer-events:none;
+  transition:opacity .6s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1);
+}
+.opener.is-curtain .opener__curtain{opacity:1;transform:none;pointer-events:auto}
+.opener__curtain .kicker{color:var(--gold);margin-bottom:clamp(10px,1.4vw,16px);font-size:.74rem}
+.opener__curtain h2{
+  font-family:var(--serif);font-weight:400;margin:0;
+  font-size:clamp(1.85rem,3.3vw,2.9rem);line-height:1.12;letter-spacing:-.005em;
+  max-width:18ch;text-wrap:balance;
+  text-shadow:0 2px 30px rgba(7,6,12,.55);
+}
+.opener__curtain .cta{margin-top:clamp(18px,2.4vw,26px)}
+.opener__curtain .btn{border-color:rgba(255,255,255,.28);backdrop-filter:blur(2px)}
+.opener__curtain .btn:hover{border-color:var(--gold);color:var(--gold)}
+
+/* ---- static fallback: reduced motion, or the ultra-wide fallback the JS picks ---- */
+.opener.opener--static{height:auto}
+.opener--static .opener__pin{position:relative;height:auto;min-height:100vh;min-height:100svh;display:block}
+.opener--static .opener__clip{display:none}
+.opener--static .opener__stage{background:#07060c url('01-gaze.jpg') 58% 46%/cover no-repeat}
+.opener--static .opener__shade--intro{opacity:1}
+.opener--static .opener__copy{position:relative;inset:auto;opacity:1;transform:none;
+  padding-top:clamp(120px,17vh,170px);padding-bottom:clamp(88px,13vh,132px)}
+.opener--static .opener__chrome,
+.opener--static .opener__curtain{display:none}
+
+/* ---- small screens ---- */
+@media (max-width:700px){
+  .opener{--opener-dist:280svh}
+  .opener__copy{justify-content:flex-end;padding-bottom:clamp(72px,11vh,104px);padding-top:clamp(96px,14vh,130px)}
+  .opener__copy h1{font-size:clamp(2rem,8vw,2.6rem)}
+  .opener__copy .lede{font-size:.98rem}
+  .opener__copy .meta{display:none}         /* location / roles / email live in the footer on phones */
+  .opener__copy .lede{display:none}         /* the phone opener is the frame + headline + action */
+  .opener__clip[data-clip="0"]{object-position:56% 42%}
+  .opener__clip[data-clip="1"]{object-position:60% 44%}
+  .opener__clip[data-clip="2"]{object-position:50% 50%}
+  .opener__shade--intro{
+    background:
+      linear-gradient(to top,rgba(7,6,12,.94) 0%,rgba(7,6,12,.78) 34%,rgba(7,6,12,.22) 62%,rgba(7,6,12,.05) 100%);
+  }
+  .opener__curtain{padding-bottom:clamp(64px,11vh,96px)}
+  .opener__rail{flex-basis:120px}
+}
+@media (prefers-reduced-motion:reduce){
+  .opener__hint i::after{animation:none}
+  .opener__clip,.opener__shade,.opener__copy,.opener__curtain{transition:none}
+}
