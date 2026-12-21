@@ -136,6 +136,22 @@
   .meta > *:not(:last-child)::after{content:'·';display:inline-block;padding:0 11px;color:var(--muted);opacity:.6}
   .meta a{text-decoration:none;border-bottom:1px solid var(--line)}
   .nb{white-space:nowrap}
+
+  /* Two equal entry points into the work, before either collection */
+  .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(22px,3vw,36px)}
+  .entry-card{display:flex;flex-direction:column;gap:12px;min-height:190px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border-color .25s,background .25s,transform .25s}
+  .entry-card:hover{border-color:var(--accent);background:rgba(255,143,208,.07);transform:translateY(-2px)}
+  .entry-type{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1.1}
+  .entry-desc{max-width:38ch;color:var(--muted);font-size:.95rem;line-height:1.55}
+  .entry-go{margin-top:auto;color:var(--accent);font-size:.82rem;letter-spacing:.06em}
+  @media (max-width:700px){.entry-grid{grid-template-columns:1fr}.entry-card{min-height:0}}
+  /* Lightweight project filters */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(20px,2.6vw,32px) 0 0}
+  .filters button{font:inherit;font-size:.74rem;letter-spacing:.06em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+  .filters button:hover{color:var(--ink);border-color:var(--accent)}
+  .filters button.on{background:var(--accent);border-color:var(--accent);color:#0b0a10}
+  .card[hidden]{display:none!important}
+
   @media (max-width:900px){
     .meta{flex-direction:column;align-items:flex-start;gap:3px}
     .meta > *:not(:last-child)::after{display:none}
@@ -468,7 +484,8 @@
     .reel,.reel.swap .reel-col{transition:none;animation:none}
     .vshot img{transition:none}
   }  </style>
-<link rel="stylesheet" href="assets/opener/opener.css?v=16">
+<link rel="stylesheet" href="assets/opener/opener.css?v=18">
+<link rel="stylesheet" href="assets/circular-carousel.css?v=1">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/","jobTitle":"Brand, product and AI systems","email":"mailto:Lareesahu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hangzhou","addressCountry":"CN"},"sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
 </head>
 <body class="has-opener">
@@ -478,12 +495,10 @@
   <header class="top">
     <div class="sig">Lareesa Hu</div>
     <nav>
-      <a href="#work" data-en="Work" data-zh="案例">Work</a>
-      <a href="#videos" data-en="Videos" data-zh="视频">Videos</a>
-      <a href="#how" data-en="How I work" data-zh="工作方式">How I work</a>
-      <a href="#ways" data-en="Work together" data-zh="合作方式">Work together</a>
-      <a href="resume.html" data-en="Résumé" data-zh="简历">Résumé</a>
-      <a href="#contact" data-en="Contact" data-zh="联系我">Contact</a>
+      <a href="#work" data-en="Work" data-zh="项目">Work</a>
+      <a href="#videos" data-en="Video" data-zh="视频">Video</a>
+      <a href="#how" data-en="About" data-zh="关于">About</a>
+      <a href="#contact" data-en="Contact" data-zh="联系">Contact</a>
       <span class="lang" role="group" aria-label="Language / 语言">
         <button type="button" data-lang-btn="en" class="on" aria-pressed="true">EN</button>
         <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
@@ -517,11 +532,11 @@
     <h1 class="rise" data-en="I ship products&lt;br&gt;with AI agents."
         data-zh="协同<span class='nb'>AI Agent</span><span class='h1b'>从<span class='nb'>0-1</span>落地项目</span><span class='svc'>调研-策划-品牌-设计-开发-电商-增长</span>">I ship products<br>with AI agents.</h1>
     <p class="lede rise"
-       data-en="I build brand and product with AI agents, then ship it: live sites, repositories and the deploy behind every project below. I am a partner at Robotist and founder of Pulse Branding."
-       data-zh="我用 AI Agent 做品牌和产品，再把它送上线：下面的项目都能看到线上地址、代码仓库和部署结果。我是 Robotist 合伙人、Pulse Branding 创始人。">
-      I build brand and product with AI agents, then ship it: live sites, repositories
-      and the deploy behind every project below. I am a partner at Robotist and
-      founder of Pulse Branding.
+       data-en="I take products from idea to launch, combining business strategy, brand, product design and AI-powered development. Partner at Robotist. Founder of Pulse Branding."
+       data-zh="从商业策略、品牌与产品设计，到 AI 驱动的开发和正式上线，我负责把想法变成真正运行的产品。Robotist 合伙人，Pulse Branding 创始人。">
+      I take products from idea to launch, combining business strategy, brand,
+      product design and AI-powered development. Partner at Robotist.
+      Founder of Pulse Branding.
     </p>
     <div class="cta rise">
       <a class="btn primary" href="#work" data-en="See the work" data-zh="看案例">See the work</a>
@@ -548,17 +563,327 @@
         <a class="btn" href="#ways" data-en="Bring me a project" data-zh="找我做项目">Bring me a project</a>
       </div>
     </div>
+
+    <div class="opener__showcase">
+      <div id="projects-carousel" class="circular-carousel" aria-label="Key projects" tabindex="0"></div>
+    </div>
   </div>
 </section>
 </div>
 <div class="wrap">
-  <section id="videos">
-    <p class="label" data-en="Video works" data-zh="视频作品">Video works</p>
-    <h2 data-en="The films show the product, the founder and the people it serves."
-        data-zh="片子里是产品、创始人和它服务的人。">The films show the product, the founder and the people it serves.</h2>
+  <section class="entry" aria-label="Explore the work">
+    <p class="label" data-en="Explore the work" data-zh="从这里开始">Explore the work</p>
+    <h2 data-en="Two ways into the work." data-zh="两条路，进入同一批作品。">Two ways into the work.</h2>
+    <div class="entry-grid">
+      <a class="entry-card" href="#work">
+        <span class="entry-type" data-en="Projects" data-zh="项目">Projects</span>
+        <span class="entry-desc" data-en="Brands, products, platforms and systems, with the scope and the live URL." data-zh="品牌、产品、平台与系统，写清负责范围和线上地址。">Brands, products, platforms and systems, with the scope and the live URL.</span>
+        <span class="entry-go" data-en="Browse projects ↗" data-zh="浏览项目 ↗">Browse projects ↗</span>
+      </a>
+      <a class="entry-card" href="#videos">
+        <span class="entry-type" data-en="Video library" data-zh="视频库">Video library</span>
+        <span class="entry-desc" data-en="A visual index of films from those projects — ads, brand films and interviews." data-zh="这些项目的影片索引：广告、品牌片与访谈。">A visual index of films from those projects — ads, brand films and interviews.</span>
+        <span class="entry-go" data-en="Browse videos ↗" data-zh="浏览视频 ↗">Browse videos ↗</span>
+      </a>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="strip" aria-label="Capabilities">
+    <ul>
+      <li data-en="Brand systems" data-zh="品牌系统">Brand systems</li>
+      <li data-en="Product strategy" data-zh="产品策略">Product strategy</li>
+      <li data-en="UX/UI" data-zh="交互/界面">UX/UI</li>
+      <li data-en="Web products" data-zh="Web 产品">Web products</li>
+      <li data-en="AI integration" data-zh="AI 集成">AI integration</li>
+      <li data-en="Agent-directed development" data-zh="Agent 主导的开发">Agent-directed development</li>
+    </ul>
+    <p class="fact" data-en="Live work across consumer, healthcare, education, robotics and B2B — from strategy through deployment"
+       data-zh="线上运行的项目覆盖消费、医疗、教育、机器人与 B2B —— 从策略一直到上线">Live work across consumer, healthcare, education, robotics and B2B — from strategy through deployment</p>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="work">
+    <p class="label" data-en="Work you can check" data-zh="可直接核对的项目">Work you can check</p>
+    <h2 data-en="You can check the URL, repository and scope."
+    data-zh="线上地址、代码仓库和负责范围，都能核对。">You can check the URL, repository and scope.</h2>
     <p class="section-intro"
-       data-en="Vertical ads for the feed, a studio showreel, and interview films for ELG, NeoLabCare, Xiersen and Pulse Instinct. Tap a thumbnail to open the player, then scroll or swipe for the next one. Where a project has a case study, the link sits under the video."
-       data-zh="有给信息流做的竖版广告，有工作室的宣传片，也有给 ELG、NeoLabCare、Xiersen 和 Pulse Instinct 拍的访谈片。点缩略图进入播放，滚动或滑动看下一支。项目有案例页的，链接就放在视频下面。">Vertical ads for the feed, a studio showreel, and interview films for ELG, NeoLabCare, Xiersen and Pulse Instinct. Tap a thumbnail to open the player, then scroll or swipe for the next one. Where a project has a case study, the link sits under the video.</p>
+       data-en="Each card states what I owned, what the system does, where AI is used and where it is not, and where you can check it. The rest of the live projects follow underneath."
+       data-zh="每张卡片写清：我负责什么、系统做了什么、哪里用了 AI、哪里没有，以及你可以去哪儿验证。其余在线上运行的项目跟在下面。">
+      Each card states what I owned, what the system does, where AI is used and where it is
+      not, and where you can check it. The rest of the live projects follow underneath.
+    </p>
+    <div class="filters" role="group" aria-label="Filter projects">
+      <button type="button" class="on" data-filter="all" data-en="All" data-zh="全部">All</button>
+      <button type="button" data-filter="strategy" data-en="Strategy" data-zh="策略">Strategy</button>
+      <button type="button" data-filter="brand" data-en="Brand" data-zh="品牌">Brand</button>
+      <button type="button" data-filter="product" data-en="Product" data-zh="产品">Product</button>
+      <button type="button" data-filter="technology" data-en="Technology" data-zh="技术">Technology</button>
+      <button type="button" data-filter="leadership" data-en="Leadership" data-zh="主导">Leadership</button>
+      <button type="button" data-filter="design" data-en="Design" data-zh="设计">Design</button>
+      <button type="button" data-filter="development" data-en="Development" data-zh="开发">Development</button>
+    </div>
+    <div class="grid">
+
+      <article class="card" data-tags="brand product technology design development leadership">
+        <a class="shot" href="https://robotist.com.au/" target="_blank" rel="noopener">
+          <img src="assets/shots/robotist.jpg" alt="robotist" data-en-alt="robotist" data-zh-alt="robotist" loading="lazy">
+          <video class="clip" src="assets/clips/robotist.mp4" poster="assets/shots/robotist.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Robotist</h3>
+        <p class="where" data-en="Robotics · platform + AI assistant" data-zh="机器人 · 平台 + AI 助手">Robotics · platform + AI assistant</p>
+        <p class="one" data-en="Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant." data-zh="为一家面向全球销售的机器人公司做数字平台，包含站内 AI 助手。">Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Brand · Product · UX/UI · Web development · AI integration" data-zh="品牌 · 产品 · 交互/界面 · 网站开发 · AI 集成">Brand · Product · UX/UI · Web development · AI integration</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Robot catalogue and compare pages · subscription layer · Spline 3D hero · 24 lead forms with a honeypot and submit guard · enquiries piped into Notion · founder register across three pages · RobotMaxx assistant" data-zh="机器人目录与对比页 · 订阅层 · Spline 3D 首屏 · 24 个表单带蜜罐与提交守卫 · 询盘自动进入 Notion · 三个页面上的创始人介绍 · RobotMaxx 助手">Robot catalogue and compare pages · subscription layer · Spline 3D hero · 24 lead forms with a honeypot and submit guard · enquiries piped into Notion · founder register across three pages · RobotMaxx assistant</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="RobotMaxx answers enquiries through POST /api/assistant: the key stays server-side, the model is pinned, requests are limited to 40 per 10 minutes per IP and foreign origins are refused." data-zh="RobotMaxx 通过 POST /api/assistant 应答：密钥留在服务端、模型固定、每 IP 每 10 分钟 40 次，外站来源直接拒绝。">RobotMaxx answers enquiries through POST /api/assistant: the key stays server-side, the model is pinned, requests are limited to 40 per 10 minutes per IP and foreign origins are refused.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Node.js · Express · SQLite · Spline · Formspree" data-zh="Node.js · Express · SQLite · Spline · Formspree">Node.js · Express · SQLite · Spline · Formspree</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://robotist.com.au/" target="_blank" rel="noopener" data-en="robotist.com.au" data-zh="robotist.com.au">robotist.com.au</a></dd>
+        </dl>
+      </article>
+
+      <article class="card" data-tags="product technology development">
+        <a class="shot" href="https://brainybaobei.com/" target="_blank" rel="noopener">
+          <img src="assets/shots/brainybaobei.jpg" alt="brainybaobei" data-en-alt="brainybaobei" data-zh-alt="brainybaobei" loading="lazy">
+          <video class="clip" src="assets/clips/brainybaobei.mp4" poster="assets/shots/brainybaobei.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>BrainyBaobei</h3>
+        <p class="where" data-en="Product · engine, AI chat and payments" data-zh="产品 · 引擎、AI 问答与支付">Product · engine, AI chat and payments</p>
+        <p class="one" data-en="Built a BaZi reading product for parents: charts computed from real astronomy, chart-grounded AI chat, live checkout." data-zh="为家长做了一款八字解读产品：真实天文计算排盘、锚定命盘的 AI 问答、线上支付。">Built a BaZi reading product for parents: charts computed from real astronomy, chart-grounded AI chat, live checkout.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Product · Engine integration · UX/UI · Backend · Payments" data-zh="产品 · 引擎集成 · 交互/界面 · 后端 · 支付">Product · Engine integration · UX/UI · Backend · Payments</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Free chart and personality reading · one-time $0.99 unlock (life patterns, roadmap, chat quota) · live PayPal checkout · robots.txt, sitemap and Open Graph built for indexing · 97 automated tests on every push" data-zh="免费排盘与性格解读 · 0.99 美元一次性解锁（人生模式、路线图、问答额度）· 已上线 PayPal 支付 · robots.txt、sitemap 与 Open Graph 为检索而做 · 每次推送跑 97 项自动化测试">Free chart and personality reading · one-time $0.99 unlock (life patterns, roadmap, chat quota) · live PayPal checkout · robots.txt, sitemap and Open Graph built for indexing · 97 automated tests on every push</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="Ask Baobei chat is answered by DeepSeek, grounded in the user's own computed chart, 20 free questions then a paid quota. The reading text itself is fixed, not generated." data-zh="「问问宝宝」由 DeepSeek 回答，锚定用户自己算出的命盘，免费 20 问后进入付费额度；解读正文是固定的，不由模型生成。">Ask Baobei chat is answered by DeepSeek, grounded in the user's own computed chart, 20 free questions then a paid quota. The reading text itself is fixed, not generated.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Next.js · Node · DeepSeek · PayPal (live) · 97 node tests" data-zh="Next.js · Node · DeepSeek · PayPal（正式环境）· 97 项测试">Next.js · Node · DeepSeek · PayPal (live) · 97 node tests</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://brainybaobei.com/" target="_blank" rel="noopener" data-en="brainybaobei.com" data-zh="brainybaobei.com">brainybaobei.com</a></dd>
+        </dl>
+      </article>
+
+      <article class="card" data-tags="strategy brand development">
+        <a class="shot" href="https://neolabcare.com/" target="_blank" rel="noopener">
+          <img src="assets/shots/neolabcare.jpg" alt="neolabcare" data-en-alt="neolabcare" data-zh-alt="neolabcare" loading="lazy">
+          <video class="clip" src="assets/clips/neolabcare.mp4" poster="assets/shots/neolabcare.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>NeoLabCare</h3>
+        <p class="where" data-en="Commerce · pre-order DTC" data-zh="电商 · 预购 DTC">Commerce · pre-order DTC</p>
+        <p class="one" data-en="Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch." data-zh="搭起一个零库存、7 天发货的预购护肤品牌。">Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Brand · Science content · E-commerce · Creator programme" data-zh="品牌 · 科学内容 · 电商 · 达人计划">Brand · Science content · E-commerce · Creator programme</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Shopify storefront · pre-order flow · evidence-anchored science blog (20 posts live) · Shopify Collabs creator programme (US, 20% commission) · weekly outreach pipeline" data-zh="Shopify 店铺 · 预购流程 · 有据可查的科学博客（已发 20 篇）· Shopify Collabs 达人计划（美国，20% 佣金）· 每周触达流水线">Shopify storefront · pre-order flow · evidence-anchored science blog (20 posts live) · Shopify Collabs creator programme (US, 20% commission) · weekly outreach pipeline</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="Creator research and first drafts run as an agent pipeline; the storefront itself uses none." data-zh="达人调研与初稿由 Agent 流水线完成；店铺本身没有 AI。">Creator research and first drafts run as an agent pipeline; the storefront itself uses none.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Shopify · Shopify Collabs · automated outreach pipeline" data-zh="Shopify · Shopify Collabs · 自动化触达流水线">Shopify · Shopify Collabs · automated outreach pipeline</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://neolabcare.com/" target="_blank" rel="noopener" data-en="neolabcare.com" data-zh="neolabcare.com">neolabcare.com</a></dd>
+        </dl>
+      </article>
+
+      <article class="card" data-tags="product technology development leadership">
+        <a class="shot" href="#contact" >
+          <img src="assets/agent-work/pulse-growth-engine.webp" alt="pulse-growth-engine" data-en-alt="pulse-growth-engine" data-zh-alt="pulse-growth-engine" loading="lazy">
+          
+        </a>
+        <h3>Pulse Growth Engine</h3>
+        <p class="where" data-en="Tooling · desktop application" data-zh="工具 · 桌面应用">Tooling · desktop application</p>
+        <p class="one" data-en="Built a desktop application that runs the agency's content and lead generation instead of buying it in." data-zh="做了一个桌面应用，把机构的内容与线索生产自己跑起来，而不是买现成服务。">Built a desktop application that runs the agency's content and lead generation instead of buying it in.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Product · Workflow design · UX/UI · Desktop build" data-zh="产品 · 工作流设计 · 交互/界面 · 桌面端构建">Product · Workflow design · UX/UI · Desktop build</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Briefs → generation → review queue → scheduling → publishing, with brand context held per client" data-zh="简报 → 生成 → 审核队列 → 排期 → 发布，每个客户保留品牌上下文">Briefs → generation → review queue → scheduling → publishing, with brand context held per client</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="DeepSeek writes the text, FAL generates the images; every publish passes a human review gate." data-zh="DeepSeek 生成文本，FAL 生成图像；每次发布都经过人工审核关卡。">DeepSeek writes the text, FAL generates the images; every publish passes a human review gate.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Electron · Node/Express · tRPC · React/Vite" data-zh="Electron · Node/Express · tRPC · React/Vite">Electron · Node/Express · tRPC · React/Vite</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="#contact" data-en="Internal build — walkthrough on request" data-zh="内部工具 · 可预约演示">Internal build — walkthrough on request</a></dd>
+        </dl>
+      </article>
+
+      <article class="card" data-tags="product design development">
+        <a class="shot" href="https://gramlingo.online/" target="_blank" rel="noopener">
+          <img src="assets/shots/gramlingo.jpg" alt="gramlingo" data-en-alt="gramlingo" data-zh-alt="gramlingo" loading="lazy">
+          <video class="clip" src="assets/clips/gramlingo.mp4" poster="assets/shots/gramlingo.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>GramLingo</h3>
+        <p class="where" data-en="Edtech · trilingual product" data-zh="教育 · 三语产品">Edtech · trilingual product</p>
+        <p class="one" data-en="Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset." data-zh="做了一款三语英语学习产品，282 道题，课程页由一份数据自动生成。">Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Product design · Art direction · UX/UI · Development · Deployment" data-zh="产品设计 · 艺术指导 · 交互/界面 · 开发 · 部署">Product design · Art direction · UX/UI · Development · Deployment</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="EN / 中文 / ES · Supabase auth · XP and streaks · lesson pages rendered from one JSON dataset · no placement test: the app is the test" data-zh="中/英/西三语 · Supabase 登录 · XP 与连续天数 · 课程页由单一 JSON 数据渲染 · 没有分级测试：做题本身就是测试">EN / 中文 / ES · Supabase auth · XP and streaks · lesson pages rendered from one JSON dataset · no placement test: the app is the test</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="None on the product side — progression is computed from answers, not generated." data-zh="产品本身没有 AI：进度由答题结果计算，不由模型生成。">None on the product side — progression is computed from answers, not generated.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="React · Vite · Supabase · JSON content pipeline · static deploy" data-zh="React · Vite · Supabase · JSON 内容流水线 · 静态部署">React · Vite · Supabase · JSON content pipeline · static deploy</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://gramlingo.online/" target="_blank" rel="noopener" data-en="gramlingo.online" data-zh="gramlingo.online">gramlingo.online</a></dd>
+        </dl>
+      </article>
+
+      <article class="card" data-tags="strategy design development">
+        <a class="shot" href="https://fireflyglobal.org/" target="_blank" rel="noopener">
+          <img src="assets/shots/firefly-booking.jpg" alt="firefly-booking" data-en-alt="firefly-booking" data-zh-alt="firefly-booking" loading="lazy">
+          <video class="clip" src="assets/clips/firefly-booking.mp4" poster="assets/shots/firefly-booking.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Firefly Global</h3>
+        <p class="where" data-en="Healthcare · site + booking" data-zh="医疗 · 独立站 + 预约">Healthcare · site + booking</p>
+        <p class="one" data-en="Rebuilt and published a California psychiatric practice's site, from care journey to booking." data-zh="为加州精神科远程医疗诊所重建并上线官网：从就诊流程到在线预约。">Rebuilt and published a California psychiatric practice's site, from care journey to booking.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Content architecture · Copy · Web implementation · Deployment" data-zh="内容架构 · 文案 · 网页实现 · 部署">Content architecture · Copy · Web implementation · Deployment</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Care journey · conditions treated · provider bio · insurance · FAQ · live Tebra scheduler embedded on the page" data-zh="就诊流程 · 可诊疗范围 · 医生介绍 · 保险说明 · 常见问题 · 页面上真实运行的 Tebra 预约组件">Care journey · conditions treated · provider bio · insurance · FAQ · live Tebra scheduler embedded on the page</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="None — booking is handled by Tebra's own scheduler." data-zh="无 AI。预约由 Tebra 第三方系统处理。">None — booking is handled by Tebra's own scheduler.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Static site · Tebra scheduling embed" data-zh="静态站点 · Tebra 预约嵌入">Static site · Tebra scheduling embed</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="fireflyglobal.org" data-zh="fireflyglobal.org">fireflyglobal.org</a></dd>
+        </dl>
+      </article>
+    </div>
+
+    <p class="label sub" data-en="More work" data-zh="更多案例">More work</p>
+    <div class="grid more">
+
+      <article class="card compact" data-tags="strategy brand design development leadership">
+        <a class="shot" href="https://pulse-branding.com/" target="_blank" rel="noopener">
+          <img src="assets/shots/pulse-branding.jpg" alt="pulse-branding" data-en-alt="pulse-branding" data-zh-alt="pulse-branding" loading="lazy">
+          <video class="clip" src="assets/clips/pulse-branding.mp4" poster="assets/shots/pulse-branding.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Pulse Branding</h3>
+        <p class="where" data-en="Agency · brand, digital and AI consulting" data-zh="品牌机构 · 品牌、数字与 AI 咨询">Agency · brand, digital and AI consulting</p>
+        <p class="one" data-en="Run the agency's own site: brand, digital and AI-consulting pages, case studies and a CMS archive." data-zh="运营自家机构官网：品牌、数字与 AI 咨询页面、案例库与 CMS 内容库。">Run the agency's own site: brand, digital and AI-consulting pages, case studies and a CMS archive.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Brand · Copy · Web design · AI service design · CMS operations" data-zh="品牌 · 文案 · 网页设计 · AI 服务设计 · CMS 运营">Brand · Copy · Web design · AI service design · CMS operations</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="23-page build including an AI consulting page and a free brand &amp; growth audit · case-study pages · Webflow CMS with 26 published portfolio entries · cases published through the Webflow API" data-zh="23 页站点，含 AI 咨询页与免费品牌与增长审计 · 案例页 · Webflow CMS 已发布 26 个作品条目 · 通过 Webflow API 发布案例">23-page build including an AI consulting page and a free brand &amp; growth audit · case-study pages · Webflow CMS with 26 published portfolio entries · cases published through the Webflow API</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="The agency's own AI consulting service is specified on this site: persistent context, permitted actions, where human judgement stays, what happens at low confidence, and how a system connects to the rest of the business." data-zh="机构自己的 AI 咨询服务在这套站点上讲清楚：上下文如何持久、哪些动作被允许、人在哪里把关、置信度低时怎么办、系统如何接进现有业务。">The agency's own AI consulting service is specified on this site: persistent context, permitted actions, where human judgement stays, what happens at low confidence, and how a system connects to the rest of the business.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Static multi-page build · build and verify scripts · Webflow CMS + API" data-zh="静态多页构建 · 构建与校验脚本 · Webflow CMS + API">Static multi-page build · build and verify scripts · Webflow CMS + API</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://pulse-branding.com/" target="_blank" rel="noopener" data-en="New build (brand, digital & AI consulting)" data-zh="新版本（品牌 · 数字 · AI 咨询）">New build (brand, digital & AI consulting)</a> · <a href="https://pulse-branding.com/work.html" target="_blank" rel="noopener" data-en="Case archive" data-zh="案例库">Case archive</a></dd>
+        </dl>
+      </article>
+
+      <article class="card compact" data-tags="product brand development">
+        <a class="shot" href="https://app2.pulseinstinct.com/" target="_blank" rel="noopener">
+          <img src="assets/shots/pulse-instinct.jpg" alt="pulse-instinct" data-en-alt="pulse-instinct" data-zh-alt="pulse-instinct" loading="lazy">
+          <video class="clip" src="assets/clips/pulse-instinct.mp4" poster="assets/shots/pulse-instinct.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Pulse Instinct</h3>
+        <p class="where" data-en="Product · preference testing" data-zh="产品 · 偏好测试">Product · preference testing</p>
+        <p class="one" data-en="Built a preference-testing web app that records choices instead of asking people to self-report." data-zh="做了一款偏好测试 Web 应用：记录选择，而不是让人自述。">Built a preference-testing web app that records choices instead of asking people to self-report.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Product · Brand · UX/UI · Backend · Film" data-zh="产品 · 品牌 · 交互/界面 · 后端 · 影片">Product · Brand · UX/UI · Backend · Film</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Pairwise choice tests · server-side aggregation into a preference profile · own brand, site and promo film" data-zh="成对选项测试 · 服务端聚合成偏好画像 · 自有品牌、官网与宣传片">Pairwise choice tests · server-side aggregation into a preference profile · own brand, site and promo film</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="None in the product." data-zh="产品中没有 AI。">None in the product.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Angular 15 · Node/Express · PostgreSQL" data-zh="Angular 15 · Node/Express · PostgreSQL">Angular 15 · Node/Express · PostgreSQL</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://app2.pulseinstinct.com/" target="_blank" rel="noopener" data-en="app2.pulseinstinct.com" data-zh="app2.pulseinstinct.com">app2.pulseinstinct.com</a></dd>
+        </dl>
+      </article>
+
+      <article class="card compact" data-tags="brand design development">
+        <a class="shot" href="https://edenne.life/" target="_blank" rel="noopener">
+          <img src="assets/shots/edenne.jpg" alt="edenne" data-en-alt="edenne" data-zh-alt="edenne" loading="lazy">
+          <video class="clip" src="assets/clips/edenne.mp4" poster="assets/shots/edenne.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Edenne</h3>
+        <p class="where" data-en="Brand + app prototype" data-zh="品牌 + App 原型">Brand + app prototype</p>
+        <p class="one" data-en="Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain." data-zh="做了品牌、欢迎站和一个只在手机上运行的陪伴 App 原型，各自跑在独立子域上。">Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Brand strategy · Identity · Spatial UI · App prototype · Deployment" data-zh="品牌策略 · 视觉识别 · 空间化界面 · App 原型 · 部署">Brand strategy · Identity · Spatial UI · App prototype · Deployment</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Welcome site at the apex · app prototype with hash routes (world, environment, gallery) · a separate world editor · two deployments, apex and app subdomain, both with TLS" data-zh="主域上的欢迎站 · 带 hash 路由的 App 原型（世界 / 环境 / 画廊）· 独立的世界编辑器 · 两套部署，主域与 app 子域都已配置 TLS">Welcome site at the apex · app prototype with hash routes (world, environment, gallery) · a separate world editor · two deployments, apex and app subdomain, both with TLS</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="None in the prototype: the companion AI is a separate product, not claimed here." data-zh="原型中没有 AI：陪伴型 AI 是另一个产品，不在这个案例里冒充。">None in the prototype: the companion AI is a separate product, not claimed here.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Static pages · two Render services · own domain and subdomain" data-zh="静态页面 · 两个 Render 服务 · 自有域名与子域">Static pages · two Render services · own domain and subdomain</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://edenne.life/" target="_blank" rel="noopener" data-en="edenne.life" data-zh="edenne.life">edenne.life</a> · <a href="https://app.edenne.life/" target="_blank" rel="noopener" data-en="app.edenne.life" data-zh="app.edenne.life">app.edenne.life</a></dd>
+        </dl>
+      </article>
+
+      <article class="card compact" data-tags="strategy brand development">
+        <a class="shot" href="work/welaab/" >
+          <img src="assets/shots/welaab.jpg" alt="welaab" data-en-alt="welaab" data-zh-alt="welaab" loading="lazy">
+          <video class="clip" src="assets/clips/welaab.mp4" poster="assets/shots/welaab.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Welaab</h3>
+        <p class="where" data-en="Brand identity · client system" data-zh="品牌识别 · 客户系统">Brand identity · client system</p>
+        <p class="one" data-en="Built a precision-skincare platform's identity system and delivered it as a live page, not a PDF." data-zh="为一个精准护肤平台搭建完整识别系统，交付形式是在线页面，不是 PDF。">Built a precision-skincare platform's identity system and delivered it as a live page, not a PDF.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Brand strategy · Identity · Design system · App UI direction" data-zh="品牌策略 · 视觉识别 · 设计系统 · App 界面方向">Brand strategy · Identity · Design system · App UI direction</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Logo construction and usage rules · app-icon set with export sizes · colour roles · type system · voice rules · interface direction" data-zh="Logo 制图与使用规范 · 导出尺寸齐全的 App 图标组 · 色彩分工 · 字体系统 · 文案语气规范 · 界面方向">Logo construction and usage rules · app-icon set with export sizes · colour roles · type system · voice rules · interface direction</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="None." data-zh="无。">None.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Hand-written HTML and CSS · self-hosted fonts" data-zh="手写 HTML/CSS · 字体自托管">Hand-written HTML and CSS · self-hosted fonts</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="work/welaab/" data-en="Live spec page" data-zh="在线规范页面">Live spec page</a></dd>
+        </dl>
+      </article>
+
+      <article class="card compact" data-tags="strategy development">
+        <a class="shot" href="https://ancientscienceofchina.com/" target="_blank" rel="noopener">
+          <img src="assets/shots/asoc.jpg" alt="asoc" data-en-alt="asoc" data-zh-alt="asoc" loading="lazy">
+          <video class="clip" src="assets/clips/asoc.mp4" poster="assets/shots/asoc.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+        </a>
+        <h3>Ancient Science of China</h3>
+        <p class="where" data-en="Publishing · research archive" data-zh="出版 · 研究档案">Publishing · research archive</p>
+        <p class="one" data-en="Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines." data-zh="上线了一部带出处标注的中国古代科学思想目录，为人读，也为 AI 答引擎读。">Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines.</p>
+        <dl class="spec">
+          <dt data-en="Scope" data-zh="我负责">Scope</dt>
+          <dd data-en="Editorial · Information architecture · Web build" data-zh="编辑 · 信息架构 · 网站实现">Editorial · Information architecture · Web build</dd>
+          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
+          <dd data-en="Long-form entries with sources tagged · catalogue organised by masterpiece, scholar, institution and dynasty" data-zh="长篇条目带出处标注 · 按典籍、学者、机构与朝代组织目录">Long-form entries with sources tagged · catalogue organised by masterpiece, scholar, institution and dynasty</dd>
+          <dt data-en="AI" data-zh="AI">AI</dt>
+          <dd data-en="None — the archive is structured for answer engines, not generated by them." data-zh="无 AI。内容为答引擎结构化，但不是 AI 生成。">None — the archive is structured for answer engines, not generated by them.</dd>
+          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
+          <dd data-en="Next.js · static catalogue · own domain" data-zh="Next.js · 静态目录 · 自有域名">Next.js · static catalogue · own domain</dd>
+          <dt data-en="Verify" data-zh="可验证">Verify</dt>
+          <dd class="proof"><a href="https://ancientscienceofchina.com/" target="_blank" rel="noopener" data-en="ancientscienceofchina.com" data-zh="ancientscienceofchina.com">ancientscienceofchina.com</a></dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section id="videos">
+    <p class="label" data-en="Video library" data-zh="视频库">Video library</p>
+    <h2 data-en="Product ads and founder interviews, each with a job."
+        data-zh="从产品广告到创始人访谈，每支片子都有明确的传播任务。">Product ads and founder interviews, each with a job.</h2>
+    <p class="section-intro"
+       data-en="A collection of films and video content from different projects, including product campaigns, brand videos, showreels and interviews. Browse the collection or jump straight to a video that interests you."
+       data-zh="不同项目的影片合集，包括产品广告、品牌片、宣传片与访谈。可以按集合浏览，也可以直接挑一支想看的。">A collection of films and video content from different projects, including product campaigns, brand videos, showreels and interviews. Browse the collection or jump straight to a video that interests you.</p>
 
     <h3 class="vgroup"><span data-en="Vertical ads" data-zh="竖版广告">Vertical ads</span><b>4</b></h3>
     <div class="vgrid vert">
@@ -703,283 +1028,6 @@
 </div>
 
 <div class="wrap">
-  <section class="strip" aria-label="Capabilities">
-    <ul>
-      <li data-en="Brand systems" data-zh="品牌系统">Brand systems</li>
-      <li data-en="Product strategy" data-zh="产品策略">Product strategy</li>
-      <li data-en="UX/UI" data-zh="交互/界面">UX/UI</li>
-      <li data-en="Web products" data-zh="Web 产品">Web products</li>
-      <li data-en="AI integration" data-zh="AI 集成">AI integration</li>
-      <li data-en="Agent-directed development" data-zh="Agent 主导的开发">Agent-directed development</li>
-    </ul>
-    <p class="fact" data-en="Live work across consumer, healthcare, education, robotics and B2B — from strategy through deployment"
-       data-zh="线上运行的项目覆盖消费、医疗、教育、机器人与 B2B —— 从策略一直到上线">Live work across consumer, healthcare, education, robotics and B2B — from strategy through deployment</p>
-  </section>
-</div>
-
-<div class="wrap">
-  <section id="work">
-    <p class="label" data-en="Work you can check" data-zh="可直接核对的项目">Work you can check</p>
-    <h2 data-en="You can check the URL, repository and scope."
-    data-zh="线上地址、代码仓库和负责范围，都能核对。">You can check the URL, repository and scope.</h2>
-    <p class="section-intro"
-       data-en="Each card states what I owned, what the system does, where AI is used and where it is not, and where you can check it. The rest of the live projects follow underneath."
-       data-zh="每张卡片写清：我负责什么、系统做了什么、哪里用了 AI、哪里没有，以及你可以去哪儿验证。其余在线上运行的项目跟在下面。">
-      Each card states what I owned, what the system does, where AI is used and where it is
-      not, and where you can check it. The rest of the live projects follow underneath.
-    </p>
-    <div class="grid">
-
-      <article class="card">
-        <a class="shot" href="https://robotist.com.au/" target="_blank" rel="noopener">
-          <img src="assets/shots/robotist.jpg" alt="robotist" data-en-alt="robotist" data-zh-alt="robotist" loading="lazy">
-          <video class="clip" src="assets/clips/robotist.mp4" poster="assets/shots/robotist.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Robotist</h3>
-        <p class="where" data-en="Robotics · platform + AI assistant" data-zh="机器人 · 平台 + AI 助手">Robotics · platform + AI assistant</p>
-        <p class="one" data-en="Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant." data-zh="为一家面向全球销售的机器人公司做数字平台，包含站内 AI 助手。">Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Brand · Product · UX/UI · Web development · AI integration" data-zh="品牌 · 产品 · 交互/界面 · 网站开发 · AI 集成">Brand · Product · UX/UI · Web development · AI integration</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Robot catalogue and compare pages · subscription layer · Spline 3D hero · 24 lead forms with a honeypot and submit guard · enquiries piped into Notion · founder register across three pages · RobotMaxx assistant" data-zh="机器人目录与对比页 · 订阅层 · Spline 3D 首屏 · 24 个表单带蜜罐与提交守卫 · 询盘自动进入 Notion · 三个页面上的创始人介绍 · RobotMaxx 助手">Robot catalogue and compare pages · subscription layer · Spline 3D hero · 24 lead forms with a honeypot and submit guard · enquiries piped into Notion · founder register across three pages · RobotMaxx assistant</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="RobotMaxx answers enquiries through POST /api/assistant: the key stays server-side, the model is pinned, requests are limited to 40 per 10 minutes per IP and foreign origins are refused." data-zh="RobotMaxx 通过 POST /api/assistant 应答：密钥留在服务端、模型固定、每 IP 每 10 分钟 40 次，外站来源直接拒绝。">RobotMaxx answers enquiries through POST /api/assistant: the key stays server-side, the model is pinned, requests are limited to 40 per 10 minutes per IP and foreign origins are refused.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Node.js · Express · SQLite · Spline · Formspree" data-zh="Node.js · Express · SQLite · Spline · Formspree">Node.js · Express · SQLite · Spline · Formspree</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://robotist.com.au/" target="_blank" rel="noopener" data-en="robotist.com.au" data-zh="robotist.com.au">robotist.com.au</a></dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="https://brainybaobei.com/" target="_blank" rel="noopener">
-          <img src="assets/shots/brainybaobei.jpg" alt="brainybaobei" data-en-alt="brainybaobei" data-zh-alt="brainybaobei" loading="lazy">
-          <video class="clip" src="assets/clips/brainybaobei.mp4" poster="assets/shots/brainybaobei.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>BrainyBaobei</h3>
-        <p class="where" data-en="Product · engine, AI chat and payments" data-zh="产品 · 引擎、AI 问答与支付">Product · engine, AI chat and payments</p>
-        <p class="one" data-en="Built a BaZi reading product for parents: charts computed from real astronomy, chart-grounded AI chat, live checkout." data-zh="为家长做了一款八字解读产品：真实天文计算排盘、锚定命盘的 AI 问答、线上支付。">Built a BaZi reading product for parents: charts computed from real astronomy, chart-grounded AI chat, live checkout.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Product · Engine integration · UX/UI · Backend · Payments" data-zh="产品 · 引擎集成 · 交互/界面 · 后端 · 支付">Product · Engine integration · UX/UI · Backend · Payments</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Free chart and personality reading · one-time $0.99 unlock (life patterns, roadmap, chat quota) · live PayPal checkout · robots.txt, sitemap and Open Graph built for indexing · 97 automated tests on every push" data-zh="免费排盘与性格解读 · 0.99 美元一次性解锁（人生模式、路线图、问答额度）· 已上线 PayPal 支付 · robots.txt、sitemap 与 Open Graph 为检索而做 · 每次推送跑 97 项自动化测试">Free chart and personality reading · one-time $0.99 unlock (life patterns, roadmap, chat quota) · live PayPal checkout · robots.txt, sitemap and Open Graph built for indexing · 97 automated tests on every push</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="Ask Baobei chat is answered by DeepSeek, grounded in the user's own computed chart, 20 free questions then a paid quota. The reading text itself is fixed, not generated." data-zh="「问问宝宝」由 DeepSeek 回答，锚定用户自己算出的命盘，免费 20 问后进入付费额度；解读正文是固定的，不由模型生成。">Ask Baobei chat is answered by DeepSeek, grounded in the user's own computed chart, 20 free questions then a paid quota. The reading text itself is fixed, not generated.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Next.js · Node · DeepSeek · PayPal (live) · 97 node tests" data-zh="Next.js · Node · DeepSeek · PayPal（正式环境）· 97 项测试">Next.js · Node · DeepSeek · PayPal (live) · 97 node tests</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://brainybaobei.com/" target="_blank" rel="noopener" data-en="brainybaobei.com" data-zh="brainybaobei.com">brainybaobei.com</a></dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="https://neolabcare.com/" target="_blank" rel="noopener">
-          <img src="assets/shots/neolabcare.jpg" alt="neolabcare" data-en-alt="neolabcare" data-zh-alt="neolabcare" loading="lazy">
-          <video class="clip" src="assets/clips/neolabcare.mp4" poster="assets/shots/neolabcare.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>NeoLabCare</h3>
-        <p class="where" data-en="Commerce · pre-order DTC" data-zh="电商 · 预购 DTC">Commerce · pre-order DTC</p>
-        <p class="one" data-en="Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch." data-zh="搭起一个零库存、7 天发货的预购护肤品牌。">Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Brand · Science content · E-commerce · Creator programme" data-zh="品牌 · 科学内容 · 电商 · 达人计划">Brand · Science content · E-commerce · Creator programme</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Shopify storefront · pre-order flow · evidence-anchored science blog (20 posts live) · Shopify Collabs creator programme (US, 20% commission) · weekly outreach pipeline" data-zh="Shopify 店铺 · 预购流程 · 有据可查的科学博客（已发 20 篇）· Shopify Collabs 达人计划（美国，20% 佣金）· 每周触达流水线">Shopify storefront · pre-order flow · evidence-anchored science blog (20 posts live) · Shopify Collabs creator programme (US, 20% commission) · weekly outreach pipeline</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="Creator research and first drafts run as an agent pipeline; the storefront itself uses none." data-zh="达人调研与初稿由 Agent 流水线完成；店铺本身没有 AI。">Creator research and first drafts run as an agent pipeline; the storefront itself uses none.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Shopify · Shopify Collabs · automated outreach pipeline" data-zh="Shopify · Shopify Collabs · 自动化触达流水线">Shopify · Shopify Collabs · automated outreach pipeline</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://neolabcare.com/" target="_blank" rel="noopener" data-en="neolabcare.com" data-zh="neolabcare.com">neolabcare.com</a></dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="#contact" >
-          <img src="assets/agent-work/pulse-growth-engine.webp" alt="pulse-growth-engine" data-en-alt="pulse-growth-engine" data-zh-alt="pulse-growth-engine" loading="lazy">
-          
-        </a>
-        <h3>Pulse Growth Engine</h3>
-        <p class="where" data-en="Tooling · desktop application" data-zh="工具 · 桌面应用">Tooling · desktop application</p>
-        <p class="one" data-en="Built a desktop application that runs the agency's content and lead generation instead of buying it in." data-zh="做了一个桌面应用，把机构的内容与线索生产自己跑起来，而不是买现成服务。">Built a desktop application that runs the agency's content and lead generation instead of buying it in.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Product · Workflow design · UX/UI · Desktop build" data-zh="产品 · 工作流设计 · 交互/界面 · 桌面端构建">Product · Workflow design · UX/UI · Desktop build</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Briefs → generation → review queue → scheduling → publishing, with brand context held per client" data-zh="简报 → 生成 → 审核队列 → 排期 → 发布，每个客户保留品牌上下文">Briefs → generation → review queue → scheduling → publishing, with brand context held per client</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="DeepSeek writes the text, FAL generates the images; every publish passes a human review gate." data-zh="DeepSeek 生成文本，FAL 生成图像；每次发布都经过人工审核关卡。">DeepSeek writes the text, FAL generates the images; every publish passes a human review gate.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Electron · Node/Express · tRPC · React/Vite" data-zh="Electron · Node/Express · tRPC · React/Vite">Electron · Node/Express · tRPC · React/Vite</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="#contact" data-en="Internal build — walkthrough on request" data-zh="内部工具 · 可预约演示">Internal build — walkthrough on request</a></dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="https://gramlingo.online/" target="_blank" rel="noopener">
-          <img src="assets/shots/gramlingo.jpg" alt="gramlingo" data-en-alt="gramlingo" data-zh-alt="gramlingo" loading="lazy">
-          <video class="clip" src="assets/clips/gramlingo.mp4" poster="assets/shots/gramlingo.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>GramLingo</h3>
-        <p class="where" data-en="Edtech · trilingual product" data-zh="教育 · 三语产品">Edtech · trilingual product</p>
-        <p class="one" data-en="Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset." data-zh="做了一款三语英语学习产品，282 道题，课程页由一份数据自动生成。">Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Product design · Art direction · UX/UI · Development · Deployment" data-zh="产品设计 · 艺术指导 · 交互/界面 · 开发 · 部署">Product design · Art direction · UX/UI · Development · Deployment</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="EN / 中文 / ES · Supabase auth · XP and streaks · lesson pages rendered from one JSON dataset · no placement test: the app is the test" data-zh="中/英/西三语 · Supabase 登录 · XP 与连续天数 · 课程页由单一 JSON 数据渲染 · 没有分级测试：做题本身就是测试">EN / 中文 / ES · Supabase auth · XP and streaks · lesson pages rendered from one JSON dataset · no placement test: the app is the test</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="None on the product side — progression is computed from answers, not generated." data-zh="产品本身没有 AI：进度由答题结果计算，不由模型生成。">None on the product side — progression is computed from answers, not generated.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="React · Vite · Supabase · JSON content pipeline · static deploy" data-zh="React · Vite · Supabase · JSON 内容流水线 · 静态部署">React · Vite · Supabase · JSON content pipeline · static deploy</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://gramlingo.online/" target="_blank" rel="noopener" data-en="gramlingo.online" data-zh="gramlingo.online">gramlingo.online</a></dd>
-        </dl>
-      </article>
-
-      <article class="card">
-        <a class="shot" href="https://fireflyglobal.org/" target="_blank" rel="noopener">
-          <img src="assets/shots/firefly-booking.jpg" alt="firefly-booking" data-en-alt="firefly-booking" data-zh-alt="firefly-booking" loading="lazy">
-          <video class="clip" src="assets/clips/firefly-booking.mp4" poster="assets/shots/firefly-booking.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Firefly Global</h3>
-        <p class="where" data-en="Healthcare · site + booking" data-zh="医疗 · 独立站 + 预约">Healthcare · site + booking</p>
-        <p class="one" data-en="Rebuilt and published a California psychiatric practice's site, from care journey to booking." data-zh="为加州精神科远程医疗诊所重建并上线官网：从就诊流程到在线预约。">Rebuilt and published a California psychiatric practice's site, from care journey to booking.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Content architecture · Copy · Web implementation · Deployment" data-zh="内容架构 · 文案 · 网页实现 · 部署">Content architecture · Copy · Web implementation · Deployment</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Care journey · conditions treated · provider bio · insurance · FAQ · live Tebra scheduler embedded on the page" data-zh="就诊流程 · 可诊疗范围 · 医生介绍 · 保险说明 · 常见问题 · 页面上真实运行的 Tebra 预约组件">Care journey · conditions treated · provider bio · insurance · FAQ · live Tebra scheduler embedded on the page</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="None — booking is handled by Tebra's own scheduler." data-zh="无 AI。预约由 Tebra 第三方系统处理。">None — booking is handled by Tebra's own scheduler.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Static site · Tebra scheduling embed" data-zh="静态站点 · Tebra 预约嵌入">Static site · Tebra scheduling embed</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="fireflyglobal.org" data-zh="fireflyglobal.org">fireflyglobal.org</a></dd>
-        </dl>
-      </article>
-    </div>
-
-    <p class="label sub" data-en="More work" data-zh="更多案例">More work</p>
-    <div class="grid more">
-
-      <article class="card compact">
-        <a class="shot" href="https://pulse-branding.com/" target="_blank" rel="noopener">
-          <img src="assets/shots/pulse-branding.jpg" alt="pulse-branding" data-en-alt="pulse-branding" data-zh-alt="pulse-branding" loading="lazy">
-          <video class="clip" src="assets/clips/pulse-branding.mp4" poster="assets/shots/pulse-branding.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Pulse Branding</h3>
-        <p class="where" data-en="Agency · brand, digital and AI consulting" data-zh="品牌机构 · 品牌、数字与 AI 咨询">Agency · brand, digital and AI consulting</p>
-        <p class="one" data-en="Run the agency's own site: brand, digital and AI-consulting pages, case studies and a CMS archive." data-zh="运营自家机构官网：品牌、数字与 AI 咨询页面、案例库与 CMS 内容库。">Run the agency's own site: brand, digital and AI-consulting pages, case studies and a CMS archive.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Brand · Copy · Web design · AI service design · CMS operations" data-zh="品牌 · 文案 · 网页设计 · AI 服务设计 · CMS 运营">Brand · Copy · Web design · AI service design · CMS operations</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="23-page build including an AI consulting page and a free brand &amp; growth audit · case-study pages · Webflow CMS with 26 published portfolio entries · cases published through the Webflow API" data-zh="23 页站点，含 AI 咨询页与免费品牌与增长审计 · 案例页 · Webflow CMS 已发布 26 个作品条目 · 通过 Webflow API 发布案例">23-page build including an AI consulting page and a free brand &amp; growth audit · case-study pages · Webflow CMS with 26 published portfolio entries · cases published through the Webflow API</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="The agency's own AI consulting service is specified on this site: persistent context, permitted actions, where human judgement stays, what happens at low confidence, and how a system connects to the rest of the business." data-zh="机构自己的 AI 咨询服务在这套站点上讲清楚：上下文如何持久、哪些动作被允许、人在哪里把关、置信度低时怎么办、系统如何接进现有业务。">The agency's own AI consulting service is specified on this site: persistent context, permitted actions, where human judgement stays, what happens at low confidence, and how a system connects to the rest of the business.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Static multi-page build · build and verify scripts · Webflow CMS + API" data-zh="静态多页构建 · 构建与校验脚本 · Webflow CMS + API">Static multi-page build · build and verify scripts · Webflow CMS + API</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://pulse-branding.com/" target="_blank" rel="noopener" data-en="New build (brand, digital & AI consulting)" data-zh="新版本（品牌 · 数字 · AI 咨询）">New build (brand, digital & AI consulting)</a> · <a href="https://pulse-branding.com/work.html" target="_blank" rel="noopener" data-en="Case archive" data-zh="案例库">Case archive</a></dd>
-        </dl>
-      </article>
-
-      <article class="card compact">
-        <a class="shot" href="https://app2.pulseinstinct.com/" target="_blank" rel="noopener">
-          <img src="assets/shots/pulse-instinct.jpg" alt="pulse-instinct" data-en-alt="pulse-instinct" data-zh-alt="pulse-instinct" loading="lazy">
-          <video class="clip" src="assets/clips/pulse-instinct.mp4" poster="assets/shots/pulse-instinct.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Pulse Instinct</h3>
-        <p class="where" data-en="Product · preference testing" data-zh="产品 · 偏好测试">Product · preference testing</p>
-        <p class="one" data-en="Built a preference-testing web app that records choices instead of asking people to self-report." data-zh="做了一款偏好测试 Web 应用：记录选择，而不是让人自述。">Built a preference-testing web app that records choices instead of asking people to self-report.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Product · Brand · UX/UI · Backend · Film" data-zh="产品 · 品牌 · 交互/界面 · 后端 · 影片">Product · Brand · UX/UI · Backend · Film</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Pairwise choice tests · server-side aggregation into a preference profile · own brand, site and promo film" data-zh="成对选项测试 · 服务端聚合成偏好画像 · 自有品牌、官网与宣传片">Pairwise choice tests · server-side aggregation into a preference profile · own brand, site and promo film</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="None in the product." data-zh="产品中没有 AI。">None in the product.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Angular 15 · Node/Express · PostgreSQL" data-zh="Angular 15 · Node/Express · PostgreSQL">Angular 15 · Node/Express · PostgreSQL</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://app2.pulseinstinct.com/" target="_blank" rel="noopener" data-en="app2.pulseinstinct.com" data-zh="app2.pulseinstinct.com">app2.pulseinstinct.com</a></dd>
-        </dl>
-      </article>
-
-      <article class="card compact">
-        <a class="shot" href="https://edenne.life/" target="_blank" rel="noopener">
-          <img src="assets/shots/edenne.jpg" alt="edenne" data-en-alt="edenne" data-zh-alt="edenne" loading="lazy">
-          <video class="clip" src="assets/clips/edenne.mp4" poster="assets/shots/edenne.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Edenne</h3>
-        <p class="where" data-en="Brand + app prototype" data-zh="品牌 + App 原型">Brand + app prototype</p>
-        <p class="one" data-en="Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain." data-zh="做了品牌、欢迎站和一个只在手机上运行的陪伴 App 原型，各自跑在独立子域上。">Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Brand strategy · Identity · Spatial UI · App prototype · Deployment" data-zh="品牌策略 · 视觉识别 · 空间化界面 · App 原型 · 部署">Brand strategy · Identity · Spatial UI · App prototype · Deployment</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Welcome site at the apex · app prototype with hash routes (world, environment, gallery) · a separate world editor · two deployments, apex and app subdomain, both with TLS" data-zh="主域上的欢迎站 · 带 hash 路由的 App 原型（世界 / 环境 / 画廊）· 独立的世界编辑器 · 两套部署，主域与 app 子域都已配置 TLS">Welcome site at the apex · app prototype with hash routes (world, environment, gallery) · a separate world editor · two deployments, apex and app subdomain, both with TLS</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="None in the prototype: the companion AI is a separate product, not claimed here." data-zh="原型中没有 AI：陪伴型 AI 是另一个产品，不在这个案例里冒充。">None in the prototype: the companion AI is a separate product, not claimed here.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Static pages · two Render services · own domain and subdomain" data-zh="静态页面 · 两个 Render 服务 · 自有域名与子域">Static pages · two Render services · own domain and subdomain</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://edenne.life/" target="_blank" rel="noopener" data-en="edenne.life" data-zh="edenne.life">edenne.life</a> · <a href="https://app.edenne.life/" target="_blank" rel="noopener" data-en="app.edenne.life" data-zh="app.edenne.life">app.edenne.life</a></dd>
-        </dl>
-      </article>
-
-      <article class="card compact">
-        <a class="shot" href="work/welaab/" >
-          <img src="assets/shots/welaab.jpg" alt="welaab" data-en-alt="welaab" data-zh-alt="welaab" loading="lazy">
-          <video class="clip" src="assets/clips/welaab.mp4" poster="assets/shots/welaab.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Welaab</h3>
-        <p class="where" data-en="Brand identity · client system" data-zh="品牌识别 · 客户系统">Brand identity · client system</p>
-        <p class="one" data-en="Built a precision-skincare platform's identity system and delivered it as a live page, not a PDF." data-zh="为一个精准护肤平台搭建完整识别系统，交付形式是在线页面，不是 PDF。">Built a precision-skincare platform's identity system and delivered it as a live page, not a PDF.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Brand strategy · Identity · Design system · App UI direction" data-zh="品牌策略 · 视觉识别 · 设计系统 · App 界面方向">Brand strategy · Identity · Design system · App UI direction</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Logo construction and usage rules · app-icon set with export sizes · colour roles · type system · voice rules · interface direction" data-zh="Logo 制图与使用规范 · 导出尺寸齐全的 App 图标组 · 色彩分工 · 字体系统 · 文案语气规范 · 界面方向">Logo construction and usage rules · app-icon set with export sizes · colour roles · type system · voice rules · interface direction</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="None." data-zh="无。">None.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Hand-written HTML and CSS · self-hosted fonts" data-zh="手写 HTML/CSS · 字体自托管">Hand-written HTML and CSS · self-hosted fonts</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="work/welaab/" data-en="Live spec page" data-zh="在线规范页面">Live spec page</a></dd>
-        </dl>
-      </article>
-
-      <article class="card compact">
-        <a class="shot" href="https://ancientscienceofchina.com/" target="_blank" rel="noopener">
-          <img src="assets/shots/asoc.jpg" alt="asoc" data-en-alt="asoc" data-zh-alt="asoc" loading="lazy">
-          <video class="clip" src="assets/clips/asoc.mp4" poster="assets/shots/asoc.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Ancient Science of China</h3>
-        <p class="where" data-en="Publishing · research archive" data-zh="出版 · 研究档案">Publishing · research archive</p>
-        <p class="one" data-en="Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines." data-zh="上线了一部带出处标注的中国古代科学思想目录，为人读，也为 AI 答引擎读。">Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="我负责">Scope</dt>
-          <dd data-en="Editorial · Information architecture · Web build" data-zh="编辑 · 信息架构 · 网站实现">Editorial · Information architecture · Web build</dd>
-          <dt data-en="Features" data-zh="系统 / 功能">Features</dt>
-          <dd data-en="Long-form entries with sources tagged · catalogue organised by masterpiece, scholar, institution and dynasty" data-zh="长篇条目带出处标注 · 按典籍、学者、机构与朝代组织目录">Long-form entries with sources tagged · catalogue organised by masterpiece, scholar, institution and dynasty</dd>
-          <dt data-en="AI" data-zh="AI">AI</dt>
-          <dd data-en="None — the archive is structured for answer engines, not generated by them." data-zh="无 AI。内容为答引擎结构化，但不是 AI 生成。">None — the archive is structured for answer engines, not generated by them.</dd>
-          <dt data-en="Stack" data-zh="技术栈">Stack</dt>
-          <dd data-en="Next.js · static catalogue · own domain" data-zh="Next.js · 静态目录 · 自有域名">Next.js · static catalogue · own domain</dd>
-          <dt data-en="Verify" data-zh="可验证">Verify</dt>
-          <dd class="proof"><a href="https://ancientscienceofchina.com/" target="_blank" rel="noopener" data-en="ancientscienceofchina.com" data-zh="ancientscienceofchina.com">ancientscienceofchina.com</a></dd>
-        </dl>
-      </article>
-    </div>
-  </section>
-</div>
-
-<div class="wrap">
   <section id="how">
     <p class="label" data-en="How I work" data-zh="工作方式">How I work</p>
     <h2 data-en="I set the direction, agents build, and I check what goes live." data-zh="我定方向，Agent 写代码，上线前我逐项核对。">I set the direction, agents build, and I check what goes live.</h2>
@@ -1099,9 +1147,27 @@
 </footer>
 
 <script src="assets/particles-bg.js?v=2" defer></script>
+<script src="assets/circular-carousel.js?v=4" defer></script>
 <script>
 /* Particles background preset (fixed palette on the black base — no scroll retint). */
 document.addEventListener('DOMContentLoaded', function () {
+  if (window.createCircularCarousel) {
+    window.lareesaCarousel = window.createCircularCarousel(document.getElementById('projects-carousel'), {
+      items: [
+        { src: 'assets/shots/robotist.jpg', href: 'https://robotist.com.au/', title: 'Robotist', client: 'Robotist' },
+        { src: 'assets/shots/brainybaobei.jpg', href: 'https://brainybaobei.com/', title: 'BrainyBaobei', client: 'BrainyBaobei' },
+        { src: 'assets/shots/neolabcare.jpg', href: 'https://neolabcare.com/', title: 'NeoLabCare', client: 'NeoLabCare' },
+        { src: 'assets/agent-work/pulse-growth-engine.webp', href: '#contact', title: 'Pulse Growth Engine', client: 'Pulse Branding' },
+        { src: 'assets/shots/gramlingo.jpg', href: 'https://gramlingo.online/', title: 'GramLingo', client: 'GramLingo' },
+        { src: 'assets/shots/pulse-instinct.jpg', href: 'https://app2.pulseinstinct.com/', title: 'Pulse Instinct', client: 'Pulse Instinct' }
+      ],
+      preset: 'orbit', intro: 'spin', cardWidth: 256, aspectRatio: 1.333, speed: 8,
+      captions: true, gap: 0, tilt: -10, curve: 0, perspective: 1500,
+      autoplay: 'drift', interval: 3, direction: 'left', momentum: 0.1, snap: true,
+      pauseOnHover: false, focusOnClick: true, draggable: true, parallax: 0.58,
+      stretch: 0.68, fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10
+    });
+  }
   if (!window.createParticlesBackground) return;
   window.createParticlesBackground(document.getElementById('bg-wrap'), document.getElementById('bg'), {
     particleColors: ["#f97316", "#7c3aed", "#eab308"],
@@ -1485,6 +1551,22 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 
-<script src="assets/opener/opener.js?v=19" defer></script>
+<script>
+(function () {
+  var bar = document.querySelector('.filters');
+  if (!bar) return;
+  var cards = [].slice.call(document.querySelectorAll('#work .card'));
+  bar.addEventListener('click', function (e) {
+    var btn = e.target.closest('button[data-filter]');
+    if (!btn) return;
+    var f = btn.getAttribute('data-filter');
+    [].forEach.call(bar.querySelectorAll('button'), function (b) { b.classList.toggle('on', b === btn); });
+    cards.forEach(function (c) {
+      c.hidden = f !== 'all' && (c.getAttribute('data-tags') || '').split(' ').indexOf(f) < 0;
+    });
+  });
+})();
+</script>
+<script src="assets/opener/opener.js?v=21" defer></script>
 </body>
 </html>

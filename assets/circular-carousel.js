@@ -1,0 +1,252 @@
+/* React Bits "CircularCarousel" (orbit preset) ported to a classic script.
+ * Keeps the orbit ring, intro spin, pointer drag, hover pause, focus-on-click
+ * and autoplay drift. No React runtime needed. Items are real project links.
+ *   var api = createCircularCarousel(rootEl, props);
+ */
+(function () {
+  var TO_RAD = Math.PI / 180;
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var wrap = function (d) { return ((((d + 180) % 360) + 360) % 360) - 180; };
+  var easeOut = function (t) { return 1 - Math.pow(1 - clamp(t, 0, 1), 4); };
+
+  var DEFAULTS = {
+    items: [], preset: 'orbit', intro: 'spin', cardWidth: 256, aspectRatio: 1.333,
+    speed: 8, gap: 0, tilt: -10, curve: 0, perspective: 1500, autoplay: 'drift',
+    direction: 'left', momentum: 0.1, snap: true, pauseOnHover: true,
+    focusOnClick: true, draggable: true, parallax: 0.58, stretch: 0.68,
+    fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10
+  };
+
+  window.createCircularCarousel = function (root, props) {
+    if (!root) return null;
+    var p = {};
+    Object.keys(DEFAULTS).forEach(function (k) { p[k] = props && props[k] != null ? props[k] : DEFAULTS[k]; });
+    var items = p.items && p.items.length ? p.items : [];
+    if (!items.length) return null;
+
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    if (reduce) { p.autoplay = 'off'; p.intro = 'none'; }
+    var n = items.length, step = 360 / n;
+    var cardW = Math.max(40, p.cardWidth);
+    var cardH = cardW / clamp(p.aspectRatio, 0.2, 5);
+    var spread = 1.45; /* orbit preset */
+    var radius = Math.max((cardW + p.gap) / (2 * Math.sin(Math.PI / n)) * 1.45, cardW * 0.6);
+    var dir = p.direction === 'right' ? 1 : -1;
+    var state = {
+      angle: 0, velocity: 0, target: null, drag: false, hover: false,
+      press: null, introStart: 0, introDone: reduce || p.intro === 'none',
+      yaw: 0, pitch: 0, pointerInside: false, fit: 1, last: 0, holdUntil: 0
+    };
+
+    root.style.setProperty('--cc-fade', p.fadeColor);
+    root.style.setProperty('--cc-radius', Math.max(0, p.cornerRadius) + 'px');
+    root.style.setProperty('--cc-inner', (1 - clamp(p.innerShade, 0, 1)).toFixed(3));
+    if (p.draggable) root.setAttribute('data-draggable', '');
+    root.setAttribute('data-shape', p.preset);
+    root.setAttribute('data-axis', 'y');
+    root.tabIndex = 0;
+
+    var view = document.createElement('div'); view.className = 'circular-carousel__view';
+    var stage = document.createElement('div'); stage.className = 'circular-carousel__stage';
+    var camera = document.createElement('div'); camera.className = 'circular-carousel__camera';
+    var ring = document.createElement('div'); ring.className = 'circular-carousel__ring';
+    camera.appendChild(ring); stage.appendChild(camera); view.appendChild(stage);
+    root.appendChild(view);
+
+    var cards = items.map(function (item, i) {
+      var card = document.createElement('div');
+      card.className = 'circular-carousel__card';
+      card.setAttribute('data-cc-index', i);
+      card.setAttribute('role', 'group');
+      card.setAttribute('aria-label', (item.title || item.alt || 'Project') + ', ' + (i + 1) + ' of ' + n);
+      card.style.width = cardW + 'px';
+      card.style.height = cardH + 'px';
+      var a = document.createElement('a');
+      a.href = item.href || '#work';
+      if (/^https?:/.test(a.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      a.setAttribute('aria-label', (item.title || '') + (item.client ? ' — ' + item.client : ''));
+      var img = document.createElement('img');
+      img.className = 'circular-carousel__photo';
+      img.src = item.src; img.alt = item.alt || ''; img.draggable = false; img.decoding = 'async';
+      var inner = document.createElement('div'); inner.className = 'circular-carousel__inner';
+      var shade = document.createElement('div'); shade.className = 'circular-carousel__shade';
+      a.appendChild(img); a.appendChild(inner); a.appendChild(shade); card.appendChild(a);
+      ring.appendChild(card);
+      return card;
+    });
+
+    var caption = document.createElement('div'); caption.className = 'circular-carousel__caption';
+    var title = document.createElement('span'); title.className = 'circular-carousel__title';
+    var client = document.createElement('span'); client.className = 'circular-carousel__client';
+    caption.appendChild(title); caption.appendChild(client); root.appendChild(caption);
+    var live = document.createElement('div'); live.className = 'circular-carousel__live';
+    live.setAttribute('aria-live', 'polite'); root.appendChild(live);
+
+    function measure() {
+      var w = root.clientWidth || 1, h = root.clientHeight || 1;
+      /* tighter orbit on phones so the covers stay readable */
+      var spread = w < 600 ? 0.95 : 1.45;
+      radius = Math.max((cardW + p.gap) / (2 * Math.sin(Math.PI / n)) * spread, cardW * 0.6);
+      var span = 2 * (radius + cardW / 2);
+      state.fit = clamp(Math.min(w * 0.94 / span, (h - 70) / (cardH + 90)), 0.18, 1.4);
+      stage.style.perspective = p.perspective + 'px';
+      stage.style.transform = 'translate3d(0,-4%,0) scale(' + state.fit.toFixed(3) + ')';
+    }
+
+    function render(now) {
+      var spin = 0;
+      if (!state.introDone) {
+        var t = now - state.introStart;
+        spin = -300 * dir * (1 - easeOut(t / 1800));
+        if (t >= 1800) state.introDone = true;
+      }
+      var angle = state.angle + spin;
+      var R = radius * (1 + p.stretch * 0.12 * Math.min(1, Math.abs(state.velocity) / 420));
+      camera.style.transform = 'translate3d(0,0,' + (-R) + 'px) rotateX(' + (p.tilt + state.pitch) + 'deg) rotateY(' + state.yaw + 'deg)';
+      ring.style.transform = 'rotateY(' + angle.toFixed(3) + 'deg)';
+      var active = 0, best = 2;
+      for (var i = 0; i < n; i++) {
+        var base = i * step;
+        var world = wrap(base + angle);
+        cards[i].style.transform = 'rotateY(' + base.toFixed(3) + 'deg) translateZ(' + R.toFixed(2) + 'px) rotateY(' + (-base - angle).toFixed(3) + 'deg)';
+        var facing = Math.cos(world * TO_RAD);
+        var fade = p.depthFade * Math.pow((1 - facing) / 2, 1.25);
+        cards[i].style.setProperty('--cc-depth', fade.toFixed(3));
+        cards[i].style.opacity = (1 - fade * 0.85).toFixed(3);
+        if (Math.abs(world) < best) { best = Math.abs(world); active = i; }
+      }
+      var item = items[active];
+      var tTxt = item.title || item.alt || '';
+      if (title.textContent !== tTxt) {
+        title.textContent = tTxt;
+        client.textContent = item.client ? 'Client · ' + item.client : '';
+        live.textContent = tTxt + (item.client ? ', ' + item.client : '') + ', ' + (active + 1) + ' of ' + n;
+      }
+    }
+
+    var raf = 0, visible = true;
+    function frame(now) {
+      raf = 0;
+      if (!visible || document.hidden) return;
+      var dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 1 / 60;
+      state.last = now;
+      var paused = (p.pauseOnHover && state.hover) || state.drag || now < state.holdUntil;
+      if (state.target !== null) {
+        var damping = 21.7; /* 2*sqrt(118) */
+        var remain = dt;
+        while (remain > 0) {
+          var hh = Math.min(remain, 1 / 240);
+          state.velocity += (118 * (state.target - state.angle) - damping * state.velocity) * hh;
+          state.angle += state.velocity * hh;
+          remain -= hh;
+        }
+        if (Math.abs(state.target - state.angle) < 0.004 && Math.abs(state.velocity) < 0.03) {
+          state.angle = state.target; state.velocity = 0; state.target = null;
+        }
+      } else if (!state.drag) {
+        var cruise = (p.autoplay === 'drift' && !paused && state.introDone) ? p.speed * dir : 0;
+        var tau = 0.18 + p.momentum * 1.5;
+        state.velocity += (cruise - state.velocity) * (1 - Math.exp(-dt / tau));
+        state.angle += state.velocity * dt;
+        if (p.snap && cruise === 0 && Math.abs(state.velocity) < 9) state.target = Math.round(state.angle / step) * step;
+      }
+      var ease = 1 - Math.exp(-dt / 0.35);
+      var aimYaw = state.pointerInside ? (state.pointerX || 0) * p.parallax * 9 : 0;
+      var aimPitch = state.pointerInside ? -(state.pointerY || 0) * p.parallax * 6 : 0;
+      state.yaw += (aimYaw - state.yaw) * ease;
+      state.pitch += (aimPitch - state.pitch) * ease;
+      render(now);
+      raf = requestAnimationFrame(frame);
+    }
+    function wake() { if (!raf && visible && !document.hidden) { state.last = 0; raf = requestAnimationFrame(frame); } }
+
+    function nearest(angle) { return Math.round(angle / step) * step; }
+
+    root.addEventListener('pointerenter', function (e) {
+      if (e.pointerType === 'mouse') { state.hover = true; state.pointerInside = true; wake(); }
+    });
+    root.addEventListener('pointerleave', function (e) {
+      if (e.pointerType === 'mouse') { state.hover = false; state.pointerInside = false; wake(); }
+    });
+    root.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'mouse') {
+        var r = root.getBoundingClientRect();
+        state.pointerX = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
+        state.pointerY = clamp(((e.clientY - r.top) / r.height) * 2 - 1, -1, 1);
+        state.pointerInside = true;
+      }
+      var press = state.press;
+      if (!press || press.id !== e.pointerId || !p.draggable) { wake(); return; }
+      var delta = e.clientX - press.x;
+      if (!press.moved) {
+        if (Math.abs(delta) < 5) return;
+        press.moved = true; state.drag = true; state.target = null;
+        root.setAttribute('data-dragging', '');
+        try { root.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      state.angle = press.angle + (e.clientX - press.x) * 180 / (Math.PI * radius * state.fit);
+      state.velocity = 0;
+      wake();
+    });
+    function release(e) {
+      var press = state.press;
+      if (!press || press.id !== e.pointerId) return;
+      state.press = null;
+      if (!press.moved) return;
+      state.drag = false;
+      root.removeAttribute('data-dragging');
+      state.holdUntil = performance.now() + 400;
+      if (p.snap) state.target = nearest(state.angle);
+      wake();
+    }
+    root.addEventListener('pointerdown', function (e) {
+      if (!p.draggable || e.button !== 0) return;
+      state.press = { id: e.pointerId, x: e.clientX, angle: state.angle, moved: false };
+    });
+    root.addEventListener('pointerup', release);
+    root.addEventListener('pointercancel', release);
+    root.addEventListener('click', function (e) {
+      if (state.drag || (state.press && state.press.moved)) { e.preventDefault(); return; }
+      var card = e.target.closest ? e.target.closest('[data-cc-index]') : null;
+      if (!card) return;
+      var i = Number(card.getAttribute('data-cc-index'));
+      if (p.focusOnClick) { state.target = -i * step + 360 * Math.round((state.angle + i * step) / 360); state.holdUntil = performance.now() + 2200; wake(); }
+    });
+    root.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { state.target = (state.target || nearest(state.angle)) - step; }
+      else if (e.key === 'ArrowLeft') { state.target = (state.target || nearest(state.angle)) + step; }
+      else return;
+      e.preventDefault(); wake();
+    });
+    root.addEventListener('wheel', function (e) {
+      var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
+      if (!p.draggable || !delta) return;
+      e.preventDefault();
+      state.target = null;
+      state.angle -= delta * 180 / (Math.PI * radius * state.fit);
+      state.holdUntil = performance.now() + 1200;
+      wake();
+    }, { passive: false });
+
+    var ro = new ResizeObserver(function () { measure(); wake(); });
+    ro.observe(root);
+    var io = new IntersectionObserver(function (entries) {
+      visible = entries.some(function (en) { return en.isIntersecting; });
+      if (visible) wake();
+      else if (raf) { cancelAnimationFrame(raf); raf = 0; state.last = 0; }
+    });
+    io.observe(root);
+    document.addEventListener('visibilitychange', function () {
+      if (document.hidden && raf) { cancelAnimationFrame(raf); raf = 0; }
+      else wake();
+    });
+
+    if (!reduce) state.introStart = performance.now();
+    measure();
+    render(performance.now());
+    root.setAttribute('data-ready', '');
+    wake();
+    root.__cc = { state: state, settings: p };
+    return { root: root, items: items, settings: p, wake: wake };
+  };
+})();

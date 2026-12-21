@@ -331,7 +331,7 @@
     handTarget = handDur;
     handCurrent = handDur;
     state = 'loop';
-    root.classList.add('is-finale', 'is-curtain');
+    root.classList.add('is-finale', 'is-curtain', 'is-showcase');
     setRail(1);
     playLoop();
   }
@@ -504,6 +504,7 @@
     else if (current < riseDur - 0.08 && (active === RISE || active === GAZE)) layer = RISE;
     else layer = HAND;
     activate(layer);
+    root.classList.toggle('is-showcase', layer === HAND || state === 'loop');
 
     if (layer === GAZE) {
       frameClip(GAZE, 0);
