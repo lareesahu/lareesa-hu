@@ -138,15 +138,17 @@
   .nb{white-space:nowrap}
 
   /* Entry cards into the work, before either collection */
-  .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(22px,3vw,36px)}
+  .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:0}
   .entry-card{display:flex;flex-direction:column;gap:12px;min-height:190px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border-color .25s,background .25s,transform .25s}
   .entry-card:hover{border-color:var(--accent);background:rgba(255,143,208,.07);transform:translateY(-2px)}
   .entry-type{font-family:var(--serif);font-size:clamp(1.3rem,2.2vw,1.85rem);line-height:1.1}
   .entry-desc{max-width:38ch;color:var(--muted);font-size:.95rem;line-height:1.55}
   .entry-go{margin-top:auto;color:var(--accent);font-size:.82rem;letter-spacing:.06em}
+.entry-go i{font-style:normal;display:inline-block;margin-left:.45em;transition:transform .25s}
+.entry-card:hover .entry-go i{transform:translate(2px,-2px)}
   @media (max-width:700px){.entry-grid{grid-template-columns:1fr}.entry-card{min-height:0}}
   /* Lightweight project filters */
-  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:clamp(20px,2.6vw,32px) 0 0}
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin:0}
   .filters button{font:inherit;font-size:.74rem;letter-spacing:.06em;padding:7px 13px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
   .filters button:hover{color:var(--ink);border-color:var(--accent)}
   .filters button.on{background:var(--accent);border-color:var(--accent);color:#0b0a10}
@@ -255,12 +257,6 @@
     font-family:var(--serif-mixed);font-weight:400;letter-spacing:0;
   }
   html[lang="zh"] h1{font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.18;word-break:keep-all;overflow-wrap:normal}
-  @media (max-width:700px){ html[lang="zh"] h1 .h1b{display:block} }
-  html[lang="zh"] h1 .svc{
-    display:block;margin-top:.34em;font-family:var(--sans-mixed);
-    font-size:.42em;line-height:1.5;letter-spacing:.02em;color:var(--muted);
-    word-break:keep-all;
-  }
   html[lang="zh"] h2{line-height:1.3;font-size:clamp(1.62rem,3.7vw,2.4rem)}
   html[lang="zh"] .kicker{letter-spacing:.08em;font-size:.84rem}
   html[lang="zh"] .label{letter-spacing:.16em}
@@ -322,14 +318,6 @@
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
   .btn.primary:hover{background:var(--accent);border-color:var(--accent);color:var(--paper)}
-
-  .strip{padding:clamp(22px,3vw,30px) 0 clamp(26px,3.4vw,34px);border-top:1px solid var(--line-soft)}
-  .strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
-  .strip li{
-    font-size:.82rem;letter-spacing:.04em;color:var(--soft);
-    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
-  }
-  .strip .fact{margin:16px 0 0;color:var(--muted);font-size:.88rem}
 
   .label.sub{margin-top:clamp(44px,5vw,64px)}
   .card .one{margin:0 0 14px;font-size:.95rem;color:var(--soft)}
@@ -484,7 +472,7 @@
     .reel,.reel.swap .reel-col{transition:none;animation:none}
     .vshot img{transition:none}
   }  </style>
-<link rel="stylesheet" href="assets/opener/opener.css?v=19">
+<link rel="stylesheet" href="assets/opener/opener.css?v=20">
 <link rel="stylesheet" href="assets/circular-carousel.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/","jobTitle":"Brand, product and AI systems","email":"mailto:Lareesahu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hangzhou","addressCountry":"CN"},"sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
 </head>
@@ -528,9 +516,8 @@
     </div>
 
     <div class="opener__copy hero-copy">
-    <p class="kicker rise" data-en="Brand · Product · AI systems" data-zh="品牌 · 产品 · AI 系统">Brand · Product · AI systems</p>
-    <h1 class="rise" data-en="I ship products&lt;br&gt;with AI agents."
-        data-zh="协同<span class='nb'>AI Agent</span><span class='h1b'>从<span class='nb'>0-1</span>落地项目</span><span class='svc'>调研-策划-品牌-设计-开发-电商-增长</span>">I ship products<br>with AI agents.</h1>
+    <h1 class="rise" data-en="Evolving businesses for a new era.&lt;br&gt;Crafting brands for hearts and AIs."
+        data-zh="让生意随新时代进化。&lt;br&gt;为人心与 AI，打造品牌。">Evolving businesses for a new era.<br>Crafting brands for hearts and AIs.</h1>
     <p class="lede rise"
        data-en="I take products from idea to launch, combining business strategy, brand, product design and AI-powered development. Partner at Robotist. Founder of Pulse Branding."
        data-zh="从商业策略、品牌与产品设计，到 AI 驱动的开发和正式上线，我负责把想法变成真正运行的产品。Robotist 合伙人，Pulse Branding 创始人。">
@@ -573,48 +560,24 @@
 <div class="wrap">
   <section class="entry" aria-label="Explore the work">
     <p class="label" data-en="Explore the work" data-zh="从这里开始">Explore the work</p>
-    <h2 data-en="Pick where to start." data-zh="想看什么，就先看什么。">Pick where to start.</h2>
     <div class="entry-grid">
       <a class="entry-card" href="#work">
         <span class="entry-type" data-en="Projects" data-zh="项目">Projects</span>
-        <span class="entry-desc" data-en="Brands, products, platforms and systems, with the scope and the live URL." data-zh="品牌、产品、平台与系统，写清负责范围和线上地址。">Brands, products, platforms and systems, with the scope and the live URL.</span>
-        <span class="entry-go" data-en="Browse projects ↗" data-zh="浏览项目 ↗">Browse projects ↗</span>
+        <span class="entry-desc" data-en="Brands, products, platforms, systems" data-zh="品牌、产品、平台、系统">Brands, products, platforms, systems</span>
+        <span class="entry-go"><span data-en="Browse projects" data-zh="浏览项目">Browse projects</span><i aria-hidden="true">↗</i></span>
       </a>
       <a class="entry-card" href="#videos">
         <span class="entry-type" data-en="Video library" data-zh="视频库">Video library</span>
-        <span class="entry-desc" data-en="A visual index of films from those projects — ads, brand films and interviews." data-zh="这些项目的影片索引：广告、品牌片与访谈。">A visual index of films from those projects — ads, brand films and interviews.</span>
-        <span class="entry-go" data-en="Browse videos ↗" data-zh="浏览视频 ↗">Browse videos ↗</span>
+        <span class="entry-desc" data-en="A visual index of video content from projects" data-zh="项目视频内容的视觉索引">A visual index of video content from projects</span>
+        <span class="entry-go"><span data-en="Browse videos" data-zh="浏览视频">Browse videos</span><i aria-hidden="true">↗</i></span>
       </a>
     </div>
   </section>
 </div>
 
 <div class="wrap">
-  <section class="strip" aria-label="Capabilities">
-    <ul>
-      <li data-en="Brand systems" data-zh="品牌系统">Brand systems</li>
-      <li data-en="Product strategy" data-zh="产品策略">Product strategy</li>
-      <li data-en="UX/UI" data-zh="交互/界面">UX/UI</li>
-      <li data-en="Web products" data-zh="Web 产品">Web products</li>
-      <li data-en="AI integration" data-zh="AI 集成">AI integration</li>
-      <li data-en="Agent-directed development" data-zh="Agent 主导的开发">Agent-directed development</li>
-    </ul>
-    <p class="fact" data-en="Live work across consumer, healthcare, education, robotics and B2B — from strategy through deployment"
-       data-zh="线上运行的项目覆盖消费、医疗、教育、机器人与 B2B —— 从策略一直到上线">Live work across consumer, healthcare, education, robotics and B2B — from strategy through deployment</p>
-  </section>
-</div>
-
-<div class="wrap">
   <section id="work">
-    <p class="label" data-en="Work you can check" data-zh="可直接核对的项目">Work you can check</p>
-    <h2 data-en="You can check the URL, repository and scope."
-    data-zh="线上地址、代码仓库和负责范围，都能核对。">You can check the URL, repository and scope.</h2>
-    <p class="section-intro"
-       data-en="Each card states what I owned, what the system does, where AI is used and where it is not, and where you can check it. The rest of the live projects follow underneath."
-       data-zh="每张卡片写清：我负责什么、系统做了什么、哪里用了 AI、哪里没有，以及你可以去哪儿验证。其余在线上运行的项目跟在下面。">
-      Each card states what I owned, what the system does, where AI is used and where it is
-      not, and where you can check it. The rest of the live projects follow underneath.
-    </p>
+    <p class="label" data-en="Projects" data-zh="项目">Projects</p>
     <div class="filters" role="group" aria-label="Filter projects">
       <button type="button" class="on" data-filter="all" data-en="All" data-zh="全部">All</button>
       <button type="button" data-filter="strategy" data-en="Strategy" data-zh="策略">Strategy</button>
@@ -879,11 +842,6 @@
 <div class="wrap">
   <section id="videos">
     <p class="label" data-en="Video library" data-zh="视频库">Video library</p>
-    <h2 data-en="Product ads and founder interviews, each with a job."
-        data-zh="从产品广告到创始人访谈，每支片子都有明确的传播任务。">Product ads and founder interviews, each with a job.</h2>
-    <p class="section-intro"
-       data-en="A collection of films and video content from different projects, including product campaigns, brand videos, showreels and interviews. Browse the collection or jump straight to a video that interests you."
-       data-zh="不同项目的影片合集，包括产品广告、品牌片、宣传片与访谈。可以按集合浏览，也可以直接挑一支想看的。">A collection of films and video content from different projects, including product campaigns, brand videos, showreels and interviews. Browse the collection or jump straight to a video that interests you.</p>
 
     <h3 class="vgroup"><span data-en="Vertical ads" data-zh="竖版广告">Vertical ads</span><b>4</b></h3>
     <div class="vgrid vert">
@@ -1147,7 +1105,7 @@
 </footer>
 
 <script src="assets/particles-bg.js?v=2" defer></script>
-<script src="assets/circular-carousel.js?v=5" defer></script>
+<script src="assets/circular-carousel.js?v=6" defer></script>
 <script>
 /* Particles background preset (fixed palette on the black base — no scroll retint). */
 document.addEventListener('DOMContentLoaded', function () {
@@ -1165,7 +1123,7 @@ document.addEventListener('DOMContentLoaded', function () {
       captions: true, gap: 0, tilt: -10, curve: 0, perspective: 1500,
       autoplay: 'drift', interval: 3, direction: 'left', momentum: 0.1, snap: true,
       pauseOnHover: false, focusOnClick: true, draggable: true, parallax: 0.58,
-      stretch: 0.68, fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10,
+      stretch: 0.68, fadeColor: '#000000', depthFade: 0, innerShade: 0, cornerRadius: 10,
       autoStart: false   /* dormant until opener.js starts the palm loop: then the spin intro fades in */
     });
   }

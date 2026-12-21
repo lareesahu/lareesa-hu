@@ -46,7 +46,7 @@
 
     root.style.setProperty('--cc-fade', p.fadeColor);
     root.style.setProperty('--cc-radius', Math.max(0, p.cornerRadius) + 'px');
-    root.style.setProperty('--cc-inner', (1 - clamp(p.innerShade, 0, 1)).toFixed(3));
+    root.style.setProperty('--cc-inner', clamp(p.innerShade, 0, 1).toFixed(3));
     if (p.draggable) root.setAttribute('data-draggable', '');
     root.setAttribute('data-shape', p.preset);
     root.setAttribute('data-axis', 'y');
