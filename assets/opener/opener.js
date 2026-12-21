@@ -474,6 +474,10 @@
     p += (rawP - p) * kP;
     if (Math.abs(rawP - p) < 0.00035) p = rawP;
 
+    /* Leaving the released state: scrolling back up from below the track must
+       re-enter the scrub / loop states so the finale scrubs in reverse and the
+       showcase parks again instead of staying stuck on screen. */
+    if (state === 'released' && rawP < 0.998) state = 'loop';
     if (state !== 'released') {
       if (p < HAND_END) {
         if (state !== 'scrub') resetToScrub();
