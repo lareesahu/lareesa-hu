@@ -24,10 +24,10 @@
    view). Scrolling back up re-scrubs everything in reverse and parks the
    carousel again — the next pass replays the spin.
 
-   The scroll playheads are lerped toward the scroll position (12% per
-   frame) so the scrub eases in and out instead of tracking the wheel
-   one-to-one. The scroll progress also drives the opening copy: it
-   leaves line by line (masked slide-ups, word wave, CTAs last).
+   The scroll progress itself is low-pass filtered (≈0.17 s time constant,
+   Webflow-style momentum) before it drives anything, so the whole scrub
+   glides forward on a wheel step and settles instead of stepping with the
+   wheel; the copy exit rides the same smoothed playhead.
    ------------------------------------------------------------------ */
 (function () {
   var root = document.querySelector('[data-opener]');
@@ -63,7 +63,10 @@
   var riseDur = dur[RISE];
   var handDur = dur[HAND];
 
-  var p = 0;             // scroll progress through the track, 0..1
+  var p = 0;             // smoothed scroll progress through the track, 0..1
+  var rawP = 0;          // scroll progress straight from the scroll position (target for p)
+  var rawPast = -1;      // px travelled past the bottom of the track
+  var lastTick = 0;
   var qSmooth = 0;       // smoothed copy-exit progress, 0..1
   var fpSmooth = 0;      // smoothed finale playback progress, 0..1
   var target = 0;        // target time on the rise timeline (s)
@@ -380,40 +383,20 @@
 
   function onScroll() {
     var m = progress();
-    p = m.p;
+    rawP = m.p;
+    rawPast = m.past;
 
     /* pointer-events + hint belong to the opening beat */
-    root.classList.toggle('is-copy-out', p > 0.012);
+    root.classList.toggle('is-copy-out', rawP > 0.012);
     if (m.total < 1) return;
 
     /* A jump that is not scrolling — nav / CTA link, End key, hash URL, reload that
        restored a deep position — lands below the opener on purpose: let it go. */
-    if (p >= 0.998 && performance.now() < guardUntil) {
+    if (rawP >= 0.998 && performance.now() < guardUntil) {
       if (!clips[LOOP].loop) enterLoop();
       state = 'released';
-      return;
+      p = rawP;
     }
-
-    if (p < HAND_END) {
-      /* inside the scrub zone (rise and/or hand round 1) — also when scrolling back up
-         out of the loop tail or back from below the opener */
-      if (state !== 'scrub') resetToScrub();
-      else {
-        target = riseTargetAt(p);
-        handTarget = handProgressAt(p) * handDur;
-      }
-      setRail(p);
-      syncScene();
-      return;
-    }
-
-    /* Hand round 1 is complete: the palm loop takes over while the stage is pinned,
-       keeps looping through the tail of the track, and carries on looping while the
-       opener scrolls away until it is fully out of view. */
-    if (state === 'scrub') enterLoop();
-    state = (p >= 0.998 && m.past > 0.5) ? 'released' : 'loop';
-    setRail(1);
-    syncScene();
   }
 
   /* ---- gaze layer: she looks at the cursor ---------------------------------- */
@@ -445,7 +428,7 @@
     /* looking down is the loop's end pose: left half of the screen walks back to
        0.00 s, right half walks forward to 4.00 s, so the head never swings the wrong way */
     var down = px <= GAZE_MID ? 0 : Math.max(0, gazeDur - 0.02);
-    var w = 1 - smooth(seg(v, 0.46, 0.94));   /* 1 = head raised, 0 = eyes on the laptop */
+    var w = 1 - smooth(seg(v, 0.50, 0.58));   /* once the cursor passes 50vh she looks down at the laptop right away */
     return down + (raised - down) * w;
   }
 
@@ -462,7 +445,7 @@
   }
 
   window.addEventListener('pointermove', function (e) {
-    if (state !== 'scrub' || p > 0.002) return;   /* only matters at the top, before any scroll */
+    if (state !== 'scrub' || rawP > 0.002) return;   /* only matters at the top, before any scroll */
     if (e.pointerType === 'touch') { pointerX = e.clientX; pointerY = e.clientY; pointerActive = true; return; }
     if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     pointerX = e.clientX;
@@ -479,6 +462,32 @@
   /* rAF: lerp the rise playhead toward the scroll target, seek the active clip, run the gaze + type */
   function tick(now) {
     requestAnimationFrame(tick);
+
+    /* ---- scroll momentum: the playhead follows the scroll position through a
+       low-pass filter, so a wheel step keeps the animation gliding forward for a
+       beat and then settles — Webflow-style smoothing, no per-frame jitter ---- */
+    var nw = now || performance.now();
+    if (!lastTick) lastTick = nw;
+    var dt = clamp((nw - lastTick) / 1000, 0.001, 0.05);
+    lastTick = nw;
+    var kP = 1 - Math.exp(-dt / 0.17);
+    p += (rawP - p) * kP;
+    if (Math.abs(rawP - p) < 0.00035) p = rawP;
+
+    if (state !== 'released') {
+      if (p < HAND_END) {
+        if (state !== 'scrub') resetToScrub();
+        target = riseTargetAt(p);
+        handTarget = handProgressAt(p) * handDur;
+        setRail(p);
+        syncScene();
+      } else {
+        if (state === 'scrub') enterLoop();
+        state = (rawP >= 0.998 && rawPast > 0.5) ? 'released' : 'loop';
+        setRail(1);
+        syncScene();
+      }
+    }
 
     var q = clamp01(p / COPY_SPAN);
     qSmooth += (q - qSmooth) * 0.16;
@@ -517,7 +526,7 @@
 
     /* ---- gaze: cursor-driven while at the top; the moment scrolling starts she
        turns back to the work (end pose == the rise's first frame) ---- */
-    var scrolling = p > 0.002;
+    var scrolling = rawP > 0.002;
     /* the moment scrolling starts she turns back to the work (end pose == the rise's
        first frame) — whether or not a pointer is over the page (wheel without a move) */
     if (scrolling) gazeTarget = gazeDur;
@@ -556,12 +565,12 @@
     if (layer === RISE) {
       /* ---- rise: the scroll playhead ---- */
       var diff = target - current;
-      if (Math.abs(diff) > 0.004) current += diff * 0.12;
+      if (Math.abs(diff) > 0.004) current += diff * 0.30;
       else current = target;
 
       /* keep the hand playhead tracking while the rise finishes, so the cut lands on frame */
       var hd0 = handTarget - handCurrent;
-      if (Math.abs(hd0) > 0.004) handCurrent += hd0 * 0.12;
+      if (Math.abs(hd0) > 0.004) handCurrent += hd0 * 0.30;
       else handCurrent = handTarget;
 
       var local = clamp(current, 0, Math.max(0, riseDur - 0.02));
@@ -578,7 +587,7 @@
 
     /* ---- hand round 1: the scroll playhead, scrubbed frame by frame ---- */
     var hdiff = handTarget - handCurrent;
-    if (Math.abs(hdiff) > 0.004) handCurrent += hdiff * 0.12;
+    if (Math.abs(hdiff) > 0.004) handCurrent += hdiff * 0.30;
     else handCurrent = handTarget;
 
     var hlocal = clamp(handCurrent, 0, Math.max(0, handDur - 0.02));

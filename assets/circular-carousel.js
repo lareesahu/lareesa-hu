@@ -42,7 +42,8 @@
       angle: 0, velocity: 0, target: null, drag: false, hover: false,
       press: null, introStart: 0, introDone: reduce || p.intro === 'none',
       started: p.autoStart !== false,
-      yaw: 0, pitch: 0, pointerInside: false, fit: 1, last: 0, holdUntil: 0
+      yaw: 0, pitch: 0, pointerInside: false, fit: 1, last: 0, holdUntil: 0,
+      active: -1, captionIdx: -1, sparkPrev: -1
     };
 
     root.style.setProperty('--cc-fade', p.fadeColor);
@@ -105,6 +106,35 @@
       stage.style.transform = 'translate3d(0,-4%,0) scale(' + state.fit.toFixed(3) + ')';
     }
 
+    /* One-shot spark burst around a card that just rotated into the centre. */
+    function sparkBurst(card) {
+      if (!card || reduce) return;
+      var rr = root.getBoundingClientRect(), cr = card.getBoundingClientRect();
+      if (!rr.width || !cr.width) return;
+      var l = cr.left - rr.left, t = cr.top - rr.top, w = cr.width, h = cr.height;
+      var count = w < 220 ? 10 : 18;
+      for (var i = 0; i < count; i++) {
+        var s = document.createElement('i');
+        s.className = 'cc-spark' + (Math.random() < 0.28 ? ' pk' : '');
+        var side = i % 4, x, y;
+        if (side === 0) { x = l + Math.random() * w; y = t + Math.random() * 4; }
+        else if (side === 1) { x = l + w - Math.random() * 4; y = t + Math.random() * h; }
+        else if (side === 2) { x = l + Math.random() * w; y = t + h - Math.random() * 4; }
+        else { x = l + Math.random() * 4; y = t + Math.random() * h; }
+        var ang = Math.atan2(y - (t + h / 2), x - (l + w / 2)) + (Math.random() - 0.5) * 0.9;
+        var dist = 16 + Math.random() * 48;
+        s.style.left = x.toFixed(1) + 'px';
+        s.style.top = y.toFixed(1) + 'px';
+        s.style.setProperty('--dx', (Math.cos(ang) * dist).toFixed(1) + 'px');
+        s.style.setProperty('--dy', (Math.sin(ang) * dist - 16).toFixed(1) + 'px');
+        s.style.setProperty('--s', (2.4 + Math.random() * 4.6).toFixed(2) + 'px');
+        s.style.setProperty('--life', (0.9 + Math.random() * 0.7).toFixed(2) + 's');
+        s.style.animationDelay = (Math.random() * 0.18).toFixed(2) + 's';
+        root.appendChild(s);
+        (function (el) { setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2000); })(s);
+      }
+    }
+
     function render(now) {
       var spin = 0;
       if (!state.introDone) {
@@ -116,7 +146,7 @@
       var R = radius * (1 + p.stretch * 0.12 * Math.min(1, Math.abs(state.velocity) / 420));
       camera.style.transform = 'translate3d(0,0,' + (-R) + 'px) rotateX(' + (p.tilt + state.pitch) + 'deg) rotateY(' + state.yaw + 'deg)';
       ring.style.transform = 'rotateY(' + angle.toFixed(3) + 'deg)';
-      var active = 0, best = 2;
+      var active = 0, best = 361;
       for (var i = 0; i < n; i++) {
         var base = i * step;
         var world = wrap(base + angle);
@@ -125,14 +155,24 @@
         var fade = p.depthFade * Math.pow((1 - facing) / 2, 1.25);
         cards[i].style.setProperty('--cc-depth', fade.toFixed(3));
         cards[i].style.opacity = (1 - fade * 0.85).toFixed(3);
+        /* the card nearest the camera (smallest |world|) is the one in the centre */
         if (Math.abs(world) < best) { best = Math.abs(world); active = i; }
       }
       var item = items[active];
-      var tTxt = item.title || item.alt || '';
-      if (title.textContent !== tTxt) {
+      if (active !== state.active) {
+        state.active = active;
+        for (var ci = 0; ci < n; ci++) cards[ci].classList.toggle('is-front', ci === active);
+        /* sparks fire only once the spin intro has settled and the centre card actually changes */
+        if (state.started && state.introDone && state.sparkPrev !== -1 && state.sparkPrev !== active) sparkBurst(cards[active]);
+        if (state.introDone) state.sparkPrev = active;
+      }
+      if (state.introDone && state.captionIdx !== active) {
+        state.captionIdx = active;
+        var tTxt = item.title || item.alt || '';
         title.textContent = tTxt;
         client.textContent = item.client ? 'Client · ' + item.client : '';
         live.textContent = tTxt + (item.client ? ', ' + item.client : '') + ', ' + (active + 1) + ' of ' + n;
+        caption.classList.remove('is-swap'); void caption.offsetWidth; caption.classList.add('is-swap');
       }
     }
 
@@ -181,6 +221,9 @@
       state.last = 0; state.holdUntil = 0;
       state.introDone = reduce || p.intro === 'none';
       state.introStart = performance.now();
+      state.active = -1; state.captionIdx = -1; state.sparkPrev = -1;
+      title.textContent = ''; client.textContent = '';
+      caption.classList.remove('is-swap');
       root.setAttribute('data-started', '');
       measure();
       render(state.introStart);
@@ -192,6 +235,8 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       state.last = 0; state.angle = 0; state.velocity = 0; state.target = null;
       state.drag = false; state.press = null;
+      state.active = -1; state.captionIdx = -1; state.sparkPrev = -1;
+      caption.classList.remove('is-swap');
       root.removeAttribute('data-started');
     }
     if (state.started) root.setAttribute('data-started', '');

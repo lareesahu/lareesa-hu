@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lareesa Hu — brand, product and AI systems, shipped</title>
-<meta name="description" content="Lareesa Hu — brand, product and AI systems. Live work across brand, product, commerce and AI, with public deployments linked wherever available: Pulse Growth Engine, Firefly Global, Pulse Branding, Welaab, GramLingo, NeoLabCare, BrainyBaobei, Edenne, Ancient Science of China, Pulse Instinct, Robotist.">
+<meta name="description" content="Lareesa Hu — brand, product and AI systems. Live work across brand, product, commerce and AI, with public deployments linked wherever available: Pulse Growth Engine, Firefly Global, GramLingo, NeoLabCare, BrainyBaobei, Edenne, Ancient Science of China, Pulse Instinct, Robotist.">
 <link rel="canonical" href="https://lareesahu.github.io/lareesa-hu/">
 <meta name="theme-color" content="#000000">
+<noscript><style>#page-loader{display:none!important}</style></noscript>
+<script>document.documentElement.classList.add('is-loading');</script>
 <meta name="author" content="Lareesa Hu">
 <!-- Link preview: without these a share on LinkedIn / WeChat / Slack renders as a bare
      text link with no image. og:image must be an absolute URL, 1200x630, and the file
@@ -466,12 +468,197 @@
   @media (prefers-reduced-motion:reduce){
     .reel,.reel.swap .reel-col{transition:none;animation:none}
     .vshot img{transition:none}
-  }  </style>
-<link rel="stylesheet" href="assets/opener/opener.css?v=22">
-<link rel="stylesheet" href="assets/circular-carousel.css?v=3">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/","jobTitle":"Brand, product and AI systems","email":"mailto:Lareesahu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hangzhou","addressCountry":"CN"},"sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
+  }
+  /* ---- page loader: holds the page until the first two clips are fully loaded ---- */
+  html.is-loading,html.is-loading body{overflow:hidden}
+  .loader{
+    position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;
+    background:#07060c;color:var(--ink);overflow:hidden;
+    transition:opacity .9s cubic-bezier(.22,.61,.36,1),visibility .9s;
+  }
+  .loader::before{
+    content:'';position:absolute;width:min(120vmin,980px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 50%,rgba(242,195,107,.2) 0%,rgba(255,143,208,.1) 34%,rgba(7,6,12,0) 68%);
+    filter:blur(8px);animation:ldrAura 3.6s ease-in-out infinite;
+  }
+  .loader::after{
+    content:'';position:absolute;inset:-40%;pointer-events:none;
+    background:conic-gradient(from 0deg,transparent 0deg,rgba(242,195,107,.11) 70deg,transparent 150deg,rgba(255,143,208,.11) 230deg,transparent 310deg);
+    animation:ldrSpin 9s linear infinite;opacity:.8;mix-blend-mode:screen;
+  }
+  .loader__fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .loader__core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .6s ease}
+  .loader__mark{
+    width:74px;height:74px;border-radius:50%;display:grid;place-items:center;
+    font-size:2rem;font-weight:200;color:#120d16;
+    background:linear-gradient(135deg,#ffe6b0 0%,var(--gold) 42%,var(--accent) 100%);
+    box-shadow:0 0 24px rgba(242,195,107,.55),0 0 70px rgba(255,143,208,.3),inset 0 0 0 1px rgba(255,255,255,.5);
+    animation:ldrPulse 2.2s ease-in-out infinite;
+  }
+  .loader__name{margin-top:22px;font-size:.92rem;letter-spacing:.46em;padding-left:.46em;font-weight:500;color:#f4f2f7}
+  .loader__sub{margin-top:10px;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(244,242,247,.48)}
+  .loader__bar{position:relative;width:min(240px,58vw);height:2px;margin-top:30px;background:rgba(255,255,255,.13);overflow:hidden;border-radius:2px}
+  .loader__bar i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--accent),var(--gold));box-shadow:0 0 12px rgba(242,195,107,.6)}
+  .loader__pct{margin-top:12px;font-size:.68rem;letter-spacing:.24em;color:rgba(244,242,247,.55);font-variant-numeric:tabular-nums}
+  .loader.is-done{opacity:0;visibility:hidden;pointer-events:none}
+  .loader.is-done .loader__core{transform:translateY(-14px) scale(.97);opacity:0}
+  @keyframes ldrAura{0%,100%{transform:scale(.94);opacity:.75}50%{transform:scale(1.06);opacity:1}}
+  @keyframes ldrSpin{to{transform:rotate(360deg)}}
+  @keyframes ldrPulse{
+    0%,100%{transform:scale(1);box-shadow:0 0 22px rgba(242,195,107,.5),0 0 60px rgba(255,143,208,.24),inset 0 0 0 1px rgba(255,255,255,.5)}
+    50%{transform:scale(1.05);box-shadow:0 0 34px rgba(242,195,107,.78),0 0 96px rgba(255,143,208,.42),inset 0 0 0 1px rgba(255,255,255,.6)}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .loader::before,.loader::after,.loader__mark{animation:none}
+    .loader,.loader__core{transition:none}
+  }
+  </style>
+<link rel="stylesheet" href="assets/opener/opener.css?v=23">
+<link rel="stylesheet" href="assets/circular-carousel.css?v=4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/","jobTitle":"Brand, product and AI systems","email":"mailto:Lareesahu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hangzhou","addressCountry":"CN"},"sameAs":["https://github.com/lareesahu"]}}</script>
 </head>
 <body class="has-opener">
+<div class="loader" id="page-loader" role="status" aria-live="polite" aria-label="Loading the page">
+  <canvas class="loader__fx" id="loader-fx" aria-hidden="true"></canvas>
+  <div class="loader__core">
+    <div class="loader__mark" aria-hidden="true">L</div>
+    <div class="loader__name">LAREESA HU</div>
+    <div class="loader__sub">Brand · Product · AI Systems</div>
+    <div class="loader__bar"><i></i></div>
+    <div class="loader__pct">00</div>
+  </div>
+</div>
+<script>
+/* Page loader: holds the curtain until 01-gaze + 02-rise are fully buffered. */
+(function () {
+  var loader = document.getElementById('page-loader');
+  if (!loader) return;
+  var root = document.documentElement;
+  root.classList.add('is-loading');
+  var bar = loader.querySelector('.loader__bar i');
+  var pct = loader.querySelector('.loader__pct');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var vids = [];
+  function findVids() {
+    var op = document.querySelector('[data-opener]');
+    if (!op) return;
+    ['0', '1'].forEach(function (n) {
+      var v = op.querySelector('video[data-clip="' + n + '"]');
+      if (v) vids.push(v);
+    });
+  }
+  var t0 = performance.now(), minShow = 1200, done = false, maxWait = 16000;
+
+  /* drifting gold / pink sparks behind the mark */
+  var cv = document.getElementById('loader-fx');
+  var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
+  var sparkRaf = 0, W = 0, H = 0, DPR = 1, sparks = [];
+  function sizeFx() {
+    if (!cv) return;
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    if (ctx) ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+  function seedSparks() {
+    sparks = [];
+    var n = Math.round(Math.min(64, Math.max(30, W * H / 26000)));
+    for (var i = 0; i < n; i++) {
+      sparks.push({
+        x: Math.random() * W, y: Math.random() * H,
+        r: 0.7 + Math.pow(Math.random(), 2) * 3.4,
+        vx: (Math.random() - 0.5) * 9, vy: -(8 + Math.random() * 26),
+        amp: 6 + Math.random() * 22, sw: 0.4 + Math.random() * 1.2, ph: Math.random() * 6.28,
+        tw: 0.8 + Math.random() * 2.4, pk: Math.random() < 0.26, a: 0.35 + Math.random() * 0.55
+      });
+    }
+  }
+  function drawFx(now) {
+    if (!ctx || done) return;
+    ctx.clearRect(0, 0, W, H);
+    var t = now / 1000, dt = 1 / 60;
+    for (var i = 0; i < sparks.length; i++) {
+      var s = sparks[i];
+      s.y += s.vy * dt; s.x += s.vx * dt;
+      if (s.y < -12) { s.y = H + 12; s.x = Math.random() * W; }
+      if (s.x < -12) s.x = W + 12; else if (s.x > W + 12) s.x = -12;
+      var x = s.x + Math.sin(t * s.sw + s.ph) * s.amp;
+      var a = s.a * (0.55 + 0.45 * Math.sin(t * s.tw + s.ph));
+      if (a <= 0.02) continue;
+      var g = ctx.createRadialGradient(x, s.y, 0, x, s.y, s.r * 4.2);
+      if (s.pk) { g.addColorStop(0, 'rgba(255,236,248,' + a.toFixed(3) + ')'); g.addColorStop(0.32, 'rgba(255,150,212,' + (a * 0.62).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,120,180,0)'); }
+      else { g.addColorStop(0, 'rgba(255,248,226,' + a.toFixed(3) + ')'); g.addColorStop(0.32, 'rgba(242,195,107,' + (a * 0.62).toFixed(3) + ')'); g.addColorStop(1, 'rgba(255,160,80,0)'); }
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.arc(x, s.y, s.r * 4.2, 0, 6.2832); ctx.fill();
+    }
+    sparkRaf = requestAnimationFrame(drawFx);
+  }
+  if (cv && ctx && !reduce) {
+    sizeFx(); seedSparks();
+    window.addEventListener('resize', function () { sizeFx(); seedSparks(); });
+    sparkRaf = requestAnimationFrame(drawFx);
+  }
+
+  function frac(v) {
+    try {
+      if (v.error) return 1;
+      var d = v.duration;
+      if (v.readyState >= 4) return 1;
+      if (d && isFinite(d) && v.buffered && v.buffered.length) {
+        var end = v.buffered.end(v.buffered.length - 1);
+        if (end >= d - 0.05) return 1;
+        return Math.min(0.97, end / d);
+      }
+      if (v.readyState >= 3) return 0.85;
+      if (v.readyState >= 2) return 0.45;
+      return 0;
+    } catch (e) { return 0; }
+  }
+  function fully(v) {
+    try {
+      if (v.error) return true;
+      var d = v.duration;
+      if (d && isFinite(d) && v.buffered && v.buffered.length) {
+        if (v.buffered.end(v.buffered.length - 1) >= d - 0.05) return true;
+      }
+      return v.readyState >= 4;
+    } catch (e) { return false; }
+  }
+  function setP(f) {
+    if (bar) bar.style.transform = 'scaleX(' + f.toFixed(3) + ')';
+    if (pct) pct.textContent = (Math.round(f * 100) < 10 ? '0' : '') + Math.round(f * 100);
+  }
+  function finish() {
+    if (done) return;
+    done = true;
+    setP(1);
+    loader.classList.add('is-done');
+    root.classList.remove('is-loading');
+    window.setTimeout(function () {
+      if (loader.parentNode) loader.parentNode.removeChild(loader);
+      if (sparkRaf) cancelAnimationFrame(sparkRaf);
+    }, 1100);
+  }
+  function step() {
+    if (done) return;
+    var s = 0;
+    for (var i = 0; i < vids.length; i++) s += frac(vids[i]);
+    var f = vids.length ? s / vids.length : 1;
+    setP(Math.min(f, 0.985));
+    var all = vids.length ? vids.every(fully) : true;
+    var el = performance.now() - t0;
+    if ((all && el >= minShow) || el > maxWait) { finish(); return; }
+    requestAnimationFrame(step);
+  }
+  function start() {
+    findVids();
+    t0 = performance.now();
+    requestAnimationFrame(step);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start);
+  else start();
+})();
+</script>
 <div class="bg-particles" id="bg-wrap" aria-hidden="true"><canvas id="bg" class="particles-canvas"></canvas></div>
 
 <div class="wrap site-nav">
@@ -548,32 +735,7 @@
 
     <div class="opener__showcase">
       <div id="projects-carousel" class="circular-carousel" aria-label="Key projects" tabindex="0"></div>
-      <div class="gallery-bokeh" aria-hidden="true">
-        <i style="--x:3%;--y:22%;--s:120px;--o:.2;--dur:24s;--delay:-6s;--dx:30px;--dy:-90px;--blur:3px"></i>
-        <i style="--x:10%;--y:58%;--s:46px;--o:.42;--dur:17s;--delay:-2s;--dx:22px;--dy:-70px;--blur:1.2px"></i>
-        <i style="--x:7%;--y:78%;--s:9px;--o:.85;--dur:13s;--delay:-5s;--dx:16px;--dy:-54px;--blur:.3px"></i>
-        <i class="pk" style="--x:18%;--y:10%;--s:22px;--o:.55;--dur:15s;--delay:-8s;--dx:18px;--dy:-46px;--blur:.8px"></i>
-        <i style="--x:26%;--y:34%;--s:8px;--o:.9;--dur:12s;--delay:-1s;--dx:14px;--dy:-40px;--blur:.3px"></i>
-        <i style="--x:33%;--y:66%;--s:62px;--o:.3;--dur:20s;--delay:-11s;--dx:26px;--dy:-76px;--blur:2px"></i>
-        <i class="pk" style="--x:41%;--y:12%;--s:16px;--o:.5;--dur:14s;--delay:-7s;--dx:-16px;--dy:-44px;--blur:.6px"></i>
-        <i style="--x:48%;--y:56%;--s:7px;--o:.85;--dur:11s;--delay:-3s;--dx:12px;--dy:-38px;--blur:.2px"></i>
-        <i style="--x:55%;--y:24%;--s:30px;--o:.45;--dur:16s;--delay:-9s;--dx:20px;--dy:-58px;--blur:1px"></i>
-        <i class="pk" style="--x:61%;--y:72%;--s:88px;--o:.2;--dur:23s;--delay:-13s;--dx:-24px;--dy:-82px;--blur:2.5px"></i>
-        <i style="--x:68%;--y:14%;--s:11px;--o:.8;--dur:12.5s;--delay:-4s;--dx:14px;--dy:-48px;--blur:.4px"></i>
-        <i style="--x:74%;--y:44%;--s:40px;--o:.4;--dur:18s;--delay:-10s;--dx:24px;--dy:-66px;--blur:1px"></i>
-        <i style="--x:80%;--y:64%;--s:6px;--o:.95;--dur:10.5s;--delay:-2s;--dx:-10px;--dy:-34px;--blur:.2px"></i>
-        <i style="--x:86%;--y:20%;--s:70px;--o:.24;--dur:22s;--delay:-12s;--dx:-28px;--dy:-88px;--blur:2.2px"></i>
-        <i class="pk" style="--x:93%;--y:42%;--s:18px;--o:.6;--dur:14.5s;--delay:-6s;--dx:-16px;--dy:-50px;--blur:.6px"></i>
-        <i style="--x:95%;--y:76%;--s:10px;--o:.8;--dur:13s;--delay:-1s;--dx:-14px;--dy:-44px;--blur:.3px"></i>
-        <i style="--x:15%;--y:40%;--s:6px;--o:.9;--dur:11.5s;--delay:-5s;--dx:10px;--dy:-36px;--blur:.2px"></i>
-        <i class="pk" style="--x:52%;--y:8%;--s:52px;--o:.28;--dur:19s;--delay:-14s;--dx:22px;--dy:-70px;--blur:1.8px"></i>
-        <i style="--x:38%;--y:82%;--s:14px;--o:.55;--dur:15.5s;--delay:-8s;--dx:-14px;--dy:-42px;--blur:.5px"></i>
-        <i style="--x:70%;--y:86%;--s:26px;--o:.42;--dur:17.5s;--delay:-3s;--dx:16px;--dy:-52px;--blur:.8px"></i>
-        <i style="--x:88%;--y:88%;--s:7px;--o:.85;--dur:12s;--delay:-9s;--dx:-12px;--dy:-40px;--blur:.25px"></i>
-        <i style="--x:24%;--y:88%;--s:34px;--o:.32;--dur:20.5s;--delay:-15s;--dx:18px;--dy:-60px;--blur:1.4px"></i>
-        <i class="pk" style="--x:57%;--y:90%;--s:5px;--o:.9;--dur:10s;--delay:-6s;--dx:8px;--dy:-30px;--blur:.2px"></i>
-        <i style="--x:2%;--y:50%;--s:28px;--o:.4;--dur:16.5s;--delay:-11s;--dx:18px;--dy:-54px;--blur:.9px"></i>
-      </div>
+      <canvas class="gallery-bokeh" id="gallery-bokeh" aria-hidden="true"></canvas>
     </div>
   </div>
 </section>
@@ -589,7 +751,7 @@
       </a>
       <a class="entry-card" href="#videos">
         <span class="entry-type" data-en="Video library" data-zh="近期视频作品">Video library</span>
-        <span class="entry-desc" data-en="Ads, skits, brand films and interviews" data-zh="广告 · 整活 · 品牌片 · 访谈">Ads, skits, brand films and interviews</span>
+        <span class="entry-desc" data-en="Brand films, interviews, ads and skits" data-zh="品牌片 · 访谈 · 广告 · 整活">Brand films, interviews, ads and skits</span>
         <span class="entry-go"><span data-en="Browse videos" data-zh="查看视频">Browse videos</span><i aria-hidden="true">↗</i></span>
       </a>
     </div>
@@ -617,11 +779,11 @@
           <video class="clip" src="assets/clips/robotist.mp4" poster="assets/shots/robotist.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>Robotist</h3>
-        <p class="where" data-en="Robotics · platform + AI assistant" data-zh="机器人 · 平台 + AI 助手">Robotics · platform + AI assistant</p>
-        <p class="one" data-en="Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant." data-zh="为一家面向全球销售的机器人公司做数字平台，包含站内 AI 助手。">Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant.</p>
+        <p class="where" data-en="Robotics · venture we helped build" data-zh="机器人 · 联合孵化的品牌">Robotics · platform + AI assistant</p>
+        <p class="one" data-en="Positioning first, then identity, product curation and the digital platform for a robotics company selling worldwide — plus an on-site AI assistant answering enquiries." data-zh="先定定位，再把识别、产品梳理和全球官网做成一套系统，外加一个站内 AI 助手应答询盘。">Built the digital platform for a robotics company selling worldwide, including its on-site AI assistant.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Brand · Product · UX/UI · Web development · AI integration" data-zh="品牌 · 产品 · 交互/界面 · 网站开发 · AI 集成">Brand · Product · UX/UI · Web development · AI integration</dd>
+          <dd data-en="Brand direction · Visual identity · UX/UI &amp; website · AI assistant" data-zh="品牌方向 · 视觉识别 · 交互/界面与网站 · AI 助手">Brand · Product · UX/UI · Web development · AI integration</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="RobotMaxx answers enquiries through POST /api/assistant: the key stays server-side, the model is pinned, requests are limited to 40 per 10 minutes per IP and foreign origins are refused." data-zh="Robotist智能客服聊天机器人<br>自动化GEO优化内容生成引擎">RobotMaxx answers enquiries through POST /api/assistant: the key stays server-side, the model is pinned, requests are limited to 40 per 10 minutes per IP and foreign origins are refused.</dd>
         </dl>
@@ -649,11 +811,11 @@
           <video class="clip" src="assets/clips/neolabcare.mp4" poster="assets/shots/neolabcare.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>NeoLabCare</h3>
-        <p class="where" data-en="Commerce · pre-order DTC" data-zh="电商 · 预购 DTC">Commerce · pre-order DTC</p>
-        <p class="one" data-en="Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch." data-zh="搭起一个零库存、7 天发货的预购护肤品牌。">Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch.</p>
+        <p class="where" data-en="Personal care · strategy, identity &amp; digital" data-zh="个护 · 策略、识别与数字体验">Commerce · pre-order DTC</p>
+        <p class="one" data-en="Strategy, identity, packaging and website connected through one idea: considered simplicity — a pre-order skincare brand with zero inventory and seven-day dispatch." data-zh="用一个理念把策略、识别、包装和官网串起来：把日常护理做得简单、可信、好选——预购模式，零库存，7 天发货。">Set up a pre-order skincare brand that runs zero inventory with seven-day dispatch.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Brand · Science content · E-commerce · Creator programme" data-zh="品牌 · 科学内容 · 电商 · 达人计划">Brand · Science content · E-commerce · Creator programme</dd>
+          <dd data-en="Brand strategy · Identity · Packaging · Digital experience · Creator programme" data-zh="品牌策略 · 视觉识别 · 包装 · 数字体验 · 达人计划">Brand · Science content · E-commerce · Creator programme</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="Creator research and first drafts run as an agent pipeline; the storefront itself uses none." data-zh="3000+自动化达人建联<br>自动询盘处理">Creator research and first drafts run as an agent pipeline; the storefront itself uses none.</dd>
         </dl>
@@ -665,11 +827,11 @@
           
         </a>
         <h3>Pulse Growth Engine</h3>
-        <p class="where" data-en="Tooling · desktop application" data-zh="工具 · 桌面应用">Tooling · desktop application</p>
-        <p class="one" data-en="Built a desktop application that runs the agency's content and lead generation instead of buying it in." data-zh="做了一个桌面应用，把机构的内容与线索生产自己跑起来，而不是买现成服务。">Built a desktop application that runs the agency's content and lead generation instead of buying it in.</p>
+        <p class="where" data-en="Creative operations · AI product &amp; workflow" data-zh="内容运营 · AI 产品与工作流">Tooling · desktop application</p>
+        <p class="one" data-en="Built the desktop product that runs the studio's content and lead generation in one workspace: sources, brand context and review together, instead of buying it in." data-zh="做了跑通工作室内容与线索生产的桌面产品：素材、品牌上下文和审核放进同一个工作台，而不是买现成服务。">Built a desktop application that runs the agency's content and lead generation instead of buying it in.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Product · Workflow design · UX/UI · Desktop build" data-zh="产品 · 工作流设计 · 交互/界面 · 桌面端构建">Product · Workflow design · UX/UI · Desktop build</dd>
+          <dd data-en="Product strategy · Workflow design · UX/UI · Desktop build" data-zh="产品策略 · 工作流设计 · 交互/界面 · 桌面端构建">Product · Workflow design · UX/UI · Desktop build</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="DeepSeek writes the text, FAL generates the images; every publish passes a human review gate." data-zh="一站式全自动高品质内容创造发布，锁定品牌调性的全自动内容方案策划-文案-图片-平台分发">DeepSeek writes the text, FAL generates the images; every publish passes a human review gate.</dd>
         </dl>
@@ -681,11 +843,11 @@
           <video class="clip" src="assets/clips/gramlingo.mp4" poster="assets/shots/gramlingo.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>GramLingo</h3>
-        <p class="where" data-en="Edtech · trilingual product" data-zh="教育 · 三语产品">Edtech · trilingual product</p>
-        <p class="one" data-en="Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset." data-zh="做了一款三语英语学习产品，282 道题，课程页由一份数据自动生成。">Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset.</p>
+        <p class="where" data-en="Learning · brand &amp; game experience" data-zh="教育 · 品牌与游戏体验">Edtech · trilingual product</p>
+        <p class="one" data-en="A trilingual learning world built around questions, progress and the familiar Gramlin companion — 282 questions and lessons rendered from one dataset." data-zh="围绕答题、进度和熟悉的 Gramlin 伙伴搭起的三语学习世界，282 道题与课程由一份数据生成。">Built a trilingual English-learning product with 282 questions and lessons rendered from one dataset.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Product design · Art direction · UX/UI · Development · Deployment" data-zh="产品设计 · 艺术指导 · 交互/界面 · 开发 · 部署">Product design · Art direction · UX/UI · Development · Deployment</dd>
+          <dd data-en="Brand direction · Character system · UX/UI &amp; game · Development" data-zh="品牌方向 · 角色系统 · 交互/界面与游戏 · 开发">Product design · Art direction · UX/UI · Development · Deployment</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="None on the product side — progression is computed from answers, not generated." data-zh="">None on the product side — progression is computed from answers, not generated.</dd>
         </dl>
@@ -697,11 +859,11 @@
           <video class="clip" src="assets/clips/firefly-booking.mp4" poster="assets/shots/firefly-booking.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>Firefly Global</h3>
-        <p class="where" data-en="Healthcare · site + booking" data-zh="医疗 · 独立站 + 预约">Healthcare · site + booking</p>
-        <p class="one" data-en="Rebuilt and published a California psychiatric practice's site, from care journey to booking." data-zh="为加州精神科远程医疗诊所重建并上线官网：从就诊流程到在线预约。">Rebuilt and published a California psychiatric practice's site, from care journey to booking.</p>
+        <p class="where" data-en="Telepsychiatry · website" data-zh="远程精神医疗 · 网站">Healthcare · site + booking</p>
+        <p class="one" data-en="A clearer digital entry point for a California psychiatric practice: a provider-led introduction, plain-language care information and clear appointment routes." data-zh="为加州精神科远程医疗诊所重建更清晰的线上入口：医生主导的介绍、说人话的就诊信息，以及清晰的预约路径。">Rebuilt and published a California psychiatric practice's site, from care journey to booking.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Content architecture · Copy · Web implementation · Deployment" data-zh="内容架构 · 文案 · 网页实现 · 部署">Content architecture · Copy · Web implementation · Deployment</dd>
+          <dd data-en="Website · Content architecture · Care information · Appointment journey" data-zh="网站 · 内容架构 · 就诊信息 · 预约路径">Content architecture · Copy · Web implementation · Deployment</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="None — booking is handled by Tebra's own scheduler." data-zh="全自动GEO分析追踪，定期流量投放以及自适应投流策略优化">None — booking is handled by Tebra's own scheduler.</dd>
         </dl>
@@ -711,33 +873,17 @@
     <p class="label sub" data-en="More work" data-zh="更多全案">More work</p>
     <div class="grid more">
 
-      <article class="card compact" data-tags="strategy brand design development leadership">
-        <a class="shot" href="https://pulse-branding.com/" target="_blank" rel="noopener">
-          <img src="assets/shots/pulse-branding.jpg" alt="pulse-branding" data-en-alt="pulse-branding" data-zh-alt="pulse-branding" loading="lazy">
-          <video class="clip" src="assets/clips/pulse-branding.mp4" poster="assets/shots/pulse-branding.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Pulse Branding</h3>
-        <p class="where" data-en="Agency · brand, digital and AI consulting" data-zh="品牌机构 · 品牌、数字与 AI 咨询">Agency · brand, digital and AI consulting</p>
-        <p class="one" data-en="Run the agency's own site: brand, digital and AI-consulting pages, case studies and a CMS archive." data-zh="运营自家机构官网：品牌、数字与 AI 咨询页面、案例库与 CMS 内容库。">Run the agency's own site: brand, digital and AI-consulting pages, case studies and a CMS archive.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Brand · Copy · Web design · AI service design · CMS operations" data-zh="品牌 · 文案 · 网页设计 · AI 服务设计 · CMS 运营">Brand · Copy · Web design · AI service design · CMS operations</dd>
-          <dt data-en="AI" data-zh="AI 功能">AI</dt>
-          <dd data-en="The agency's own AI consulting service is specified on this site: persistent context, permitted actions, where human judgement stays, what happens at low confidence, and how a system connects to the rest of the business." data-zh="AI 咨询服务体系的官网全案呈现<br>上下文、权限、人工把关与系统接入全流程标准化">The agency's own AI consulting service is specified on this site: persistent context, permitted actions, where human judgement stays, what happens at low confidence, and how a system connects to the rest of the business.</dd>
-        </dl>
-      </article>
-
       <article class="card compact" data-tags="product brand development">
         <a class="shot" href="https://app2.pulseinstinct.com/" target="_blank" rel="noopener">
           <img src="assets/shots/pulse-instinct.jpg" alt="pulse-instinct" data-en-alt="pulse-instinct" data-zh-alt="pulse-instinct" loading="lazy">
           <video class="clip" src="assets/clips/pulse-instinct.mp4" poster="assets/shots/pulse-instinct.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>Pulse Instinct</h3>
-        <p class="where" data-en="Product · preference testing" data-zh="产品 · 偏好测试">Product · preference testing</p>
-        <p class="one" data-en="Built a preference-testing web app that records choices instead of asking people to self-report." data-zh="做了一款偏好测试 Web 应用：记录选择，而不是让人自述。">Built a preference-testing web app that records choices instead of asking people to self-report.</p>
+        <p class="where" data-en="Preference research · identity &amp; product" data-zh="偏好研究 · 品牌与产品">Product · preference testing</p>
+        <p class="one" data-en="A brand, testing interface and original motion built as one product language: time-limited choices that record what people pick instead of what they say." data-zh="品牌、测试界面和原创动效做成同一套产品语言：用限时选择记录真实偏好，而不是让人自述。">Built a preference-testing web app that records choices instead of asking people to self-report.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Product · Brand · UX/UI · Backend · Film" data-zh="产品 · 品牌 · 交互/界面 · 后端 · 影片">Product · Brand · UX/UI · Backend · Film</dd>
+          <dd data-en="Brand identity · Product design · Motion design · Backend" data-zh="品牌识别 · 产品设计 · 动效设计 · 后端">Product · Brand · UX/UI · Backend · Film</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="None in the product." data-zh="产品中没有 AI。">None in the product.</dd>
         </dl>
@@ -749,29 +895,13 @@
           <video class="clip" src="assets/clips/edenne.mp4" poster="assets/shots/edenne.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>Edenne</h3>
-        <p class="where" data-en="Brand + app prototype" data-zh="品牌 + App 原型">Brand + app prototype</p>
-        <p class="one" data-en="Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain." data-zh="做了品牌、欢迎站和一个只在手机上运行的陪伴 App 原型，各自跑在独立子域上。">Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain.</p>
+        <p class="where" data-en="Companionship · identity + spatial app" data-zh="陪伴 · 品牌识别 + 空间化 App">Brand + app prototype</p>
+        <p class="one" data-en="An independent companion world shaped around welcome, character and continuity: brand, welcome site and a phone-only app prototype, each on its own subdomain." data-zh="一个独立的陪伴世界：品牌、欢迎站和只在手机上运行的 App 原型，各自跑在独立子域上，围绕欢迎、角色和连续感来设计。">Built the brand, a welcome site and a phone-only companion app prototype, each on its own subdomain.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Brand strategy · Identity · Spatial UI · App prototype · Deployment" data-zh="品牌策略 · 视觉识别 · 空间化界面 · App 原型 · 部署">Brand strategy · Identity · Spatial UI · App prototype · Deployment</dd>
+          <dd data-en="Brand strategy · Visual identity · Spatial UX/UI · App prototype · Deployment" data-zh="品牌策略 · 视觉识别 · 空间化界面 · App 原型 · 部署">Brand strategy · Identity · Spatial UI · App prototype · Deployment</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="None in the prototype: the companion AI is a separate product, not claimed here." data-zh="原型中没有 AI：陪伴型 AI 是另一个产品，不在这个案例里冒充。">None in the prototype: the companion AI is a separate product, not claimed here.</dd>
-        </dl>
-      </article>
-
-      <article class="card compact" data-tags="strategy brand development">
-        <a class="shot" href="work/welaab/" >
-          <img src="assets/shots/welaab.jpg" alt="welaab" data-en-alt="welaab" data-zh-alt="welaab" loading="lazy">
-          <video class="clip" src="assets/clips/welaab.mp4" poster="assets/shots/welaab.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-        </a>
-        <h3>Welaab</h3>
-        <p class="where" data-en="Brand identity · client system" data-zh="品牌识别 · 客户系统">Brand identity · client system</p>
-        <p class="one" data-en="Built a precision-skincare platform's identity system and delivered it as a live page, not a PDF." data-zh="为一个精准护肤平台搭建完整识别系统，交付形式是在线页面，不是 PDF。">Built a precision-skincare platform's identity system and delivered it as a live page, not a PDF.</p>
-        <dl class="spec">
-          <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Brand strategy · Identity · Design system · App UI direction" data-zh="品牌策略 · 视觉识别 · 设计系统 · App 界面方向">Brand strategy · Identity · Design system · App UI direction</dd>
-          <dt data-en="AI" data-zh="AI 功能">AI</dt>
-          <dd data-en="None." data-zh="无。">None.</dd>
         </dl>
       </article>
 
@@ -781,11 +911,11 @@
           <video class="clip" src="assets/clips/asoc.mp4" poster="assets/shots/asoc.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         </a>
         <h3>Ancient Science of China</h3>
-        <p class="where" data-en="Publishing · research archive" data-zh="出版 · 研究档案">Publishing · research archive</p>
-        <p class="one" data-en="Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines." data-zh="上线了一部带出处标注的中国古代科学思想目录，为人读，也为 AI 答引擎读。">Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines.</p>
+        <p class="where" data-en="Cultural knowledge · digital archive" data-zh="文化知识 · 数字档案">Publishing · research archive</p>
+        <p class="one" data-en="A cultural catalogue made easier to enter: editorial identity, clearer structure across dynasties and scholars, and a source-tagged archive readable by people and answer engines." data-zh="把一部中国古代科学思想目录做成更好进入的文化档案：编辑识别、按朝代与学者重搭结构，带出处标注，人读得懂，AI 答引擎也读得懂。">Published a source-tagged catalogue of Chinese intellectual heritage, readable by people and answer engines.</p>
         <dl class="spec">
           <dt data-en="Scope" data-zh="服务内容">Scope</dt>
-          <dd data-en="Editorial · Information architecture · Web build" data-zh="编辑 · 信息架构 · 网站实现">Editorial · Information architecture · Web build</dd>
+          <dd data-en="Editorial identity · Information architecture · UX/UI &amp; catalogue · Web build" data-zh="编辑识别 · 信息架构 · 交互/界面与目录 · 网站实现">Editorial · Information architecture · Web build</dd>
           <dt data-en="AI" data-zh="AI 功能">AI</dt>
           <dd data-en="None — the archive is structured for answer engines, not generated by them." data-zh="面向 AI 答引擎的 GEO 结构化知识体系<br>按典籍、学者、机构与朝代搭建权威内容库">None — the archive is structured for answer engines, not generated by them.</dd>
         </dl>
@@ -797,58 +927,6 @@
 <div class="wrap">
   <section id="videos">
     <p class="label" data-en="Video library" data-zh="近期视频作品">Video library</p>
-
-    <h3 class="vgroup"><span data-en="Skit videos" data-zh="整活视频">Skit videos</span><b>2</b></h3>
-    <div class="vgrid vert">
-      <article class="vcard vert">
-        <a class="vshot" href="videos/neolabcare-ceo.mp4" data-v="neolabcare-ceo" aria-label="Play: The CEO skit">
-          <img src="videos/thumbs/neolabcare-ceo.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:15</span>
-        </a>
-        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
-        <h4 class="vtitle" data-en="The CEO skit" data-zh="霸总篇">The CEO skit</h4>
-        <p class="vcap" data-en="A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in." data-zh="15 秒爽剧整活：霸总把精华液当成公司机密护着，最后一句点题——隔绝阳光和空气，锁住活性。">A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
-      </article>
-      <article class="vcard vert">
-        <a class="vshot" href="videos/neolabcare-tangmonk.mp4" data-v="neolabcare-tangmonk" aria-label="Play: The Tang Monk skit">
-          <img src="videos/thumbs/neolabcare-tangmonk.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:15</span>
-        </a>
-        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
-        <h4 class="vtitle" data-en="The Tang Monk skit" data-zh="吃唐僧肉篇">The Tang Monk skit</h4>
-        <p class="vcap" data-en="A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all." data-zh="15 秒《西游记》整活：妖精也想长生不老，片子的包袱是——保湿修护焕新，何必求唐僧。">A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all.</p>
-        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
-      </article>
-    </div>
-
-    <h3 class="vgroup"><span data-en="Vertical ads" data-zh="竖版广告">Vertical ads</span><b>2</b></h3>
-    <div class="vgrid vert">
-      <article class="vcard vert">
-        <a class="vshot" href="videos/firefly-quiz-talking-head.mp4" data-v="firefly-quiz-talking-head" aria-label="Play: Find your match, in two minutes">
-          <img src="videos/thumbs/firefly-quiz-talking-head.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:16</span>
-        </a>
-        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
-        <h4 class="vtitle" data-en="Find your match, in two minutes" data-zh="两分钟，找到合适的咨询师">Find your match, in two minutes</h4>
-        <p class="vcap" data-en="A 16-second vertical ad for Firefly Global&#x27;s California mental-health matching quiz: the search, the provider cards, then the call to action." data-zh="给 Firefly Global 的加州心理健康匹配问卷做的 16 秒竖版广告：先说「怎么找」，再给医生卡片，最后落到行动按钮。">A 16-second vertical ad for Firefly Global's California mental-health matching quiz: the search, the provider cards, then the call to action.</p>
-        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
-      </article>
-      <article class="vcard vert">
-        <a class="vshot" href="videos/firefly-quiz-graphic.mp4" data-v="firefly-quiz-graphic" aria-label="Play: The same quiz, as motion graphics">
-          <img src="videos/thumbs/firefly-quiz-graphic.jpg" alt="" loading="lazy" decoding="async">
-          <span class="vplay" aria-hidden="true"></span>
-          <span class="vdur">0:14</span>
-        </a>
-        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
-        <h4 class="vtitle" data-en="The same quiz, as motion graphics" data-zh="同一份问卷的图形版">The same quiz, as motion graphics</h4>
-        <p class="vcap" data-en="Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match." data-zh="14 秒，只有文字和界面：从哪儿开始、你在意什么、比一比细节、找到合适的人。">Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match.</p>
-        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
-      </article>
-    </div>
 
     <h3 class="vgroup"><span data-en="Brand films and interviews" data-zh="品牌片与访谈">Brand films and interviews</span><b>8</b></h3>
     <div class="vgrid film">
@@ -939,6 +1017,59 @@
         <h4 class="vtitle" data-en="How do we support parents at ELG?" data-zh="ELG 怎么支持家长？">How do we support parents at ELG?</h4>
         <p class="vcap" data-en="Teachers, therapists and a parent answer the question in the title, from three different sides." data-zh="老师、治疗师和家长，从三个不同的角度回答标题里的问题。">Teachers, therapists and a parent answer the question in the title, from three different sides.</p>
         <a class="vcase" href="https://pulse-branding.com/portfolio-collection/elg.html" target="_blank" rel="noopener" data-en="Read the ELG case ↗" data-zh="看 ELG 案例 ↗">Read the ELG case ↗</a>
+      </article>
+    </div>
+
+    <h3 class="vgroup"><span data-en="Vertical ads" data-zh="竖版广告">Vertical ads</span><b>2</b></h3>
+    <div class="vgrid vert">
+      <article class="vcard vert">
+        <a class="vshot" href="videos/firefly-quiz-talking-head.mp4" data-v="firefly-quiz-talking-head" aria-label="Play: Find your match, in two minutes">
+          <img src="videos/thumbs/firefly-quiz-talking-head.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:16</span>
+        </a>
+        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
+        <h4 class="vtitle" data-en="Find your match, in two minutes" data-zh="两分钟，找到合适的咨询师">Find your match, in two minutes</h4>
+        <p class="vcap" data-en="A 16-second vertical ad for Firefly Global&#x27;s California mental-health matching quiz: the search, the provider cards, then the call to action." data-zh="给 Firefly Global 的加州心理健康匹配问卷做的 16 秒竖版广告：先说「怎么找」，再给医生卡片，最后落到行动按钮。">A 16-second vertical ad for Firefly Global's California mental-health matching quiz: the search, the provider cards, then the call to action.</p>
+        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
+      </article>
+      <article class="vcard vert">
+        <a class="vshot" href="videos/firefly-quiz-graphic.mp4" data-v="firefly-quiz-graphic" aria-label="Play: The same quiz, as motion graphics">
+          <img src="videos/thumbs/firefly-quiz-graphic.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:14</span>
+        </a>
+        <p class="vproj" data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</p>
+        <h4 class="vtitle" data-en="The same quiz, as motion graphics" data-zh="同一份问卷的图形版">The same quiz, as motion graphics</h4>
+        <p class="vcap" data-en="Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match." data-zh="14 秒，只有文字和界面：从哪儿开始、你在意什么、比一比细节、找到合适的人。">Fourteen seconds of type and interface: where do you even start, what matters to you, compare the details, find your match.</p>
+        <a class="vcase" href="https://fireflyglobal.org/" target="_blank" rel="noopener" data-en="Firefly Global site ↗" data-zh="Firefly Global 官网 ↗">Firefly Global site ↗</a>
+      </article>
+    </div>
+
+
+    <h3 class="vgroup"><span data-en="Skit videos" data-zh="整活视频">Skit videos</span><b>2</b></h3>
+    <div class="vgrid vert">
+      <article class="vcard vert">
+        <a class="vshot" href="videos/neolabcare-ceo.mp4" data-v="neolabcare-ceo" aria-label="Play: The CEO skit">
+          <img src="videos/thumbs/neolabcare-ceo.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:15</span>
+        </a>
+        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
+        <h4 class="vtitle" data-en="The CEO skit" data-zh="霸总篇">The CEO skit</h4>
+        <p class="vcap" data-en="A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in." data-zh="15 秒爽剧整活：霸总把精华液当成公司机密护着，最后一句点题——隔绝阳光和空气，锁住活性。">A 15-second 爽剧 skit for NeoLabCare: the CEO guards the serum like a company secret. The last line says what it does — keeps out light and air, locks the actives in.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
+      </article>
+      <article class="vcard vert">
+        <a class="vshot" href="videos/neolabcare-tangmonk.mp4" data-v="neolabcare-tangmonk" aria-label="Play: The Tang Monk skit">
+          <img src="videos/thumbs/neolabcare-tangmonk.jpg" alt="" loading="lazy" decoding="async">
+          <span class="vplay" aria-hidden="true"></span>
+          <span class="vdur">0:15</span>
+        </a>
+        <p class="vproj" data-en="NeoLabCare" data-zh="NeoLabCare">NeoLabCare</p>
+        <h4 class="vtitle" data-en="The Tang Monk skit" data-zh="吃唐僧肉篇">The Tang Monk skit</h4>
+        <p class="vcap" data-en="A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all." data-zh="15 秒《西游记》整活：妖精也想长生不老，片子的包袱是——保湿修护焕新，何必求唐僧。">A 15-second Journey to the West skit: the demon wants to live forever and look young. The punchline — moisture, repair, renewal, why go looking for Tang Monk at all.</p>
+        <a class="vcase" href="https://pulse-branding.com/portfolio-collection/neolabcare.html" target="_blank" rel="noopener" data-en="Read the NeoLabCare case ↗" data-zh="看 NeoLabCare 案例 ↗">Read the NeoLabCare case ↗</a>
       </article>
     </div>
   </section>
@@ -1064,7 +1195,7 @@
 </footer>
 
 <script src="assets/particles-bg.js?v=2" defer></script>
-<script src="assets/circular-carousel.js?v=7" defer></script>
+<script src="assets/circular-carousel.js?v=8" defer></script>
 <script>
 /* Particles background preset (fixed palette on the black base — no scroll retint). */
 document.addEventListener('DOMContentLoaded', function () {
@@ -1074,13 +1205,11 @@ document.addEventListener('DOMContentLoaded', function () {
         { src: 'assets/shots/robotist.jpg', href: 'https://robotist.com.au/', title: 'Robotist', client: 'Robotist' },
         { src: 'assets/shots/brainybaobei.jpg', href: 'https://brainybaobei.com/', title: 'BrainyBaobei', client: 'BrainyBaobei' },
         { src: 'assets/shots/neolabcare.jpg', href: 'https://neolabcare.com/', title: 'NeoLabCare', client: 'NeoLabCare' },
-        { src: 'assets/agent-work/pulse-growth-engine.webp', href: '#contact', title: 'Pulse Growth Engine', client: 'Pulse Branding' },
+        { src: 'assets/agent-work/pulse-growth-engine.webp', href: '#contact', title: 'Pulse Growth Engine', client: '' },
         { src: 'assets/shots/gramlingo.jpg', href: 'https://gramlingo.online/', title: 'GramLingo', client: 'GramLingo' },
         { src: 'assets/shots/firefly-booking.jpg', href: 'https://fireflyglobal.org/', title: 'Firefly Global', client: 'Firefly Global' },
-        { src: 'assets/shots/pulse-branding.jpg', href: 'https://pulse-branding.com/', title: 'Pulse Branding', client: 'Pulse Branding' },
         { src: 'assets/shots/pulse-instinct.jpg', href: 'https://app2.pulseinstinct.com/', title: 'Pulse Instinct', client: 'Pulse Instinct' },
         { src: 'assets/shots/edenne.jpg', href: 'https://edenne.life/', title: 'Edenne', client: 'Edenne' },
-        { src: 'assets/shots/welaab.jpg', href: 'https://lareesahu.github.io/lareesa-hu/work/welaab/', title: 'Welaab', client: 'Welaab' },
         { src: 'assets/shots/asoc.jpg', href: 'https://ancientscienceofchina.com/', title: 'Ancient Science of China', client: 'Ancient Science of China' }
       ],
       preset: 'orbit', intro: 'spin', cardWidth: 320, aspectRatio: 1.6, spread: 1.15,
@@ -1123,8 +1252,8 @@ document.addEventListener('DOMContentLoaded', function () {
     zh: 'Lareesa Hu — 品牌、产品与 AI 系统，做出来，也上线了'
   };
   var DESC = {
-    en: 'Lareesa Hu — product, AI and brand operator. Live work across brand, product, commerce and AI: Firefly Global, Pulse Branding, Welaab, GramLingo, NeoLabCare, BrainyBaobei, Edenne, Ancient Science of China, Pulse Instinct, Robotist.',
-    zh: 'Lareesa Hu — 产品、AI 与品牌。这些产品都是带着 AI Agent 做出来的，现在都还在线上：Firefly Global、Pulse Branding、Welaab、GramLingo、NeoLabCare、BrainyBaobei、Edenne、中国古代科技与思想、Pulse Instinct、Robotist。'
+    en: 'Lareesa Hu — product, AI and brand operator. Live work across brand, product, commerce and AI: Firefly Global, GramLingo, NeoLabCare, BrainyBaobei, Edenne, Ancient Science of China, Pulse Instinct, Robotist.',
+    zh: 'Lareesa Hu — 产品、AI 与品牌。这些产品都是带着 AI Agent 做出来的，现在都还在线上：Firefly Global、GramLingo、NeoLabCare、BrainyBaobei、Edenne、中国古代科技与思想、Pulse Instinct、Robotist。'
   };
   function apply(lang) {
     if (lang !== 'zh') lang = 'en';
@@ -1491,6 +1620,7 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 </script>
-<script src="assets/opener/opener.js?v=22" defer></script>
+<script src="assets/opener/opener.js?v=23" defer></script>
+<script src="assets/gallery-bokeh.js?v=1" defer></script>
 </body>
 </html>
