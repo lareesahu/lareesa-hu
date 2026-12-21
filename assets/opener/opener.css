@@ -147,6 +147,31 @@ body.has-opener header.top nav a{
 .opener.is-showcase .opener__showcase{opacity:1;pointer-events:auto}
 .opener.is-showcase.is-curtain .opener__curtain{opacity:0;pointer-events:none}
 .opener.is-showcase .opener__chrome{opacity:.35}
+
+/* ---- gallery foreground bokeh: warm dust drifting in front of the carousel,
+        the same glow family as the sparkles around the hand clip ---- */
+.gallery-bokeh{
+  position:absolute;inset:0;z-index:3;overflow:hidden;pointer-events:none;
+  mix-blend-mode:screen;
+}
+.gallery-bokeh i{
+  position:absolute;left:var(--x);top:var(--y);width:var(--s);height:var(--s);
+  border-radius:50%;opacity:0;filter:blur(var(--blur,1px));
+  background:radial-gradient(circle at 50% 50%,rgba(255,246,220,.95) 0%,rgba(255,216,136,.6) 30%,rgba(255,178,86,.22) 58%,rgba(255,160,70,0) 72%);
+  transform:translate3d(0,0,0) scale(.86);
+  animation:bkFloat var(--dur,18s) ease-in-out var(--delay,0s) infinite;
+  will-change:transform,opacity;
+}
+.gallery-bokeh i.pk{
+  background:radial-gradient(circle at 50% 50%,rgba(255,238,247,.92) 0%,rgba(255,172,214,.55) 32%,rgba(255,120,180,.18) 60%,rgba(255,120,180,0) 72%);
+}
+@keyframes bkFloat{
+  0%{transform:translate3d(0,0,0) scale(.86);opacity:0}
+  12%{opacity:calc(var(--o,.45) * 1.25)}
+  50%{transform:translate3d(var(--dx,18px),calc(var(--dy,-60px) * .55),0) scale(1.07);opacity:calc(var(--o,.45) * 1.02)}
+  86%{opacity:calc(var(--o,.45) * 1.25)}
+  100%{transform:translate3d(calc(var(--dx,18px) * -.55),var(--dy,-60px),0) scale(.94);opacity:0}
+}
 @media (max-width:700px){
   .opener.is-showcase .opener__stage{width:100vw;height:80svh}
 }
@@ -163,7 +188,7 @@ body.has-opener header.top nav a{
 .opener.is-curtain .opener__curtain{opacity:1;pointer-events:auto}
 .opener__curtain .kicker{color:var(--gold);margin-bottom:clamp(10px,1.4vw,16px);font-size:.74rem}
 .opener__curtain h2{
-  font-family:var(--serif);font-weight:400;margin:0;
+  font-family:var(--sans-mixed);font-weight:400;margin:0;
   font-size:clamp(1.85rem,3.3vw,2.9rem);line-height:1.12;letter-spacing:-.005em;
   max-width:18ch;
   text-shadow:0 2px 30px rgba(7,6,12,.55);
@@ -203,4 +228,5 @@ body.has-opener header.top nav a{
 @media (prefers-reduced-motion:reduce){
   .opener__hint i::after{animation:none}
   .opener__clip,.opener__curtain{transition:none}
+  .gallery-bokeh i{animation:none;opacity:var(--o,.4);transform:none}
 }

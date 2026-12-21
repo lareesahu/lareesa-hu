@@ -15,6 +15,7 @@
 
   var DEFAULTS = {
     items: [], preset: 'orbit', intro: 'spin', cardWidth: 256, aspectRatio: 1.333,
+    spread: 1.45, mobileSpread: 0.95,
     speed: 8, gap: 0, tilt: -10, curve: 0, perspective: 1500, autoplay: 'drift',
     direction: 'left', momentum: 0.1, snap: true, pauseOnHover: true,
     focusOnClick: true, draggable: true, parallax: 0.58, stretch: 0.68,
@@ -35,7 +36,7 @@
     var cardW = Math.max(40, p.cardWidth);
     var cardH = cardW / clamp(p.aspectRatio, 0.2, 5);
     var spread = 1.45; /* orbit preset */
-    var radius = Math.max((cardW + p.gap) / (2 * Math.sin(Math.PI / n)) * 1.45, cardW * 0.6);
+    var radius = Math.max((cardW + p.gap) / (2 * Math.sin(Math.PI / n)) * p.spread, cardW * 0.6);
     var dir = p.direction === 'right' ? 1 : -1;
     var state = {
       angle: 0, velocity: 0, target: null, drag: false, hover: false,
@@ -96,7 +97,7 @@
       /* the orbit is fitted to its own region (the top 60% of the screen), not the root */
       var w = view.clientWidth || root.clientWidth || 1, h = view.clientHeight || root.clientHeight || 1;
       /* tighter orbit on phones so the covers stay readable */
-      var spread = w < 600 ? 0.95 : 1.45;
+      var spread = w < 600 ? p.mobileSpread : p.spread;
       radius = Math.max((cardW + p.gap) / (2 * Math.sin(Math.PI / n)) * spread, cardW * 0.6);
       var span = 2 * (radius + cardW / 2);
       state.fit = clamp(Math.min(w * 0.94 / span, (h - 70) / (cardH + 90)), 0.18, 1.4);
