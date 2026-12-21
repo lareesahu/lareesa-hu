@@ -20,6 +20,7 @@
     direction: 'left', momentum: 0.1, snap: true, pauseOnHover: true,
     focusOnClick: true, draggable: true, parallax: 0.58, stretch: 0.68,
     fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10,
+    attract: 12, attractRadius: 200,
     autoStart: true
   };
 
@@ -44,7 +45,8 @@
       started: p.autoStart !== false,
       yaw: 0, pitch: 0, pointerInside: false, fit: 1, last: 0, holdUntil: 0,
       active: -1, captionIdx: -1, sparkPrev: -1,
-      dir: dir, suppressClick: false, wheelTimer: 0
+      dir: dir, suppressClick: false, wheelTimer: 0,
+      pull: 0, nearDx: 0, nearW: 0
     };
 
     root.style.setProperty('--cc-fade', p.fadeColor);
@@ -166,7 +168,7 @@
         introR = 1 + 0.28 * (1 - ip);   /* the ring swells outward, then settles into place */
         if (t >= 1800) state.introDone = true;
       }
-      var angle = state.angle + spin;
+      var angle = state.angle + spin + state.pull;
       var R = radius * introR * (1 + p.stretch * 0.12 * Math.min(1, Math.abs(state.velocity) / 420));
       camera.style.transform = 'translate3d(0,0,' + (-R) + 'px) rotateX(' + (p.tilt + state.pitch) + 'deg) rotateY(' + state.yaw + 'deg)';
       ring.style.transform = 'rotateY(' + angle.toFixed(3) + 'deg)';
@@ -176,9 +178,10 @@
         var world = wrap(base + angle);
         cards[i].style.transform = 'rotateY(' + base.toFixed(3) + 'deg) translateZ(' + R.toFixed(2) + 'px) rotateY(' + (-base - angle).toFixed(3) + 'deg)';
         var facing = Math.cos(world * TO_RAD);
-        var fade = p.depthFade * Math.pow((1 - facing) / 2, 1.25);
-        cards[i].style.setProperty('--cc-depth', fade.toFixed(3));
-        cards[i].style.opacity = (1 - fade * 0.85).toFixed(3);
+        var behind = (1 - facing) / 2;
+        var fade = clamp(p.depthFade * Math.pow(behind, 1.08), 0, 1.35);
+        cards[i].style.setProperty('--cc-depth', clamp(fade, 0, 1).toFixed(3));
+        cards[i].style.opacity = Math.max(0.06, 1 - fade * 0.9).toFixed(3);
         /* the card nearest the camera (smallest |world|) is the one in the centre */
         if (Math.abs(world) < best) { best = Math.abs(world); active = i; }
       }
@@ -232,6 +235,9 @@
       var aimPitch = state.pointerInside ? -(state.pointerY || 0) * p.parallax * 6 : 0;
       state.yaw += (aimYaw - state.yaw) * ease;
       state.pitch += (aimPitch - state.pitch) * ease;
+      /* subtle magnetic pull toward the cursor when it is inside or near the gallery */
+      var wantPull = (state.target === null && !state.drag && now >= state.holdUntil) ? state.nearDx * p.attract * state.nearW : 0;
+      state.pull += (wantPull - state.pull) * (1 - Math.exp(-dt / 0.42));
       render(now);
       raf = requestAnimationFrame(frame);
     }
@@ -244,6 +250,7 @@
       state.angle = 0; state.velocity = 0; state.target = null;
       state.dir = dir;
       state.drag = false; state.press = null; state.yaw = 0; state.pitch = 0;
+      state.pull = 0; state.nearDx = 0; state.nearW = 0;
       state.last = 0; state.holdUntil = 0; state.suppressClick = false;
       state.introDone = reduce || p.intro === 'none';
       state.introStart = performance.now();
@@ -261,7 +268,7 @@
       state.started = false;
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       state.last = 0; state.angle = 0; state.velocity = 0; state.target = null;
-      state.drag = false; state.press = null;
+      state.drag = false; state.press = null; state.pull = 0; state.nearDx = 0; state.nearW = 0;
       clearTimeout(state.wheelTimer);
       state.active = -1; state.captionIdx = -1; state.sparkPrev = -1;
       caption.classList.remove('is-swap');
@@ -387,6 +394,27 @@
       }, 140);
       wake();
     }, { passive: false });
+
+    function trackNear(x, y) {
+      if (!state.started) return;
+      var r = root.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      var ox = Math.max(r.left - x, 0, x - r.right);
+      var oy = Math.max(r.top - y, 0, y - r.bottom);
+      var dist = Math.sqrt(ox * ox + oy * oy);
+      var span = Math.max(40, p.attractRadius || 200);
+      var w = clamp(1 - dist / span, 0, 1);
+      state.nearW = w * w * (3 - 2 * w);
+      state.nearDx = clamp(((x - (r.left + r.width / 2)) / (r.width / 2)), -1, 1);
+    }
+    window.addEventListener('pointermove', function (e) {
+      if (!state.started || e.pointerType !== 'mouse') return;
+      trackNear(e.clientX, e.clientY);
+      wake();
+    }, { passive: true });
+    document.addEventListener('mouseleave', function () {
+      state.nearW = 0; state.nearDx = 0;
+    });
 
     var ro = new ResizeObserver(function () { measure(); wake(); });
     ro.observe(root);

@@ -1112,7 +1112,7 @@
 </footer>
 
 <script src="assets/particles-bg.js?v=2" defer></script>
-<script src="assets/circular-carousel.js?v=9" defer></script>
+<script src="assets/circular-carousel.js?v=10" defer></script>
 <script>
 /* Particles background preset (fixed palette on the black base — no scroll retint). */
 document.addEventListener('DOMContentLoaded', function () {
@@ -1130,11 +1130,12 @@ document.addEventListener('DOMContentLoaded', function () {
         { src: 'assets/shots/asoc.jpg', href: 'https://ancientscienceofchina.com/', title: 'Ancient Science of China', client: 'Ancient Science of China' }
       ],
       preset: 'orbit', intro: 'spin', cardWidth: 320, aspectRatio: 1.6, spread: 1.15,
-      mobileSpread: 0.55, speed: 8,
+      mobileSpread: 0.55, speed: 5.5,
       captions: true, gap: 0, tilt: -10, curve: 0, perspective: 1500,
       autoplay: 'drift', interval: 3, direction: 'left', momentum: 0.1, snap: true,
-      pauseOnHover: true, focusOnClick: true, draggable: true, parallax: 0.58,
-      stretch: 0.68, fadeColor: '#000000', depthFade: 0, innerShade: 0, cornerRadius: 10,
+      pauseOnHover: false, focusOnClick: true, draggable: true, parallax: 0.58,
+      stretch: 0.68, fadeColor: '#000000', depthFade: 1.1, innerShade: 0, cornerRadius: 10,
+      attract: 13, attractRadius: 220,
       autoStart: false   /* dormant until opener.js starts the palm loop: then the spin intro fades in */
     });
   }
