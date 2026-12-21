@@ -6,7 +6,7 @@
 <title>Lareesa Hu — brand, product and AI systems, shipped</title>
 <meta name="description" content="Lareesa Hu — brand, product and AI systems. Eleven shipped projects across brand, product, commerce and AI — public deployments linked wherever available: Firefly Global, Pulse Branding, Welaab, GramLingo, NeoLabCare, BrainyBaobei, Edenne, Ancient Science of China, Pulse Instinct, Robotist.">
 <link rel="canonical" href="https://lareesahu.github.io/lareesa-hu/">
-<meta name="theme-color" content="#0b0a10">
+<meta name="theme-color" content="#160e2c">
 <meta name="author" content="Lareesa Hu">
 <!-- Link preview: without these a share on LinkedIn / WeChat / Slack renders as a bare
      text link with no image. og:image must be an absolute URL, 1200x630, and the file
@@ -42,9 +42,12 @@
     font-weight:100 900;font-style:normal;font-display:swap;
   }
   :root{
-    --paper:#0b0a10;
-    --ink:#f4f2f7;
-    --muted:#b8b1c6;
+    /* default = the dark-purple theme below the opener; assets/scroll-theme.js retints
+       --paper / --ink / --muted / --soft / --accent / --line as the page scrolls */
+    --paper:#160e2c;
+    --ink:#f5f1fc;
+    --muted:#bdb1dc;
+    --soft:#d9cff0;
     --accent:#ff8fd0;
     --line:rgba(255,255,255,.16);
     --line-soft:rgba(255,255,255,.08);
@@ -88,7 +91,7 @@
   .lang button{
     font:inherit;font-size:.75rem;line-height:1;letter-spacing:.06em;
     padding:7px 13px;border:0;border-radius:999px;cursor:pointer;
-    background:transparent;color:#cdc6d2;transition:background .25s,color .25s;
+    background:transparent;color:var(--muted);transition:background .25s,color .25s;
   }
   .lang button:hover{color:var(--ink)}
   .lang button.on{background:var(--ink);color:var(--paper)}
@@ -113,7 +116,7 @@
   .hero-grid{display:block}
   .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .kicker{
-    margin:0 0 clamp(14px,2vw,22px);color:#ff8fd0;
+    margin:0 0 clamp(14px,2vw,22px);color:var(--accent);
     font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
   }
   h1{
@@ -123,7 +126,7 @@
   }
   .lede{
     margin:clamp(20px,3vw,32px) 0 0;max-width:46ch;
-    font-size:clamp(1.02rem,1.6vw,1.28rem);line-height:1.55;color:#dcd6e2;
+    font-size:clamp(1.02rem,1.6vw,1.28rem);line-height:1.55;color:var(--soft);
     text-wrap:pretty;
   }
   .meta{
@@ -131,7 +134,7 @@
     display:flex;flex-wrap:wrap;align-items:baseline;
   }
   .meta > *{white-space:nowrap}
-  .meta > *:not(:last-child)::after{content:'·';display:inline-block;padding:0 11px;color:#6d6577}
+  .meta > *:not(:last-child)::after{content:'·';display:inline-block;padding:0 11px;color:var(--muted);opacity:.6}
   .meta a{text-decoration:none;border-bottom:1px solid var(--line)}
   .nb{white-space:nowrap}
   @media (max-width:900px){
@@ -149,7 +152,7 @@
     font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12;letter-spacing:-.005em;
     text-wrap:balance;
   }
-  .section-intro{margin:0;max-width:60ch;color:#c9c2d1;font-size:1.03rem;text-wrap:pretty}
+  .section-intro{margin:0;max-width:60ch;color:var(--soft);font-size:1.03rem;text-wrap:pretty}
 
   .grid{
     margin-top:clamp(30px,4.4vw,58px);
@@ -185,7 +188,7 @@
     color:var(--muted);font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;
     margin:0 0 10px;
   }
-  .card p{margin:0 0 12px;font-size:.96rem;line-height:1.62;color:#c9c2d1;text-wrap:pretty}
+  .card p{margin:0 0 12px;font-size:.96rem;line-height:1.62;color:var(--soft);text-wrap:pretty}
   .card .live{
     margin-top:auto;font-size:.83rem;color:var(--accent);text-decoration:none;
     border-bottom:1px solid rgba(139,26,74,.35);align-self:flex-start;padding-bottom:1px;
@@ -197,7 +200,7 @@
     display:grid;gap:clamp(22px,3vw,38px) clamp(28px,4vw,56px);
     grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));
   }
-  .setup article p{margin:0;color:#c9c2d1;font-size:.96rem;text-wrap:pretty}
+  .setup article p{margin:0;color:var(--soft);font-size:.96rem;text-wrap:pretty}
   .setup h3{
     font-family:var(--serif);font-weight:400;font-size:1.06rem;margin:0 0 8px;text-wrap:balance;
   }
@@ -207,7 +210,7 @@
   footer{
     border-top:1px solid var(--line);padding:clamp(34px,5vw,64px) 0 clamp(40px,6vw,80px);
     /* the shader's brightest filaments can land here; a soft scrim keeps the small type off the bloom */
-    background:linear-gradient(to bottom,rgba(11,10,16,0) 0,rgba(11,10,16,.42) 38%,rgba(11,10,16,.62) 100%);
+    background:linear-gradient(to bottom,rgba(0,0,0,0) 0,rgba(0,0,0,.34) 38%,rgba(0,0,0,.56) 100%);
   }
   footer .foot{
     display:flex;flex-wrap:wrap;gap:16px 34px;align-items:baseline;justify-content:space-between;
@@ -308,19 +311,19 @@
   .strip{padding:clamp(22px,3vw,30px) 0 clamp(26px,3.4vw,34px);border-top:1px solid var(--line-soft)}
   .strip ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
   .strip li{
-    font-size:.82rem;letter-spacing:.04em;color:#dcd6e2;
+    font-size:.82rem;letter-spacing:.04em;color:var(--soft);
     border:1px solid var(--line);border-radius:999px;padding:7px 14px;
   }
   .strip .fact{margin:16px 0 0;color:var(--muted);font-size:.88rem}
 
   .label.sub{margin-top:clamp(44px,5vw,64px)}
-  .card .one{margin:0 0 14px;font-size:.95rem;color:#dcd6e2}
+  .card .one{margin:0 0 14px;font-size:.95rem;color:var(--soft)}
   .card .spec{margin:0;display:grid;grid-template-columns:76px minmax(0,1fr);gap:6px 14px}
   .card .spec dt{
     margin:0;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;
     color:var(--accent);padding-top:.35em;
   }
-  .card .spec dd{margin:0;font-size:.88rem;line-height:1.6;color:#c9c2d1}
+  .card .spec dd{margin:0;font-size:.88rem;line-height:1.6;color:var(--soft)}
   .card .spec .proof a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line)}
   .card .spec .proof a:hover{color:var(--accent);border-bottom-color:var(--accent)}
   .card .proof-zh{display:none}
@@ -332,7 +335,7 @@
     grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
   #how .row{border-top:1px solid var(--line);padding-top:16px}
   #how .row h4{margin:0 0 8px;font-family:var(--sans-mixed);font-size:.95rem;letter-spacing:.02em}
-  #how .row p{margin:0;font-size:.92rem;color:#c9c2d1}
+  #how .row p{margin:0;font-size:.92rem;color:var(--soft)}
   .section-intro.tight{margin-top:clamp(24px,3vw,34px)}
 
   #ways .option{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:4px;
@@ -340,12 +343,12 @@
   .opt-head{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;justify-content:space-between}
   .opt-head h3{margin:0;font-family:var(--sans-mixed);font-size:1rem;font-weight:600}
   .opt-len{color:var(--muted);font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
-  #ways .option p{margin:12px 0 0;font-size:.92rem;color:#c9c2d1}
+  #ways .option p{margin:12px 0 0;font-size:.92rem;color:var(--soft)}
   #ways .opt-need{margin-top:auto;padding-top:14px;color:var(--muted);font-size:.85rem}
   #ways .opt-need span:first-child{color:var(--accent);letter-spacing:.1em;text-transform:uppercase;font-size:.7rem}
   .start{margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line);padding-top:clamp(22px,3vw,30px)}
   .start h4{margin:0 0 12px;font-family:var(--sans-mixed);font-size:1rem}
-  .start ol{margin:0;padding-left:1.15em;color:#c9c2d1;font-size:.93rem;line-height:1.8}
+  .start ol{margin:0;padding-left:1.15em;color:var(--soft);font-size:.93rem;line-height:1.8}
   .start-line{margin:16px 0 0;color:var(--muted);font-size:.85rem}
   .foot .mail{display:inline-block;margin-top:10px;font-size:.9rem;color:var(--ink)}
   .card .proof-zh{display:none}
@@ -820,7 +823,8 @@
   </div>
 </footer>
 
-<script src="assets/molten-metal.js" defer></script>
+<script src="assets/molten-metal.js?v=2" defer></script>
+<script src="assets/scroll-theme.js?v=1" defer></script>
 <script>
 (function () {
   var KEY = 'lareesa-portfolio-lang';
@@ -950,6 +954,6 @@
   });
 })();
 </script>
-<script src="assets/opener/opener.js?v=15" defer></script>
+<script src="assets/opener/opener.js?v=16" defer></script>
 </body>
 </html>

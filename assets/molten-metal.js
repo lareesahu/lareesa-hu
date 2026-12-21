@@ -290,9 +290,12 @@ void main() {
     fragColor = vec4(col * a, a);
   }
 }`;
-createBackground(document.getElementById('bg'), {
+var MOLTEN = {
   vert: VERT,
   frag: FRAG,
   uniforms: {"iTime": 0.0, "iResolution": [1.0, 1.0], "uSpeed": 0.15, "uScale": 2.0, "uDetail": 4.0, "uGlow": 0.8, "uCoreSize": 0.13, "uSwirl": 0.9, "uFold": -0.22, "uBlackPoint": 0.0, "uBrightness": 2.1, "uColorMode": 0.0, "uGrain": 1.0, "uGrainIntensity": 0.09, "uOpacity": 1.0, "uMouseStrength": 0.1, "uEnableMouse": 1.0, "uColor1": [0.298, 0.1529, 1.0], "uColor2": [1.0, 0.6118, 0.9882], "uColor3": [1.0, 1.0, 1.0], "uBackgroundColor": [0.9725, 0.9451, 0.9373], "uLightMode": 0.0},
   scale: 0.75
-});
+};
+var MOLTEN_GL = createBackground(document.getElementById('bg'), MOLTEN);
+/* assets/scroll-theme.js retints these uniforms as the page scrolls */
+window.moltenMetal = { gl: MOLTEN_GL, uniforms: MOLTEN.uniforms };

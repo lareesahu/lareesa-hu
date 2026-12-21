@@ -20,8 +20,10 @@
    tail of the track and while the opener scrolls away, until the opener
    is fully out of view. Scrolling back up re-scrubs everything in reverse.
 
-   The scroll progress also drives the opening copy: it leaves line by
-   line (masked slide-ups, word wave, CTAs last).
+   The scroll playheads are lerped toward the scroll position (12% per
+   frame) so the scrub eases in and out instead of tracking the wheel
+   one-to-one. The scroll progress also drives the opening copy: it
+   leaves line by line (masked slide-ups, word wave, CTAs last).
    ------------------------------------------------------------------ */
 (function () {
   var root = document.querySelector('[data-opener]');
@@ -447,7 +449,7 @@
     requestAnimationFrame(tick);
 
     var q = clamp01(p / COPY_SPAN);
-    qSmooth += (q - qSmooth) * 0.22;
+    qSmooth += (q - qSmooth) * 0.16;
     if (Math.abs(q - qSmooth) < 0.0004) qSmooth = q;
 
     if (qSmooth !== lastCopyQ) {
@@ -462,7 +464,7 @@
 
     /* ---- curtain: builds with the hand round-1 scrub; fully open from the loop on ---- */
     var fpT = p >= HAND_END ? 1 : handProgressAt(p);
-    fpSmooth += (fpT - fpSmooth) * 0.24;
+    fpSmooth += (fpT - fpSmooth) * 0.18;
     if (Math.abs(fpT - fpSmooth) < 0.0004) fpSmooth = fpT;
     if (fpSmooth !== lastFp) {
       lastFp = fpSmooth;
@@ -488,7 +490,7 @@
     else if (coarse) gazeTarget = gazeIdle(now);
     else gazeTarget = 0;
     if (gazeNow !== gazeTarget) {
-      gazeNow += (gazeTarget - gazeNow) * (scrolling ? 0.34 : 0.075);
+      gazeNow += (gazeTarget - gazeNow) * (scrolling ? 0.26 : 0.075);
       if (Math.abs(gazeTarget - gazeNow) < 0.008) gazeNow = gazeTarget;
     }
 
@@ -516,12 +518,12 @@
     if (layer === RISE) {
       /* ---- rise: the scroll playhead ---- */
       var diff = target - current;
-      if (Math.abs(diff) > 0.004) current += diff * 0.18;
+      if (Math.abs(diff) > 0.004) current += diff * 0.12;
       else current = target;
 
       /* keep the hand playhead tracking while the rise finishes, so the cut lands on frame */
       var hd0 = handTarget - handCurrent;
-      if (Math.abs(hd0) > 0.004) handCurrent += hd0 * 0.18;
+      if (Math.abs(hd0) > 0.004) handCurrent += hd0 * 0.12;
       else handCurrent = handTarget;
 
       var local = clamp(current, 0, Math.max(0, riseDur - 0.02));
@@ -538,7 +540,7 @@
 
     /* ---- hand round 1: the scroll playhead, scrubbed frame by frame ---- */
     var hdiff = handTarget - handCurrent;
-    if (Math.abs(hdiff) > 0.004) handCurrent += hdiff * 0.18;
+    if (Math.abs(hdiff) > 0.004) handCurrent += hdiff * 0.12;
     else handCurrent = handTarget;
 
     var hlocal = clamp(handCurrent, 0, Math.max(0, handDur - 0.02));
