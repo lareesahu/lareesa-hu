@@ -214,3 +214,10 @@ body.has-opener header.top nav a{
   .opener__clip,.opener__curtain{transition:none}
   .gallery-bokeh{opacity:.75}
 }
+
+/* ---- desktop: the opening copy sits in the bottom-left of the frame, clear of
+        the edges and above the progress chrome (the mobile rule below already
+        bottom-aligns it) ---- */
+@media (min-width:701px){
+  .opener__copy{justify-content:flex-end;padding-bottom:clamp(78px,11vh,116px)}
+}
