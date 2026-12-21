@@ -398,23 +398,34 @@
 
   /* ---- gaze layer: she looks at the cursor ---------------------------------- */
   var pointerX = 0;
+  var pointerY = 0;
   var pointerActive = false;
   var gazeNow = 0;
   var gazeTarget = 0;
   var lastGazeSeek = 0;
 
-  /* cursor x across the viewport (0 = left edge, 1 = right edge) → clip time.
-     Measured on the current clip: look to viewer's left peaks ≈ 1.90 s (0.470),
-     neutral ≈ 2.45 s (0.606), look to viewer's right peaks ≈ 3.15 s (0.779). */
-  var GAZE_LEFT = 0.470, GAZE_CENTRE = 0.606, GAZE_RIGHT = 0.779;
+  /* cursor across the viewport (vw × vh) → clip time.
+     Measured beats on the current clip: looking down at the laptop 0.00 s ·
+     head lifts and looks up ≈ 0.80 s (0.198) · look to the viewer's left peaks
+     ≈ 1.90 s (0.470) · neutral ≈ 2.50 s (0.6185) · look to the viewer's right
+     peaks ≈ 3.15 s (0.779) · lowers back to the laptop ≈ 4.00 s (= the start). */
+  var GAZE_UP = 0.198, GAZE_LEFT = 0.470, GAZE_CENTRE = 0.6185, GAZE_RIGHT = 0.779;
   function gazeFromPointer() {
     var u = clamp01(pointerX / Math.max(1, window.innerWidth));
-    if (u <= 0.5) return gazeDur * (GAZE_LEFT + (GAZE_CENTRE - GAZE_LEFT) * (u / 0.5));
-    return gazeDur * (GAZE_CENTRE + (GAZE_RIGHT - GAZE_CENTRE) * ((u - 0.5) / 0.5));
+    var v = clamp01(pointerY / Math.max(1, window.innerHeight));   /* 0 = top, 1 = bottom */
+    var raised;
+    if (u <= 0.5) raised = gazeDur * (GAZE_LEFT + (GAZE_CENTRE - GAZE_LEFT) * (u / 0.5));
+    else raised = gazeDur * (GAZE_CENTRE + (GAZE_RIGHT - GAZE_CENTRE) * ((u - 0.5) / 0.5));
+    /* looking down is the loop's end pose: left half of the screen walks back to
+       0.00 s, right half walks forward to 4.00 s, so the head never swings the wrong way */
+    var down = u <= 0.5 ? 0 : Math.max(0, gazeDur - 0.02);
+    var w = 1 - smooth(seg(v, 0.46, 0.94));   /* 1 = head raised, 0 = eyes on the laptop */
+    return down + (raised - down) * w;
   }
 
-  /* touch devices: a slow look-around loop (seconds of the clip, then rest at 0) */
-  var IDLE_KEYS = [[0, 0], [0.14, 0.470], [0.30, 0.470], [0.42, 0.606], [0.52, 0.779], [0.70, 0.779], [1, 0]];
+  /* touch devices: a slow look-around loop over the whole clip (up, left, centre,
+     right, then back down at the laptop) */
+  var IDLE_KEYS = [[0, 0], [0.10, 0.198], [0.20, 0.198], [0.32, 0.470], [0.42, 0.6185], [0.52, 0.779], [0.72, 0.779], [1, 0]];
   function gazeIdle(now) {
     var u = (now % 12000) / 12000, i;
     for (i = 0; i < IDLE_KEYS.length - 1; i++) {
@@ -426,9 +437,10 @@
 
   window.addEventListener('pointermove', function (e) {
     if (state !== 'scrub' || p > 0.002) return;   /* only matters at the top, before any scroll */
-    if (e.pointerType === 'touch') { pointerX = e.clientX; pointerActive = true; return; }
+    if (e.pointerType === 'touch') { pointerX = e.clientX; pointerY = e.clientY; pointerActive = true; return; }
     if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
     pointerX = e.clientX;
+    pointerY = e.clientY;
     pointerActive = true;
   }, { passive: true });
 
