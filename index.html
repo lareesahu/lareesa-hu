@@ -6,7 +6,7 @@
 <title>Lareesa Hu — brand, product and AI systems, shipped</title>
 <meta name="description" content="Lareesa Hu — brand, product and AI systems. Eleven shipped projects across brand, product, commerce and AI — public deployments linked wherever available: Firefly Global, Pulse Branding, Welaab, GramLingo, NeoLabCare, BrainyBaobei, Edenne, Ancient Science of China, Pulse Instinct, Robotist.">
 <link rel="canonical" href="https://lareesahu.github.io/lareesa-hu/">
-<meta name="theme-color" content="#160e2c">
+<meta name="theme-color" content="#000000">
 <meta name="author" content="Lareesa Hu">
 <!-- Link preview: without these a share on LinkedIn / WeChat / Slack renders as a bare
      text link with no image. og:image must be an absolute URL, 1200x630, and the file
@@ -42,12 +42,11 @@
     font-weight:100 900;font-style:normal;font-display:swap;
   }
   :root{
-    /* default = the dark-purple theme below the opener; assets/scroll-theme.js retints
-       --paper / --ink / --muted / --soft / --accent / --line as the page scrolls */
-    --paper:#160e2c;
-    --ink:#f5f1fc;
-    --muted:#bdb1dc;
-    --soft:#d9cff0;
+    /* fixed black base below the opener; the particle background sits on it */
+    --paper:#000;
+    --ink:#f4f2f7;
+    --muted:#b8b1c6;
+    --soft:#dcd6e2;
     --accent:#ff8fd0;
     --line:rgba(255,255,255,.16);
     --line-soft:rgba(255,255,255,.08);
@@ -62,7 +61,7 @@
     --gap:clamp(20px,3vw,40px);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip}
+  html{-webkit-text-size-adjust:100%;overflow-x:hidden;overflow-x:clip;background:#000}
   body{
     margin:0;background:var(--paper);color:var(--ink);
     font-family:var(--sans);font-size:17px;line-height:1.65;
@@ -99,10 +98,10 @@
   hr.rule{border:0;border-top:1px solid var(--line-soft);margin:0}
 
   .hero{padding:clamp(38px,7vw,104px) 0 clamp(30px,4.6vw,68px);position:relative;isolation:isolate}
-  canvas.ridges{
-    position:fixed;inset:0;width:100vw;height:100vh;z-index:0;
-    pointer-events:none;display:block;
-  }
+  /* Full-page particle background (React Bits Particles, assets/particles-bg.js):
+     fixed behind every section on the black base */
+  .bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+  .bg-particles canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
   .hero::before{
     content:'';position:absolute;left:-4%;top:0;width:108%;height:106%;
     z-index:-2;pointer-events:none;
@@ -373,10 +372,10 @@
   .card.compact .spec dt{padding-top:.6em}
   .card .proof-zh{display:none}
   .card.compact .spec dt{padding-top:.6em}</style>
-<link rel="stylesheet" href="assets/opener/opener.css?v=15">
+<link rel="stylesheet" href="assets/opener/opener.css?v=16">
 </head>
 <body class="has-opener">
-<canvas class="ridges" id="bg" aria-hidden="true"></canvas>
+<div class="bg-particles" id="bg-wrap" aria-hidden="true"><canvas id="bg" class="particles-canvas"></canvas></div>
 
 <div class="wrap site-nav">
   <header class="top">
@@ -823,8 +822,33 @@
   </div>
 </footer>
 
-<script src="assets/molten-metal.js?v=2" defer></script>
-<script src="assets/scroll-theme.js?v=1" defer></script>
+<script src="assets/particles-bg.js?v=2" defer></script>
+<script>
+/* Particles background preset (fixed palette on the black base — no scroll retint). */
+document.addEventListener('DOMContentLoaded', function () {
+  if (!window.createParticlesBackground) return;
+  window.createParticlesBackground(document.getElementById('bg-wrap'), document.getElementById('bg'), {
+    particleColors: ["#f97316", "#7c3aed", "#eab308"],
+    particleCount: 1060,
+    particleSpread: 12,
+    speed: 0.07,
+    particleBaseSize: 145,
+    glow: 1.15,
+    twinkle: 0.8,
+    moveParticlesOnHover: true,
+    hoverEffect: "attract",
+    shape: "sparkle",
+    sizeRandomness: 1.15,
+    depthOfField: 0.05,
+    drift: "forward",
+    driftSpeed: 0.15,
+    particleHoverFactor: 0.3,
+    hoverRadius: 100,
+    alphaParticles: true,
+    disableRotation: true
+  });
+});
+</script>
 <script>
 (function () {
   var KEY = 'lareesa-portfolio-lang';
@@ -954,6 +978,6 @@
   });
 })();
 </script>
-<script src="assets/opener/opener.js?v=16" defer></script>
+<script src="assets/opener/opener.js?v=19" defer></script>
 </body>
 </html>
