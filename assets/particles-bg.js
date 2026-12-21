@@ -4,7 +4,7 @@
  * MIT + Commons Clause); the React wrapper is replaced by a tiny harness.
  *
  * Preset in use (lareesa's props):
- *   particleColors ["#f97316","#7c3aed","#eab308"], particleCount 1060,
+ *   particleColors ["#fde68a","#f59e0b","#fef3c7"], particleCount 1060,
  *   particleSpread 12, speed 0.07, particleBaseSize 145, glow 1.15,
  *   twinkle 0.8, moveParticlesOnHover, hoverEffect "attract", shape "sparkle",
  *   sizeRandomness 1.15, depthOfField 0.05, drift "forward", driftSpeed 0.15,

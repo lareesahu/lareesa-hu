@@ -477,14 +477,17 @@
     transition:opacity .9s cubic-bezier(.22,.61,.36,1),visibility .9s;
   }
   .loader::before{
-    content:'';position:absolute;width:min(120vmin,980px);aspect-ratio:1;border-radius:50%;
+    content:'';position:absolute;width:200vw;height:200vw;border-radius:50%;
     background:radial-gradient(circle at 50% 50%,rgba(242,195,107,.2) 0%,rgba(255,143,208,.1) 34%,rgba(7,6,12,0) 68%);
     filter:blur(8px);animation:ldrAura 3.6s ease-in-out infinite;
+  }
+  @media (max-width:700px){
+    .loader::before{width:200vh;height:200vh}
   }
   .loader::after{
     content:'';position:absolute;inset:-40%;pointer-events:none;
     background:conic-gradient(from 0deg,transparent 0deg,rgba(242,195,107,.11) 70deg,transparent 150deg,rgba(255,143,208,.11) 230deg,transparent 310deg);
-    animation:ldrSpin 9s linear infinite;opacity:.8;mix-blend-mode:screen;
+    animation:ldrSpin 18s linear infinite;opacity:.8;mix-blend-mode:screen;
   }
   .loader__fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
   .loader__core{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 24px;transition:transform .9s cubic-bezier(.22,.61,.36,1),opacity .6s ease}
@@ -1137,7 +1140,7 @@ document.addEventListener('DOMContentLoaded', function () {
   }
   if (!window.createParticlesBackground) return;
   window.createParticlesBackground(document.getElementById('bg-wrap'), document.getElementById('bg'), {
-    particleColors: ["#f97316", "#7c3aed", "#eab308"],
+    particleColors: ["#fde68a", "#f59e0b", "#fef3c7"],
     particleCount: 1060,
     particleSpread: 12,
     speed: 0.07,
@@ -1535,6 +1538,6 @@ document.addEventListener('DOMContentLoaded', function () {
 })();
 </script>
 <script src="assets/opener/opener.js?v=23" defer></script>
-<script src="assets/gallery-bokeh.js?v=1" defer></script>
+<script src="assets/gallery-bokeh.js?v=2" defer></script>
 </body>
 </html>
