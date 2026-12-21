@@ -8,14 +8,17 @@
    devices get a slow idle look-around instead.
 
    Beat 2 (scroll): the stage pins and scroll scrubs the rise clip
-   frame by frame (video.currentTime). The first 5% of the track is a
-   dissolve from the gaze pose into the rise's first frame.
+   frame by frame (video.currentTime) across two full screens of scroll.
+   The first 5% of the track is a dissolve from the gaze pose into the
+   rise's first frame.
 
    Beat 3 (more scroll): the hand clip is scrubbed for its first round —
-   float → reach → palm → ring — and the curtain builds line by line
-   with it. The moment the round completes, the palm-hover loop clip
-   takes over and loops on idle. One more deliberate scroll carries on
-   into the page; scrolling back up re-scrubs everything in reverse.
+   float → reach → palm → ring — over one full screen, and the curtain
+   builds line by line with it. When round 1 completes the palm-hover
+   loop clip takes over on its own and starts looping right there, while
+   the stage is still pinned and in view; it keeps looping through the
+   tail of the track and while the opener scrolls away, until the opener
+   is fully out of view. Scrolling back up re-scrubs everything in reverse.
 
    The scroll progress also drives the opening copy: it leaves line by
    line (masked slide-ups, word wave, CTAs last).
@@ -36,7 +39,11 @@
   var HAND = 2;            /* scroll playhead, round 1: float → reaches out → palm → ring */
   var LOOP = 3;            /* palm-hover loop: takes over and loops on idle once the hand round completes */
   var LEAD = 0.05;         /* first 5% of the track: dissolve gaze → rise before the rise scrub starts */
-  var RISE_END = 0.60;     /* track share where the rise clip completes and the hand round starts */
+  /* Track shares (CSS --opener-dist: 350svh = 3.5 full screens of scroll):
+     rise = first 2 screens (LEAD dissolve + rise scrub) · hand round 1 = 1 screen ·
+     palm-loop tail = last 0.5 screen, pinned and looping before the opener scrolls away. */
+  var RISE_END = 4 / 7;    /* track share where the rise clip completes and the hand round starts */
+  var HAND_END = 6 / 7;    /* track share where hand round 1 completes and the palm loop takes over */
 
   var stage = root.querySelector('.opener__pin');
   var railFill = root.querySelector('.opener__rail i');
@@ -58,10 +65,7 @@
   var handCurrent = 0;   // smoothed hand playhead (s)
   var active = -1;       // clip layer currently on screen
   var state = 'scrub';   // 'scrub' | 'loop' | 'released'
-  var loopStart = 0;     // when the palm loop took over (ms)
-  var lastWheelTs = 0;   // last wheel event, to tell inertia from a new deliberate scroll
   var lastSeek = 0;
-  var lastY = window.pageYOffset || 0;
   var guardUntil = 0;    // short window after a programmatic jump: never hijack that jump
   var lastCopyQ = -1;
   var lastFp = -1;
@@ -274,84 +278,74 @@
     if (railFill) railFill.style.transform = 'scaleX(' + v.toFixed(4) + ')';
   }
 
-  /* the track's first LEAD is the dissolve; then RISE, then HAND round 1 */
+  /* the track's first LEAD is the dissolve; then RISE, then HAND round 1, then the loop tail */
   function riseTargetAt(pv) {
     return clamp01((pv - LEAD) / (RISE_END - LEAD)) * riseDur;
   }
   function handProgressAt(pv) {
-    return clamp01((pv - RISE_END) / (1 - RISE_END));
+    return clamp01((pv - RISE_END) / (HAND_END - RISE_END));
   }
 
-  function stopLoop() {
+  /* the hand scene (curtain + shade) is on stage from RISE_END onwards */
+  function syncScene() {
+    var handIn = p >= RISE_END;
+    root.classList.toggle('is-finale', handIn);
+    root.classList.toggle('is-curtain', handIn);
+  }
+
+  function stageInView() {
+    var r = stage.getBoundingClientRect();
+    return r.bottom > 0 && r.top < (window.innerHeight || stage.offsetHeight || 1);
+  }
+
+  function playLoop() {
     var lv = clips[LOOP];
-    if (lv) { try { lv.pause(); lv.loop = false; } catch (e) {} }
-    root.classList.remove('is-finale', 'is-curtain');
-    fpSmooth = 0;
-    lastFp = -1;
-    applyCurtainFX(0);
+    if (!lv || !lv.loop || !lv.paused || lv.readyState < 2) return;
+    var pr = lv.play();
+    if (pr && pr.catch) {
+      pr.catch(function () {
+        /* autoplay refused: hold the palm's first frame, curtain still shown */
+      });
+    }
+  }
+
+  /* Hand round 1 is done: hand the stage over to the palm-hover loop clip — its first
+     frame is the hand clip's last frame, so the cut lands on the same pixels. It starts
+     looping right away, while the opener is still pinned and in view. */
+  function enterLoop() {
+    var lv = clips[LOOP];
+    if (!lv.loop) {
+      clips.forEach(function (v, i) { v.classList.toggle('is-active', i === LOOP); });
+      active = LOOP;
+      var hv = clips[HAND];
+      try { hv.pause(); hv.currentTime = Math.max(0, handDur - 0.02); } catch (e) {}
+      lv.muted = true;
+      lv.loop = true;
+      try { lv.currentTime = 0; } catch (e) {}
+      frameClip(LOOP, 0);
+    }
+    target = riseDur;
+    current = riseDur;
+    handTarget = handDur;
+    handCurrent = handDur;
+    state = 'loop';
+    root.classList.add('is-finale', 'is-curtain');
+    setRail(1);
+    playLoop();
   }
 
   function resetToScrub() {
     state = 'scrub';
-    stopLoop();
+    var lv = clips[LOOP];
+    if (lv) { try { lv.pause(); lv.loop = false; } catch (e) {} }
     target = riseTargetAt(p);
     current = target;
     handTarget = handProgressAt(p) * handDur;
     handCurrent = handTarget;
   }
 
-  /* The visitor is below the opener (an anchor / CTA jump, End key, reload at depth):
-     let go of the pinned scene so the page scrolls freely. Scrolling back up into the
-     track picks the scrub up again. */
-  function release() {
-    state = 'released';
-    stopLoop();
-    target = riseDur;
-    current = riseDur;
-    handTarget = handDur;
-    handCurrent = handDur;
-  }
-
-  /* Overshoot a scroller can produce in one step (PageDown ≈ 0.9 screen, a trackpad
-     flick / scroll momentum a bit more). Anything further is a jump, not a scroll. */
-  function overshootLimit() { return Math.max(window.innerHeight * 2.5, 900); }
-
-  /* Round 1 of the hand clip just finished (track end): hand over to the palm-hover
-     loop, which starts looping on idle. The loop's first frame is the hand clip's
-     last frame, so the cut lands on the same pixels. */
-  function enterLoop() {
-    if (state !== 'scrub') return;
-    state = 'loop';
-    loopStart = performance.now();
-    lastWheelTs = loopStart;
-    holdTouch = (touchY != null);
-    clips.forEach(function (v, i) { v.classList.toggle('is-active', i === LOOP); });
-    active = LOOP;
-    var hv = clips[HAND];
-    try { hv.pause(); hv.currentTime = Math.max(0, handDur - 0.02); } catch (e) {}
-    handTarget = handDur;
-    handCurrent = handDur;
-    var lv = clips[LOOP];
-    lv.loop = true;
-    lv.muted = true;
-    try { lv.currentTime = 0; } catch (e) {}
-    frameClip(LOOP, 0);
-    root.classList.add('is-finale', 'is-curtain');
-    var pr = lv.play();
-    if (pr && pr.catch) {
-      pr.catch(function () {
-        /* autoplay refused: hold the palm's first frame, curtain still shown */
-        try { lv.pause(); } catch (e) {}
-      });
-    }
-    setRail(1);
-  }
-
   function onScroll() {
     var m = progress();
-    var y = window.pageYOffset || 0;
-    var endY = Math.max(0, y - m.past);   /* scroll position of the track end */
-    lastY = y;
     p = m.p;
 
     /* pointer-events + hint belong to the opening beat */
@@ -361,50 +355,31 @@
     /* A jump that is not scrolling — nav / CTA link, End key, hash URL, reload that
        restored a deep position — lands below the opener on purpose: let it go. */
     if (p >= 0.998 && performance.now() < guardUntil) {
-      if (state !== 'released') release();
+      if (!clips[LOOP].loop) enterLoop();
+      state = 'released';
       return;
     }
 
-    if (state === 'released') {
-      if (p < 0.998) resetToScrub();          /* scrolling back up into the track: scrub again */
-      return;
-    }
-
-    if (state === 'loop') {
-      if (p < 0.998) { resetToScrub(); return; }   /* pulled back up: scrub reverses from the ring */
-      if (m.past > 0.75) {
-        /* inertia from the gesture that landed here is absorbed; a fresh deliberate
-           scroll after a beat carries on into the page */
-        if (performance.now() - loopStart < 450) {
-          window.scrollTo(0, endY);
-          lastY = window.pageYOffset || y;
-        } else {
-          release();
-        }
+    if (p < HAND_END) {
+      /* inside the scrub zone (rise and/or hand round 1) — also when scrolling back up
+         out of the loop tail or back from below the opener */
+      if (state !== 'scrub') resetToScrub();
+      else {
+        target = riseTargetAt(p);
+        handTarget = handProgressAt(p) * handDur;
       }
+      setRail(p);
+      syncScene();
       return;
     }
 
-    if (p >= 0.998) {
-      /* The track end was reached by scrolling, possibly with overshoot: PageDown, a
-         keyboard page step, a trackpad flick, scroll momentum or a scrollbar drag can
-         all land a little (or a screen) past it. Land on the exact end and start the
-         palm loop. Only a jump that is clearly not scrolling is let go. */
-      if (m.past > overshootLimit()) { release(); return; }
-      if (m.past > 0.75) {
-        window.scrollTo(0, endY);
-        lastY = window.pageYOffset || y;
-      }
-      root.classList.add('is-copy-out');
-      enterLoop();
-      return;
-    }
-    target = riseTargetAt(p);
-    handTarget = handProgressAt(p) * handDur;
-    setRail(p);
-    var inHand = p >= RISE_END;
-    root.classList.toggle('is-finale', inHand);
-    root.classList.toggle('is-curtain', inHand);
+    /* Hand round 1 is complete: the palm loop takes over while the stage is pinned,
+       keeps looping through the tail of the track, and carries on looping while the
+       opener scrolls away until it is fully out of view. */
+    if (state === 'scrub') enterLoop();
+    state = (p >= 0.998 && m.past > 0.5) ? 'released' : 'loop';
+    setRail(1);
+    syncScene();
   }
 
   /* ---- gaze layer: she looks at the cursor ---------------------------------- */
@@ -485,9 +460,8 @@
       }
     }
 
-    /* ---- curtain: builds with the hand round-1 scrub; fully open while looping ---- */
-    var fpT = state === 'loop' ? 1 : handProgressAt(p);
-    if (state === 'released') fpT = 0;
+    /* ---- curtain: builds with the hand round-1 scrub; fully open from the loop on ---- */
+    var fpT = p >= HAND_END ? 1 : handProgressAt(p);
     fpSmooth += (fpT - fpSmooth) * 0.24;
     if (Math.abs(fpT - fpSmooth) < 0.0004) fpSmooth = fpT;
     if (fpSmooth !== lastFp) {
@@ -496,10 +470,12 @@
     }
 
     if (state === 'loop' || state === 'released') {
+      /* the palm loop keeps playing for as long as the opener is on screen — pinned in
+         the tail of the track, then while it scrolls away — and pauses only once the
+         opener is fully out of view */
       var lv = clips[LOOP];
-      if (state === 'loop' && lv.loop && lv.paused && lv.readyState >= 2) {
-        try { lv.play().catch(function () {}); } catch (e) {}
-      }
+      if (stageInView()) playLoop();
+      else if (lv && !lv.paused) { try { lv.pause(); } catch (e) {} }
       frameClip(LOOP, 0);
       return;
     }
@@ -578,62 +554,6 @@
   }
 
   /* ---- scroll handling -------------------------------------------------- */
-  function wheelDelta(e) {
-    var dy = e.deltaY;
-    if (e.deltaMode === 1) dy *= 16;
-    else if (e.deltaMode === 2) dy *= window.innerHeight;
-    return dy;
-  }
-
-  function onWheel(e) {
-    if (state === 'loop') {
-      if (e.deltaY < 0) { resetToScrub(); return; }   /* upward gesture: reverse the scrubbing */
-      var nw = performance.now();
-      var sameGesture = (nw - lastWheelTs) < 250 || (nw - loopStart) < 450;
-      lastWheelTs = nw;
-      /* inertia from the scroll that landed here is absorbed; a new deliberate scroll
-         after a beat is let through, and onScroll carries on into the page */
-      if (sameGesture) { if (e.cancelable) e.preventDefault(); }
-      return;
-    }
-    if (state !== 'scrub') return;
-    var dy = wheelDelta(e);
-    if (dy <= 0) return;
-    var m = progress();
-    if (m.total < 1) return;
-    var y = window.pageYOffset || 0;
-    var rem = (y - m.past) - y;                       /* px left before the track ends */
-    if (rem >= -1 && rem <= dy + 2) {
-      /* This notch would carry the page past the end of the track. Catch it here so
-         the hand finale is never skipped off-screen. Land on the exact end first (the
-         pin is fixed, so nothing visibly jumps). */
-      if (e.cancelable) e.preventDefault();
-      if (rem > 0.5) {
-        window.scrollTo(0, Math.round(y + rem));
-        lastY = window.pageYOffset || y;
-      }
-      root.classList.add('is-copy-out');
-      enterLoop();
-    }
-  }
-
-  var touchY = null;
-  var holdTouch = false;
-  function onTouchStart(e) {
-    touchY = e.touches && e.touches[0] ? e.touches[0].clientY : null;
-    if (state === 'loop') holdTouch = false;   /* a fresh swipe after the loop started carries on into the page */
-  }
-  function onTouchMove(e) {
-    if (touchY == null || !e.touches || !e.touches[0]) return;
-    var dy = touchY - e.touches[0].clientY;
-    if (state === 'loop') {
-      if (dy < -4) { resetToScrub(); return; }
-      if (holdTouch) { if (e.cancelable) e.preventDefault(); }   /* finger up in the landing gesture: hold */
-      return;
-    }
-  }
-  function onTouchEnd() { touchY = null; }
-
   function onKey(e) {
     var k = e.key;
     if (state === 'scrub' && k === 'End') armGuard();   /* End jumps to the page bottom: don't drag it back */
@@ -673,18 +593,12 @@
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
-  window.addEventListener('wheel', onWheel, { passive: false });
-  window.addEventListener('touchstart', onTouchStart, { passive: true });
-  window.addEventListener('touchmove', onTouchMove, { passive: false });
-  window.addEventListener('touchend', onTouchEnd, { passive: true });
-  window.addEventListener('touchcancel', onTouchEnd, { passive: true });
   window.addEventListener('keydown', onKey);
 
   /* ---- boot ---- */
   clips[GAZE].classList.add('is-active');
   active = GAZE;
   try { clips[GAZE].currentTime = 0.001; } catch (e) {}
-  lastY = window.pageYOffset || 0;
   isNarrow = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
   coarse = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
   bindFX();
