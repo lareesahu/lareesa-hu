@@ -1,14 +1,23 @@
 /* ------------------------------------------------------------------
-   Opener sequence — scroll-scrubbed hero.
+   Opener sequence — she looks at your cursor, scroll tells the rest.
 
-   Scroll progress over .opener drives clips 1 and 2 frame by frame
-   (video.currentTime), then at the bottom of the track clip 3 (the
-   hand) plays once as the finale. A wheel / touch / key trap holds the
-   page there until it finishes, then scrolling carries on into the page.
+   Beat 1 (top of page): the gaze clip is cursor-driven, the way
+   will-swan-portfolio runs its pointer stage. She works at the laptop;
+   move the cursor and she looks where it is (left ↔ right across the
+   viewport); leave the window and she goes back to the laptop. Touch
+   devices get a slow idle look-around instead.
 
-   The same progress also drives the type: the opening copy leaves line
-   by line (masked slide-ups, word wave, CTAs last) and the finale
-   curtain builds line by line while the hand clip plays.
+   Beat 2 (scroll): the stage pins and scroll scrubs the rise clip
+   frame by frame (video.currentTime). The first 5% of the track is a
+   dissolve from the gaze pose into the rise's first frame.
+
+   Beat 3 (end of track): the hand clip plays once as the finale, the
+   curtain building line by line while it plays. A wheel / touch / key
+   trap holds the page there until it finishes, then scrolling carries
+   on into the page.
+
+   The scroll progress also drives the opening copy: it leaves line by
+   line (masked slide-ups, word wave, CTAs last).
    ------------------------------------------------------------------ */
 (function () {
   var root = document.querySelector('[data-opener]');
@@ -21,32 +30,38 @@
     return;
   }
 
+  var GAZE = 0;            /* cursor-driven while the visitor is at the top */
+  var RISE = 1;            /* scroll playhead */
+  var FINALE = clips.length - 1;
+  var LEAD = 0.05;         /* first 5% of the track: dissolve gaze → rise before the rise scrub starts */
+
   var stage = root.querySelector('.opener__pin');
   var railFill = root.querySelector('.opener__rail i');
   var shadeIntro = root.querySelector('.opener__shade--intro');
   var copyRoot = root.querySelector('.opener__copy');
   var curtainRoot = root.querySelector('.opener__curtain');
-  var FINALE = clips.length - 1;
-  var SCRUB = clips.slice(0, FINALE);
-  var dur = SCRUB.map(function (v) { return parseFloat(v.getAttribute('data-dur')) || 4; });
-  var scrubTotal = dur.reduce(function (a, b) { return a + b; }, 0);
+
+  var dur = clips.map(function (v, i) { return parseFloat(v.getAttribute('data-dur')) || (i === RISE ? 5.04 : 4.04); });
+  var gazeDur = dur[GAZE];
+  var riseDur = dur[RISE];
 
   var p = 0;             // scroll progress through the track, 0..1
   var qSmooth = 0;       // smoothed copy-exit progress, 0..1
   var fpSmooth = 0;      // smoothed finale playback progress, 0..1
-  var target = 0;        // target time on the scrub timeline (s)
-  var current = 0;       // smoothed playhead (s)
-  var active = 0;        // clip currently on screen
-  var state = 'scrub';   // 'scrub' | 'finale' | 'done'
+  var target = 0;        // target time on the rise timeline (s)
+  var current = 0;       // smoothed rise playhead (s)
+  var active = -1;       // clip layer currently on screen
+  var state = 'scrub';   // 'scrub' | 'finale' | 'done' | 'released'
   var lastSeek = 0;
   var lastY = window.pageYOffset || 0;
-  var guardUntil = 0;    // short window after an in-page jump link: never hijack that jump
+  var guardUntil = 0;    // short window after a programmatic jump: never hijack that jump
   var lastCopyQ = -1;
   var lastFp = -1;
   var lastShade = -1;
 
   var COPY_SPAN = 0.24;  // the opening copy exits over the first 24% of scroll travel
   var isNarrow = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+  var coarse = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
 
   var KEYS_DOWN = { ' ': 1, Spacebar: 1, PageDown: 1, ArrowDown: 1, End: 1 };
   var KEYS_UP = { PageUp: 1, ArrowUp: 1, Home: 1 };
@@ -54,12 +69,12 @@
   var fx = { kicker: null, lines: [], words: [], ctas: [], metas: [], cKicker: null, cLines: [], cCtas: [] };
 
   /* real durations once metadata lands (beats the data-dur defaults) */
-  SCRUB.forEach(function (v, i) {
+  clips.forEach(function (v, i) {
     v.addEventListener('loadedmetadata', function () {
       if (isFinite(v.duration) && v.duration > 0.2) {
         dur[i] = v.duration;
-        scrubTotal = dur.reduce(function (a, b) { return a + b; }, 0);
-        onScroll();
+        if (i === GAZE) gazeDur = v.duration;
+        if (i === RISE) { riseDur = v.duration; onScroll(); }
       }
     });
   });
@@ -212,10 +227,10 @@
   }
 
   /* ------------------------------------------------------------------
-     Framing. One crop for every clip keeps the 1→2 and 2→3 cuts on the
-     same pixels. On phones the 16:9 frame is cropped much tighter, so
-     the window pans smoothly with the action (seated right → float left
-     → palm centred) without ever jumping at a cut.
+     Framing. One crop for every clip keeps the gaze → rise → hand cuts
+     on the same pixels. On phones the 16:9 frame is cropped much
+     tighter, so the window pans smoothly with the action (seated right
+     → float left → palm centred) without ever jumping at a cut.
      ------------------------------------------------------------------ */
   function frameClip(idx, local) {
     var v = clips[idx];
@@ -223,10 +238,10 @@
     var x = 54, y = 46;
     if (isNarrow) {
       y = 50;
-      if (idx === 0) {
+      if (idx === GAZE) {
         x = 60;
-      } else if (idx === 1) {
-        var u = clamp(local / dur[1], 0, 1);
+      } else if (idx === RISE) {
+        var u = clamp(local / riseDur, 0, 1);
         x = 60 - 16 * smooth(seg(u, 0.18, 0.86));
       } else {
         x = 44 + 11 * smooth(seg(fpSmooth, 0.04, 0.86));
@@ -261,16 +276,39 @@
     if (railFill) railFill.style.transform = 'scaleX(' + v.toFixed(4) + ')';
   }
 
-  function resetToScrub() {
-    state = 'scrub';
+  /* the track's first LEAD is the dissolve; the rise clip owns the rest */
+  function riseTargetAt(pv) {
+    return clamp01((pv - LEAD) / (1 - LEAD)) * riseDur;
+  }
+
+  function stopFinale() {
     clips[FINALE].pause();
     root.classList.remove('is-finale', 'is-curtain');
     fpSmooth = 0;
     lastFp = -1;
     applyCurtainFX(0);
-    target = p * scrubTotal;
+  }
+
+  function resetToScrub() {
+    state = 'scrub';
+    stopFinale();
+    target = riseTargetAt(p);
     current = target;
   }
+
+  /* The visitor is below the opener (an anchor / CTA jump, End key, reload at depth):
+     let go of the finale so the page scrolls freely. Scrolling back up into the track
+     picks the scrub up again. */
+  function release() {
+    state = 'released';
+    stopFinale();
+    target = riseDur;
+    current = riseDur;
+  }
+
+  /* Overshoot a scroller can produce in one step (PageDown ≈ 0.9 screen, a trackpad
+     flick / scroll momentum a bit more). Anything further is a jump, not a scroll. */
+  function overshootLimit() { return Math.max(window.innerHeight * 2.5, 900); }
 
   function enterFinale() {
     if (state !== 'scrub') return;
@@ -305,44 +343,100 @@
   function onScroll() {
     var m = progress();
     var y = window.pageYOffset || 0;
-    var trackEndAbs = y - m.past;
-    var wasBelow = lastY > trackEndAbs + 2.5;
+    var endY = Math.max(0, y - m.past);   /* scroll position of the track end */
     lastY = y;
     p = m.p;
 
     /* pointer-events + hint belong to the opening beat */
     root.classList.toggle('is-copy-out', p > 0.012);
+    if (m.total < 1) return;
+
+    /* A jump that is not scrolling — nav / CTA link, End key, hash URL, reload that
+       restored a deep position — lands below the opener on purpose: let it go. */
+    if (p >= 0.998 && performance.now() < guardUntil) {
+      if (state !== 'released') release();
+      return;
+    }
+
+    if (state === 'released') {
+      if (p < 0.998) resetToScrub();          /* scrolling back up into the track: scrub again */
+      return;
+    }
 
     if (state === 'finale') {
-      if (p < 0.998 || m.past > 2.5) resetToScrub();   // pulled back up mid-finale, or jumped out via a CTA
-      return;
-    }
-    if (state === 'done') {
-      if (p < 0.998 || m.past > 2.5) resetToScrub();
-      return;
-    }
-    if (p >= 0.998) {
-      /* An anchor jump or a restored deep scroll is already below the opener — never
-         drag it back. A scroll that arrives from inside the track (momentum, scrollbar,
-         PageDown) is clamped to the bottom and starts the hand finale. */
-      if (performance.now() < guardUntil || wasBelow) {
-        target = p * scrubTotal;
-        current = target;
-        return;
+      if (p < 0.998) { resetToScrub(); return; }   /* pulled back up: the hand clip restarts next time */
+      if (m.past > 0.75) {                         /* overshot while the hand clip plays: hold it in place */
+        window.scrollTo(0, endY);
+        lastY = window.pageYOffset || y;
       }
+      return;
+    }
+
+    if (state === 'done') {
+      if (p < 0.998) { resetToScrub(); return; }
+      if (m.past > 0.75) release();                /* finale watched: now scrolling carries on into the page */
+      return;
+    }
+
+    if (p >= 0.998) {
+      /* The track end was reached by scrolling, possibly with overshoot: PageDown, a
+         keyboard page step, a trackpad flick, scroll momentum or a scrollbar drag can
+         all land a little (or a screen) past it. Land on the exact end and start the
+         hand finale. Only a jump that is clearly not scrolling is let go. */
+      if (m.past > overshootLimit()) { release(); return; }
       if (m.past > 0.75) {
-        window.scrollTo(0, Math.max(0, y - m.past));
-        lastY = window.pageYOffset || 0;
+        window.scrollTo(0, endY);
+        lastY = window.pageYOffset || y;
       }
       root.classList.add('is-copy-out');
       enterFinale();
       return;
     }
-    target = p * scrubTotal;
+    target = riseTargetAt(p);
     setRail(p);
   }
 
-  /* rAF: lerp the playhead toward the scroll target, seek the active clip, and run the type */
+  /* ---- gaze layer: she looks at the cursor ---------------------------------- */
+  var pointerX = 0;
+  var pointerActive = false;
+  var gazeNow = 0;
+  var gazeTarget = 0;
+  var lastGazeSeek = 0;
+
+  /* cursor x across the stage → clip time: 0.15 ≈ the glance to the viewer's left
+     (the peak is around 0.6 s), 0.55 ≈ the turn to the viewer's right (≈ 2.2 s) */
+  function gazeFromPointer() {
+    var rect = stage.getBoundingClientRect();
+    var u = clamp01((pointerX - rect.left) / Math.max(1, rect.width));
+    return gazeDur * (0.15 + 0.40 * u);
+  }
+
+  /* touch devices: a slow look-around loop (seconds of the clip, then rest at 0) */
+  var IDLE_KEYS = [[0, 0], [0.16, 0.15], [0.32, 0.15], [0.48, 0.37], [0.64, 0.55], [0.80, 0.55], [1, 0]];
+  function gazeIdle(now) {
+    var u = (now % 12000) / 12000, i;
+    for (i = 0; i < IDLE_KEYS.length - 1; i++) {
+      var a = IDLE_KEYS[i], b = IDLE_KEYS[i + 1];
+      if (u <= b[0]) return gazeDur * (a[1] + (b[1] - a[1]) * smooth((u - a[0]) / (b[0] - a[0])));
+    }
+    return 0;
+  }
+
+  window.addEventListener('pointermove', function (e) {
+    if (state !== 'scrub' || p > 0.002) return;   /* only matters at the top, before any scroll */
+    if (e.pointerType === 'touch') { pointerX = e.clientX; pointerActive = true; return; }
+    if (e.pointerType && e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    pointerX = e.clientX;
+    pointerActive = true;
+  }, { passive: true });
+
+  function pointerOff() { pointerActive = false; }
+  document.documentElement.addEventListener('pointerleave', pointerOff, { passive: true });
+  window.addEventListener('blur', pointerOff);
+  window.addEventListener('pointerup', function (e) { if (e.pointerType === 'touch') pointerOff(); }, { passive: true });
+  window.addEventListener('pointercancel', pointerOff, { passive: true });
+
+  /* rAF: lerp the rise playhead toward the scroll target, seek the active clip, run the gaze + type */
   function tick(now) {
     requestAnimationFrame(tick);
 
@@ -379,24 +473,43 @@
       return;
     }
 
+    /* ---- gaze: cursor-driven while at the top; the moment scrolling starts she
+       turns back to the work (end pose == the rise's first frame) ---- */
+    var scrolling = p > 0.002;
+    if (scrolling) gazeTarget = (pointerActive || coarse) ? gazeDur : 0;
+    else if (pointerActive) gazeTarget = gazeFromPointer();
+    else if (coarse) gazeTarget = gazeIdle(now);
+    else gazeTarget = 0;
+    if (gazeNow !== gazeTarget) {
+      gazeNow += (gazeTarget - gazeNow) * 0.16;
+      if (Math.abs(gazeTarget - gazeNow) < 0.008) gazeNow = gazeTarget;
+    }
+
+    var layer = p < LEAD ? GAZE : RISE;
+    activate(layer);
+
+    if (layer === GAZE) {
+      frameClip(GAZE, 0);
+      var gv = clips[GAZE];
+      if (gv.readyState >= 2 && !gv.seeking && Math.abs(gv.currentTime - gazeNow) >= 0.012 && now - lastGazeSeek >= 24) {
+        gv.currentTime = gazeNow;
+        lastGazeSeek = now;
+      }
+      return;
+    }
+
+    /* ---- rise: the scroll playhead ---- */
     var diff = target - current;
     if (Math.abs(diff) > 0.004) current += diff * 0.18;
     else current = target;
 
-    var idx = 0, local = current, acc = 0;
-    for (var i = 0; i < SCRUB.length; i++) {
-      if (current < acc + dur[i] - 1e-4 || i === SCRUB.length - 1) {
-        idx = i; local = clamp(current - acc, 0, dur[i] - 0.02); break;
-      }
-      acc += dur[i];
-    }
-    activate(idx);
-    frameClip(idx, local);
+    var local = clamp(current, 0, Math.max(0, riseDur - 0.02));
+    frameClip(RISE, local);
 
-    var v = clips[idx];
+    var v = clips[RISE];
     if (!v || v.readyState < 2 || v.seeking) return;
     if (Math.abs(v.currentTime - local) < 0.012) return;
-    if (now - lastSeek < 24 && Math.abs(diff) < 0.02) return;   /* ≈ 24 fps clips */
+    if (now - lastSeek < 24 && Math.abs(diff) < 0.02) return;   /* ≈ 24 fps clip */
     v.currentTime = local;
     lastSeek = now;
   }
@@ -425,7 +538,7 @@
     if (rem >= -1 && rem <= dy + 2) {
       /* This notch would carry the page past the end of the track. Catch it here so
          the hand finale is never skipped off-screen. Land on the exact end first (the
-         pin is fixed, so nothing visibly jumps); that keeps "scrolled back up" tests honest. */
+         pin is fixed, so nothing visibly jumps). */
       if (e.cancelable) e.preventDefault();
       if (rem > 0.5) {
         window.scrollTo(0, Math.round(y + rem));
@@ -457,6 +570,7 @@
 
   function onResize() {
     isNarrow = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+    coarse = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
     onScroll();
   }
 
@@ -493,18 +607,21 @@
   window.addEventListener('keydown', onKey);
 
   /* ---- boot ---- */
-  clips[0].classList.add('is-active');
-  try { clips[0].currentTime = 0.001; } catch (e) {}
+  clips[GAZE].classList.add('is-active');
+  active = GAZE;
+  try { clips[GAZE].currentTime = 0.001; } catch (e) {}
   lastY = window.pageYOffset || 0;
   isNarrow = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
+  coarse = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
   bindFX();
-  frameClip(0, 0);
+  frameClip(GAZE, 0);
   /* A reload / back-forward can restore a deep scroll position a beat after boot;
      a URL hash lands below the opener too. Neither may be dragged back to the finale. */
   var navEntry = null;
   try { navEntry = performance.getEntriesByType && performance.getEntriesByType('navigation')[0]; } catch (e) {}
   if (navEntry && (navEntry.type === 'reload' || navEntry.type === 'back_forward')) armGuard(2500);
   if (location.hash && location.hash.length > 1) armGuard(1000);
+  window.addEventListener('pageshow', function (e) { if (e.persisted) armGuard(2500); });
   onScroll();
   applyCurtainFX(0);
   requestAnimationFrame(tick);
