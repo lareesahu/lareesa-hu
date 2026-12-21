@@ -403,16 +403,16 @@
   var gazeTarget = 0;
   var lastGazeSeek = 0;
 
-  /* cursor x across the stage → clip time: 0.15 ≈ the glance to the viewer's left
-     (the peak is around 0.6 s), 0.55 ≈ the turn to the viewer's right (≈ 2.2 s) */
+  /* cursor x across the stage → clip time: 0.27 ≈ the glance to the viewer's left
+     (held ≈ 1.0–1.2 s), 0.53 ≈ the turn to the viewer's right (≈ 2.15 s) */
   function gazeFromPointer() {
     var rect = stage.getBoundingClientRect();
     var u = clamp01((pointerX - rect.left) / Math.max(1, rect.width));
-    return gazeDur * (0.15 + 0.40 * u);
+    return gazeDur * (0.27 + 0.262 * u);
   }
 
   /* touch devices: a slow look-around loop (seconds of the clip, then rest at 0) */
-  var IDLE_KEYS = [[0, 0], [0.16, 0.15], [0.32, 0.15], [0.48, 0.37], [0.64, 0.55], [0.80, 0.55], [1, 0]];
+  var IDLE_KEYS = [[0, 0], [0.18, 0.25], [0.32, 0.27], [0.42, 0.40], [0.52, 0.53], [0.68, 0.53], [1, 0]];
   function gazeIdle(now) {
     var u = (now % 12000) / 12000, i;
     for (i = 0; i < IDLE_KEYS.length - 1; i++) {
