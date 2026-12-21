@@ -43,7 +43,8 @@
       press: null, introStart: 0, introDone: reduce || p.intro === 'none',
       started: p.autoStart !== false,
       yaw: 0, pitch: 0, pointerInside: false, fit: 1, last: 0, holdUntil: 0,
-      active: -1, captionIdx: -1, sparkPrev: -1
+      active: -1, captionIdx: -1, sparkPrev: -1,
+      dir: dir, suppressClick: false, wheelTimer: 0
     };
 
     root.style.setProperty('--cc-fade', p.fadeColor);
@@ -75,6 +76,7 @@
       card.style.marginTop = (-cardH / 2) + 'px';
       var a = document.createElement('a');
       a.href = item.href || '#work';
+      a.draggable = false;   /* links are natively draggable; that would eat pointermove during drag */
       if (/^https?:/.test(a.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
       a.setAttribute('aria-label', (item.title || '') + (item.client ? ' — ' + item.client : ''));
       var img = document.createElement('img');
@@ -90,7 +92,27 @@
     var caption = document.createElement('div'); caption.className = 'circular-carousel__caption';
     var title = document.createElement('span'); title.className = 'circular-carousel__title';
     var client = document.createElement('span'); client.className = 'circular-carousel__client';
-    caption.appendChild(title); caption.appendChild(client); root.appendChild(caption);
+    /* rolling counter: 01 / 09 — two digit reels plus the fixed total */
+    var countEl = document.createElement('span'); countEl.className = 'circular-carousel__count';
+    countEl.setAttribute('aria-hidden', 'true');
+    function makeReel() {
+      var d = document.createElement('span'); d.className = 'circular-carousel__digit';
+      var r = document.createElement('span'); r.className = 'circular-carousel__reel';
+      for (var k = 0; k < 10; k++) { var s = document.createElement('span'); s.textContent = String(k); r.appendChild(s); }
+      d.appendChild(r); return { box: d, reel: r };
+    }
+    var reelT = makeReel(), reelO = makeReel();
+    countEl.appendChild(reelT.box); countEl.appendChild(reelO.box);
+    var ofEl = document.createElement('span'); ofEl.className = 'circular-carousel__of';
+    ofEl.textContent = ' / ' + (n < 10 ? '0' : '') + n;
+    countEl.appendChild(ofEl);
+    function setCount(num) {
+      var s = (num < 10 ? '0' : '') + num;
+      reelT.reel.style.transform = 'translateY(-' + (Number(s.charAt(0)) * 10) + '%)';
+      reelO.reel.style.transform = 'translateY(-' + (Number(s.charAt(1)) * 10) + '%)';
+    }
+    caption.appendChild(title); caption.appendChild(client); caption.appendChild(countEl);
+    root.appendChild(caption);
     var live = document.createElement('div'); live.className = 'circular-carousel__live';
     live.setAttribute('aria-live', 'polite'); root.appendChild(live);
 
@@ -136,14 +158,16 @@
     }
 
     function render(now) {
-      var spin = 0;
+      var spin = 0, introR = 1;
       if (!state.introDone) {
         var t = now - state.introStart;
-        spin = -300 * dir * (1 - easeOut(t / 1800));
+        var ip = easeOut(clamp(t / 1800, 0, 1));
+        spin = -300 * state.dir * (1 - ip);
+        introR = 1 + 0.28 * (1 - ip);   /* the ring swells outward, then settles into place */
         if (t >= 1800) state.introDone = true;
       }
       var angle = state.angle + spin;
-      var R = radius * (1 + p.stretch * 0.12 * Math.min(1, Math.abs(state.velocity) / 420));
+      var R = radius * introR * (1 + p.stretch * 0.12 * Math.min(1, Math.abs(state.velocity) / 420));
       camera.style.transform = 'translate3d(0,0,' + (-R) + 'px) rotateX(' + (p.tilt + state.pitch) + 'deg) rotateY(' + state.yaw + 'deg)';
       ring.style.transform = 'rotateY(' + angle.toFixed(3) + 'deg)';
       var active = 0, best = 361;
@@ -171,6 +195,7 @@
         var tTxt = item.title || item.alt || '';
         title.textContent = tTxt;
         client.textContent = item.client ? 'Client · ' + item.client : '';
+        setCount(active + 1);
         live.textContent = tTxt + (item.client ? ', ' + item.client : '') + ', ' + (active + 1) + ' of ' + n;
         caption.classList.remove('is-swap'); void caption.offsetWidth; caption.classList.add('is-swap');
       }
@@ -196,7 +221,7 @@
           state.angle = state.target; state.velocity = 0; state.target = null;
         }
       } else if (!state.drag) {
-        var cruise = (p.autoplay === 'drift' && !paused && state.introDone) ? p.speed * dir : 0;
+        var cruise = (p.autoplay === 'drift' && !paused && state.introDone) ? p.speed * state.dir : 0;
         var tau = 0.18 + p.momentum * 1.5;
         state.velocity += (cruise - state.velocity) * (1 - Math.exp(-dt / tau));
         state.angle += state.velocity * dt;
@@ -217,12 +242,14 @@
     function startIntro() {
       state.started = true;
       state.angle = 0; state.velocity = 0; state.target = null;
+      state.dir = dir;
       state.drag = false; state.press = null; state.yaw = 0; state.pitch = 0;
-      state.last = 0; state.holdUntil = 0;
+      state.last = 0; state.holdUntil = 0; state.suppressClick = false;
       state.introDone = reduce || p.intro === 'none';
       state.introStart = performance.now();
       state.active = -1; state.captionIdx = -1; state.sparkPrev = -1;
       title.textContent = ''; client.textContent = '';
+      setCount(0);
       caption.classList.remove('is-swap');
       root.setAttribute('data-started', '');
       measure();
@@ -235,6 +262,7 @@
       if (raf) { cancelAnimationFrame(raf); raf = 0; }
       state.last = 0; state.angle = 0; state.velocity = 0; state.target = null;
       state.drag = false; state.press = null;
+      clearTimeout(state.wheelTimer);
       state.active = -1; state.captionIdx = -1; state.sparkPrev = -1;
       caption.classList.remove('is-swap');
       root.removeAttribute('data-started');
@@ -242,6 +270,13 @@
     if (state.started) root.setAttribute('data-started', '');
 
     function nearest(angle) { return Math.round(angle / step) * step; }
+    function focusIndex(i) {
+      var target = -i * step;
+      target += 360 * Math.round((state.angle - target) / 360);
+      state.target = target;
+      state.holdUntil = performance.now() + 2800;
+      wake();
+    }
 
     root.addEventListener('pointerenter', function (e) {
       if (!state.started) return;
@@ -261,15 +296,21 @@
       }
       var press = state.press;
       if (!press || press.id !== e.pointerId || !p.draggable) { wake(); return; }
-      var delta = e.clientX - press.x;
+      var delta = e.clientX - press.x, cross = e.clientY - press.y;
       if (!press.moved) {
         if (Math.abs(delta) < 5) return;
-        press.moved = true; state.drag = true; state.target = null;
+        /* vertical touch swipes scroll the page, not the ring */
+        if (Math.abs(cross) > Math.abs(delta) * 1.2 && e.pointerType !== 'mouse') { state.press = null; return; }
+        press.moved = true;
+        press.origin = delta;
+        state.drag = true; state.target = null; state.velocity = 0;
         root.setAttribute('data-dragging', '');
         try { root.setPointerCapture(e.pointerId); } catch (err) {}
       }
-      state.angle = press.angle + (e.clientX - press.x) * 180 / (Math.PI * radius * state.fit);
-      state.velocity = 0;
+      state.angle = press.angle + (delta - press.origin) * 180 / (Math.PI * radius * state.fit);
+      var nw = performance.now();
+      press.samples.push({ time: nw, angle: state.angle });
+      while (press.samples.length > 2 && nw - press.samples[0].time > 110) press.samples.shift();
       wake();
     });
     function release(e) {
@@ -279,29 +320,54 @@
       if (!press.moved) return;
       state.drag = false;
       root.removeAttribute('data-dragging');
-      state.holdUntil = performance.now() + 400;
-      if (p.snap) state.target = nearest(state.angle);
+      state.suppressClick = true;
+      /* fling: read the drag velocity over the last ~110 ms and let the ring coast */
+      var first = press.samples[0], last = press.samples[press.samples.length - 1];
+      var span = (last.time - first.time) / 1000;
+      var velocity = span > 0.008 ? clamp((last.angle - first.angle) / span, -1400, 1400) : 0;
+      state.velocity = velocity;
+      if (Math.abs(velocity) > 60) state.dir = velocity > 0 ? 1 : -1;
+      var tau = 0.18 + p.momentum * 1.5;
+      var coasting = p.autoplay === 'drift' && !(p.pauseOnHover && state.hover && e.pointerType === 'mouse');
+      if (p.snap && !coasting) state.target = Math.round((state.angle + velocity * tau * 0.55) / step) * step;
       wake();
     }
     root.addEventListener('pointerdown', function (e) {
       if (!state.started || !p.draggable || e.button !== 0) return;
-      state.press = { id: e.pointerId, x: e.clientX, angle: state.angle, moved: false };
+      state.suppressClick = false;
+      state.press = { id: e.pointerId, x: e.clientX, y: e.clientY, angle: state.angle, moved: false, origin: 0, samples: [{ time: performance.now(), angle: state.angle }] };
     });
     root.addEventListener('pointerup', release);
     root.addEventListener('pointercancel', release);
+    root.addEventListener('dragstart', function (e) { e.preventDefault(); });
     root.addEventListener('click', function (e) {
       if (!state.started) return;
-      if (state.drag || (state.press && state.press.moved)) { e.preventDefault(); return; }
+      if (state.suppressClick || state.drag || (state.press && state.press.moved)) {
+        state.suppressClick = false;
+        e.preventDefault(); e.stopPropagation();
+        return;
+      }
       var card = e.target.closest ? e.target.closest('[data-cc-index]') : null;
       if (!card) return;
       var i = Number(card.getAttribute('data-cc-index'));
-      if (p.focusOnClick) { state.target = -i * step + 360 * Math.round((state.angle + i * step) / 360); state.holdUntil = performance.now() + 2200; wake(); }
+      if (p.focusOnClick) focusIndex(i);
     });
     root.addEventListener('keydown', function (e) {
       if (!state.started) return;
       if (e.key === 'ArrowRight') { state.target = (state.target || nearest(state.angle)) - step; }
       else if (e.key === 'ArrowLeft') { state.target = (state.target || nearest(state.angle)) + step; }
+      else if (e.key === 'Home') { focusIndex(0); e.preventDefault(); return; }
+      else if (e.key === 'End') { focusIndex(n - 1); e.preventDefault(); return; }
+      else if (e.key === 'Enter' || e.key === ' ') {
+        var cur = items[state.active < 0 ? 0 : state.active];
+        if (cur && cur.href) {
+          if (/^https?:/.test(cur.href)) window.open(cur.href, '_blank', 'noopener');
+          else window.location.hash = cur.href;
+        }
+        e.preventDefault(); return;
+      }
       else return;
+      state.holdUntil = performance.now() + 2800;
       e.preventDefault(); wake();
     });
     root.addEventListener('wheel', function (e) {
@@ -309,9 +375,16 @@
       var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
       if (!p.draggable || !delta) return;
       e.preventDefault();
+      var perPixel = 180 / (Math.PI * radius * state.fit);
       state.target = null;
-      state.angle -= delta * 180 / (Math.PI * radius * state.fit);
-      state.holdUntil = performance.now() + 1200;
+      state.angle -= delta * perPixel;
+      state.velocity = -delta * perPixel * 30;
+      state.holdUntil = performance.now() + 1600;
+      clearTimeout(state.wheelTimer);
+      state.wheelTimer = setTimeout(function () {
+        if (p.snap) state.target = Math.round((state.angle + state.velocity * 0.12) / step) * step;
+        wake();
+      }, 140);
       wake();
     }, { passive: false });
 
