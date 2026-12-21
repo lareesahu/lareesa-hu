@@ -13,12 +13,16 @@
    rise's first frame.
 
    Beat 3 (more scroll): the hand clip is scrubbed for its first round —
-   float → reach → palm → ring — over one full screen, and the curtain
-   builds line by line with it. When round 1 completes the palm-hover
-   loop clip takes over on its own and starts looping right there, while
-   the stage is still pinned and in view; it keeps looping through the
-   tail of the track and while the opener scrolls away, until the opener
-   is fully out of view. Scrolling back up re-scrubs everything in reverse.
+   float → reach → camera pushes into the palm → the sparkle ring — over one
+   full screen, full-bleed, with the curtain building line by line. When round
+   1 completes the palm-hover loop clip takes over on its own and starts
+   looping right there. Only at that moment does the footage settle into a
+   bottom-centred 80svh plate and the project carousel fade into the top 60%
+   of the screen with its spin intro; the caption stays at the bottom. The
+   loop then holds pinned for two full screens before the opener lets go and
+   scrolls away (the loop keeps playing until the opener is fully out of
+   view). Scrolling back up re-scrubs everything in reverse and parks the
+   carousel again — the next pass replays the spin.
 
    The scroll playheads are lerped toward the scroll position (12% per
    frame) so the scrub eases in and out instead of tracking the wheel
@@ -41,11 +45,12 @@
   var HAND = 2;            /* scroll playhead, round 1: float → reaches out → palm → ring */
   var LOOP = 3;            /* palm-hover loop: takes over and loops on idle once the hand round completes */
   var LEAD = 0.05;         /* first 5% of the track: dissolve gaze → rise before the rise scrub starts */
-  /* Track shares (CSS --opener-dist: 350svh = 3.5 full screens of scroll):
-     rise = first 2 screens (LEAD dissolve + rise scrub) · hand round 1 = 1 screen ·
-     palm-loop tail = last 0.5 screen, pinned and looping before the opener scrolls away. */
-  var RISE_END = 4 / 7;    /* track share where the rise clip completes and the hand round starts */
-  var HAND_END = 6 / 7;    /* track share where hand round 1 completes and the palm loop takes over */
+  /* Track shares (CSS --opener-dist: 500svh = 5 full screens of scroll):
+     rise = first 2 screens (LEAD dissolve + rise scrub) · hand round 1 = 1 screen,
+     full-bleed (the push into the palm) · palm loop + carousel = last 2 screens,
+     pinned (sticky) and looping before the opener scrolls away. */
+  var RISE_END = 2 / 5;    /* track share where the rise clip completes and the hand round starts */
+  var HAND_END = 3 / 5;    /* track share where hand round 1 completes and the palm loop takes over */
 
   var stage = root.querySelector('.opener__pin');
   var railFill = root.querySelector('.opener__rail i');
@@ -73,7 +78,7 @@
   var lastFp = -1;
   var lastShade = -1;
 
-  var COPY_SPAN = 0.24;  // the opening copy exits over the first 24% of scroll travel
+  var COPY_SPAN = 0.17;  // the opening copy exits over the first 17% of scroll travel (≈ the first 0.85 of the 5 screens)
   var isNarrow = !!(window.matchMedia && window.matchMedia('(max-width: 700px)').matches);
   var coarse = !!(window.matchMedia && window.matchMedia('(hover: none)').matches);
 
@@ -311,9 +316,33 @@
     }
   }
 
+  /* ---- project carousel gallery (top 60% of the screen, caption at the bottom) ---- */
+  var showcaseEl = root.querySelector('.opener__showcase');
+  var galleryOn = false;       /* the opener wants the gallery visible (loop phase) */
+  var galleryLive = false;     /* the carousel was found and its intro spin has been started */
+  function startGallery() {
+    galleryOn = true;
+    if (showcaseEl) showcaseEl.inert = false;
+    var cc = window.lareesaCarousel;
+    if (cc && cc.startIntro) {
+      cc.startIntro();           /* fade in with the native spin intro */
+      galleryLive = true;
+    }
+  }
+  function stopGallery() {
+    if (!galleryOn && !galleryLive) return;
+    galleryOn = false;
+    galleryLive = false;
+    if (showcaseEl) showcaseEl.inert = true;
+    var cc = window.lareesaCarousel;
+    if (cc && cc.stop) cc.stop();
+  }
+  if (showcaseEl && 'inert' in showcaseEl) showcaseEl.inert = true;
+
   /* Hand round 1 is done: hand the stage over to the palm-hover loop clip — its first
      frame is the hand clip's last frame, so the cut lands on the same pixels. It starts
-     looping right away, while the opener is still pinned and in view. */
+     looping right away, the footage settles into the 80svh plate and the project
+     carousel fades in with its spin intro. */
   function enterLoop() {
     var lv = clips[LOOP];
     if (!lv.loop) {
@@ -332,12 +361,15 @@
     handCurrent = handDur;
     state = 'loop';
     root.classList.add('is-finale', 'is-curtain', 'is-showcase');
+    startGallery();
     setRail(1);
     playLoop();
   }
 
   function resetToScrub() {
     state = 'scrub';
+    root.classList.remove('is-showcase');
+    stopGallery();
     var lv = clips[LOOP];
     if (lv) { try { lv.pause(); lv.loop = false; } catch (e) {} }
     target = riseTargetAt(p);
@@ -472,9 +504,10 @@
     }
 
     if (state === 'loop' || state === 'released') {
-      /* the palm loop keeps playing for as long as the opener is on screen — pinned in
-         the tail of the track, then while it scrolls away — and pauses only once the
-         opener is fully out of view */
+      /* the palm loop keeps playing for as long as the opener is on screen — pinned for
+         the two sticky screens of the loop hold, then while it scrolls away — and pauses
+         only once the opener is fully out of view */
+      if (galleryOn && !galleryLive) startGallery();   /* carousel may be created after a deep-reload boot */
       var lv = clips[LOOP];
       if (stageInView()) playLoop();
       else if (lv && !lv.paused) { try { lv.pause(); } catch (e) {} }
@@ -485,7 +518,9 @@
     /* ---- gaze: cursor-driven while at the top; the moment scrolling starts she
        turns back to the work (end pose == the rise's first frame) ---- */
     var scrolling = p > 0.002;
-    if (scrolling) gazeTarget = (pointerActive || coarse) ? gazeDur : 0;
+    /* the moment scrolling starts she turns back to the work (end pose == the rise's
+       first frame) — whether or not a pointer is over the page (wheel without a move) */
+    if (scrolling) gazeTarget = gazeDur;
     else if (pointerActive) gazeTarget = gazeFromPointer();
     else if (coarse) gazeTarget = gazeIdle(now);
     else gazeTarget = 0;
@@ -504,7 +539,9 @@
     else if (current < riseDur - 0.08 && (active === RISE || active === GAZE)) layer = RISE;
     else layer = HAND;
     activate(layer);
-    root.classList.toggle('is-showcase', layer === HAND || state === 'loop');
+    /* (the showcase — 80svh plate + project carousel — is NOT switched on here: the
+       hand round 1 scrub stays full-bleed like the rest of the sequence; enterLoop()
+       adds .is-showcase only once the palm loop starts.) */
 
     if (layer === GAZE) {
       frameClip(GAZE, 0);

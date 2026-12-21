@@ -137,7 +137,7 @@
   .meta a{text-decoration:none;border-bottom:1px solid var(--line)}
   .nb{white-space:nowrap}
 
-  /* Two equal entry points into the work, before either collection */
+  /* Entry cards into the work, before either collection */
   .entry-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap);margin-top:clamp(22px,3vw,36px)}
   .entry-card{display:flex;flex-direction:column;gap:12px;min-height:190px;padding:clamp(22px,3vw,34px);border:1px solid var(--line);border-radius:4px;text-decoration:none;color:var(--ink);background:linear-gradient(135deg,rgba(255,255,255,.045),rgba(255,255,255,.012));transition:border-color .25s,background .25s,transform .25s}
   .entry-card:hover{border-color:var(--accent);background:rgba(255,143,208,.07);transform:translateY(-2px)}
@@ -484,8 +484,8 @@
     .reel,.reel.swap .reel-col{transition:none;animation:none}
     .vshot img{transition:none}
   }  </style>
-<link rel="stylesheet" href="assets/opener/opener.css?v=18">
-<link rel="stylesheet" href="assets/circular-carousel.css?v=1">
+<link rel="stylesheet" href="assets/opener/opener.css?v=19">
+<link rel="stylesheet" href="assets/circular-carousel.css?v=2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/","jobTitle":"Brand, product and AI systems","email":"mailto:Lareesahu@gmail.com","address":{"@type":"PostalAddress","addressLocality":"Hangzhou","addressCountry":"CN"},"sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
 </head>
 <body class="has-opener">
@@ -573,7 +573,7 @@
 <div class="wrap">
   <section class="entry" aria-label="Explore the work">
     <p class="label" data-en="Explore the work" data-zh="从这里开始">Explore the work</p>
-    <h2 data-en="Two ways into the work." data-zh="两条路，进入同一批作品。">Two ways into the work.</h2>
+    <h2 data-en="Pick where to start." data-zh="想看什么，就先看什么。">Pick where to start.</h2>
     <div class="entry-grid">
       <a class="entry-card" href="#work">
         <span class="entry-type" data-en="Projects" data-zh="项目">Projects</span>
@@ -1147,7 +1147,7 @@
 </footer>
 
 <script src="assets/particles-bg.js?v=2" defer></script>
-<script src="assets/circular-carousel.js?v=4" defer></script>
+<script src="assets/circular-carousel.js?v=5" defer></script>
 <script>
 /* Particles background preset (fixed palette on the black base — no scroll retint). */
 document.addEventListener('DOMContentLoaded', function () {
@@ -1165,7 +1165,8 @@ document.addEventListener('DOMContentLoaded', function () {
       captions: true, gap: 0, tilt: -10, curve: 0, perspective: 1500,
       autoplay: 'drift', interval: 3, direction: 'left', momentum: 0.1, snap: true,
       pauseOnHover: false, focusOnClick: true, draggable: true, parallax: 0.58,
-      stretch: 0.68, fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10
+      stretch: 0.68, fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10,
+      autoStart: false   /* dormant until opener.js starts the palm loop: then the spin intro fades in */
     });
   }
   if (!window.createParticlesBackground) return;
@@ -1567,6 +1568,6 @@ document.addEventListener('DOMContentLoaded', function () {
   });
 })();
 </script>
-<script src="assets/opener/opener.js?v=21" defer></script>
+<script src="assets/opener/opener.js?v=22" defer></script>
 </body>
 </html>

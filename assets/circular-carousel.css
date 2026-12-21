@@ -8,7 +8,7 @@
 .circular-carousel[data-draggable]{cursor:grab}
 .circular-carousel[data-dragging]{cursor:grabbing}
 .circular-carousel:focus-visible{box-shadow:inset 0 0 0 2px rgba(255,143,208,.5)}
-.circular-carousel__view{position:absolute;inset:0}
+.circular-carousel__view{position:absolute;left:0;right:0;top:0;height:60%}
 .circular-carousel__stage{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
   opacity:0;transition:opacity .45s ease;
@@ -37,11 +37,17 @@
   position:absolute;inset:0;background:#000;pointer-events:none;opacity:var(--cc-inner);
   mix-blend-mode:multiply;
 }
+/* The orbit lives in the top 60% of the screen (see __view); the caption stays
+   on the bottom of the screen and reveals when the carousel's intro spin starts. */
 .circular-carousel__caption{
-  position:absolute;left:0;right:0;bottom:clamp(12px,2.4vh,26px);
+  position:absolute;left:0;right:0;bottom:clamp(16px,3vh,30px);
   display:flex;flex-direction:column;align-items:center;gap:4px;
   color:var(--ink,#f6f2fd);text-align:center;pointer-events:none;
-  animation:cc-reveal .6s ease both;
+  text-shadow:0 2px 18px rgba(0,0,0,.6);
+  opacity:0;
+}
+.circular-carousel[data-started] .circular-carousel__caption{
+  animation:cc-reveal .7s ease both;
 }
 .circular-carousel__title{font-size:15px;font-weight:500;line-height:1.3;letter-spacing:.01em}
 .circular-carousel__client{
@@ -51,4 +57,5 @@
 @keyframes cc-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){
   .circular-carousel__stage,.circular-carousel__caption{animation:none;transition:none}
+  .circular-carousel[data-started] .circular-carousel__caption{opacity:1}
 }

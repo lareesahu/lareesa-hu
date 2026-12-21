@@ -2,6 +2,10 @@
  * Keeps the orbit ring, intro spin, pointer drag, hover pause, focus-on-click
  * and autoplay drift. No React runtime needed. Items are real project links.
  *   var api = createCircularCarousel(rootEl, props);
+ * With autoStart:false the carousel sits dormant until api.startIntro() is
+ * called — that is when the intro spin (the native "spin" reveal) begins and
+ * the drift autoplay takes over; api.stop() puts it back to sleep and the next
+ * startIntro() replays the spin from the top.
  */
 (function () {
   var TO_RAD = Math.PI / 180;
@@ -14,7 +18,8 @@
     speed: 8, gap: 0, tilt: -10, curve: 0, perspective: 1500, autoplay: 'drift',
     direction: 'left', momentum: 0.1, snap: true, pauseOnHover: true,
     focusOnClick: true, draggable: true, parallax: 0.58, stretch: 0.68,
-    fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10
+    fadeColor: '#000000', depthFade: 1, innerShade: 0.25, cornerRadius: 10,
+    autoStart: true
   };
 
   window.createCircularCarousel = function (root, props) {
@@ -35,6 +40,7 @@
     var state = {
       angle: 0, velocity: 0, target: null, drag: false, hover: false,
       press: null, introStart: 0, introDone: reduce || p.intro === 'none',
+      started: p.autoStart !== false,
       yaw: 0, pitch: 0, pointerInside: false, fit: 1, last: 0, holdUntil: 0
     };
 
@@ -61,6 +67,10 @@
       card.setAttribute('aria-label', (item.title || item.alt || 'Project') + ', ' + (i + 1) + ' of ' + n);
       card.style.width = cardW + 'px';
       card.style.height = cardH + 'px';
+      /* centre the card box on the ring axis: the ring origin sits at the camera
+         centre, so without this the whole orbit hangs half a card down-right */
+      card.style.marginLeft = (-cardW / 2) + 'px';
+      card.style.marginTop = (-cardH / 2) + 'px';
       var a = document.createElement('a');
       a.href = item.href || '#work';
       if (/^https?:/.test(a.href)) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
@@ -83,7 +93,8 @@
     live.setAttribute('aria-live', 'polite'); root.appendChild(live);
 
     function measure() {
-      var w = root.clientWidth || 1, h = root.clientHeight || 1;
+      /* the orbit is fitted to its own region (the top 60% of the screen), not the root */
+      var w = view.clientWidth || root.clientWidth || 1, h = view.clientHeight || root.clientHeight || 1;
       /* tighter orbit on phones so the covers stay readable */
       var spread = w < 600 ? 0.95 : 1.45;
       radius = Math.max((cardW + p.gap) / (2 * Math.sin(Math.PI / n)) * spread, cardW * 0.6);
@@ -127,7 +138,7 @@
     var raf = 0, visible = true;
     function frame(now) {
       raf = 0;
-      if (!visible || document.hidden) return;
+      if (!visible || document.hidden || !state.started) return;
       var dt = state.last ? Math.min((now - state.last) / 1000, 0.05) : 1 / 60;
       state.last = now;
       var paused = (p.pauseOnHover && state.hover) || state.drag || now < state.holdUntil;
@@ -158,17 +169,44 @@
       render(now);
       raf = requestAnimationFrame(frame);
     }
-    function wake() { if (!raf && visible && !document.hidden) { state.last = 0; raf = requestAnimationFrame(frame); } }
+    function wake() { if (state.started && !raf && visible && !document.hidden) { state.last = 0; raf = requestAnimationFrame(frame); } }
+
+    /* Wake the carousel and play the intro spin from the top. Everything resets
+       (angle, velocity, pointer parallax) so a re-entry replays the same reveal. */
+    function startIntro() {
+      state.started = true;
+      state.angle = 0; state.velocity = 0; state.target = null;
+      state.drag = false; state.press = null; state.yaw = 0; state.pitch = 0;
+      state.last = 0; state.holdUntil = 0;
+      state.introDone = reduce || p.intro === 'none';
+      state.introStart = performance.now();
+      root.setAttribute('data-started', '');
+      measure();
+      render(state.introStart);
+      wake();
+    }
+    /* Park it again (scrolling back up out of the hand loop); the next startIntro() replays the spin. */
+    function stop() {
+      state.started = false;
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      state.last = 0; state.angle = 0; state.velocity = 0; state.target = null;
+      state.drag = false; state.press = null;
+      root.removeAttribute('data-started');
+    }
+    if (state.started) root.setAttribute('data-started', '');
 
     function nearest(angle) { return Math.round(angle / step) * step; }
 
     root.addEventListener('pointerenter', function (e) {
+      if (!state.started) return;
       if (e.pointerType === 'mouse') { state.hover = true; state.pointerInside = true; wake(); }
     });
     root.addEventListener('pointerleave', function (e) {
+      if (!state.started) return;
       if (e.pointerType === 'mouse') { state.hover = false; state.pointerInside = false; wake(); }
     });
     root.addEventListener('pointermove', function (e) {
+      if (!state.started) return;
       if (e.pointerType === 'mouse') {
         var r = root.getBoundingClientRect();
         state.pointerX = clamp(((e.clientX - r.left) / r.width) * 2 - 1, -1, 1);
@@ -200,12 +238,13 @@
       wake();
     }
     root.addEventListener('pointerdown', function (e) {
-      if (!p.draggable || e.button !== 0) return;
+      if (!state.started || !p.draggable || e.button !== 0) return;
       state.press = { id: e.pointerId, x: e.clientX, angle: state.angle, moved: false };
     });
     root.addEventListener('pointerup', release);
     root.addEventListener('pointercancel', release);
     root.addEventListener('click', function (e) {
+      if (!state.started) return;
       if (state.drag || (state.press && state.press.moved)) { e.preventDefault(); return; }
       var card = e.target.closest ? e.target.closest('[data-cc-index]') : null;
       if (!card) return;
@@ -213,12 +252,14 @@
       if (p.focusOnClick) { state.target = -i * step + 360 * Math.round((state.angle + i * step) / 360); state.holdUntil = performance.now() + 2200; wake(); }
     });
     root.addEventListener('keydown', function (e) {
+      if (!state.started) return;
       if (e.key === 'ArrowRight') { state.target = (state.target || nearest(state.angle)) - step; }
       else if (e.key === 'ArrowLeft') { state.target = (state.target || nearest(state.angle)) + step; }
       else return;
       e.preventDefault(); wake();
     });
     root.addEventListener('wheel', function (e) {
+      if (!state.started) return;
       var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : 0;
       if (!p.draggable || !delta) return;
       e.preventDefault();
@@ -241,12 +282,12 @@
       else wake();
     });
 
-    if (!reduce) state.introStart = performance.now();
+    if (!reduce && state.started) state.introStart = performance.now();
     measure();
     render(performance.now());
     root.setAttribute('data-ready', '');
     wake();
     root.__cc = { state: state, settings: p };
-    return { root: root, items: items, settings: p, wake: wake };
+    return { root: root, items: items, settings: p, wake: wake, startIntro: startIntro, stop: stop };
   };
 })();
