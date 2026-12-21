@@ -220,4 +220,5 @@ body.has-opener header.top nav a{
         bottom-aligns it) ---- */
 @media (min-width:701px){
   .opener__copy{justify-content:flex-end;padding-bottom:clamp(78px,11vh,116px)}
+  .opener--static .opener__copy{min-height:100vh;min-height:100svh}
 }
