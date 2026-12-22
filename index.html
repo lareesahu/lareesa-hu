@@ -481,6 +481,7 @@
   .loader__name{
     position:relative;margin:0;font-family:var(--serif);font-weight:500;
     font-size:clamp(3.2rem,15vw,11.5rem);line-height:.92;letter-spacing:-.035em;white-space:nowrap;
+    width:max-content;max-width:100%;
     transition:transform .7s cubic-bezier(.22,.61,.36,1),opacity .5s ease;
   }
   .loader__name .ldr-base,.loader__name .ldr-fill{display:block}
@@ -521,7 +522,7 @@
   <span class="loader__pct">00</span>
 </div>
 <script>
-/* Page loader: holds the curtain until 01-gaze + 02-rise are fully buffered. */
+/* Page loader: holds the curtain until all four opener clips are fully buffered. */
 (function () {
   var loader = document.getElementById('page-loader');
   if (!loader) return;
@@ -533,7 +534,7 @@
   function findVids() {
     var op = document.querySelector('[data-opener]');
     if (!op) return;
-    ['0', '1'].forEach(function (n) {
+    ['0', '1', '2', '3'].forEach(function (n) {
       var v = op.querySelector('video[data-clip="' + n + '"]');
       if (v) vids.push(v);
     });
