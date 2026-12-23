@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lareesa Hu — Résumé | AI product, agentic delivery</title>
-<meta name="description" content="Lareesa Hu — AI product and agentic delivery. Résumé: multi-agent pipelines, zero-to-one product work and live products, in English and Chinese.">
+<title>Lareesa Hu — Experience, in context | Master profile</title>
+<meta name="description" content="Lareesa Hu — fourteen years across strategy, brand, design, development, growth and video. One career, read through the interests you care about.">
 <link rel="canonical" href="https://lareesahu.github.io/lareesa-hu/resume.html">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Lareesa Hu">
 <meta property="og:url" content="https://lareesahu.github.io/lareesa-hu/resume.html">
-<meta property="og:title" content="Lareesa Hu — Résumé | AI product, agentic delivery">
-<meta property="og:description" content="Lareesa Hu — AI product and agentic delivery. Résumé: multi-agent pipelines, zero-to-one product work and live products, in English and Chinese.">
+<meta property="og:title" content="Lareesa Hu — Experience, in context | Master profile">
+<meta property="og:description" content="One career, different perspectives. Filter fourteen years of work by the interests you care about.">
 <meta property="og:image" content="https://lareesahu.github.io/lareesa-hu/assets/og-cover.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Lareesa Hu — Résumé | AI product, agentic delivery">
-<meta name="twitter:description" content="Résumé: multi-agent pipelines, zero-to-one product work and live products, in English and Chinese.">
+<meta name="twitter:title" content="Lareesa Hu — Experience, in context | Master profile">
+<meta name="twitter:description" content="One career, different perspectives. Filter fourteen years of work by the interests you care about.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' fill='%23231b18'/%3E%3Ctext x='12' y='29' font-size='26' font-family='Helvetica,Arial,sans-serif' fill='%23f7f5f2'%3EL%3C/text%3E%3C/svg%3E">
 <style>
   @font-face{
@@ -23,7 +23,7 @@
     font-weight:100 900;font-style:normal;font-display:swap;
   }
   :root{
-    --paper:#0b0a10;
+    --paper:#000;
     --ink:#f4f2f7;
     --muted:#b8b1c6;
     --accent:#ff8fd0;
@@ -36,7 +36,7 @@
     --pad:clamp(20px,5vw,72px);
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%}
+  html{-webkit-text-size-adjust:100%;background:#000}
   body{
     margin:0;background:var(--paper);color:var(--ink);
     font-family:var(--sans-mixed);font-size:17px;line-height:1.7;
@@ -67,19 +67,34 @@
   .lang button.on:hover{color:var(--paper)}
   hr.rule{border:0;border-top:1px solid var(--line-soft);margin:0}
 
-  .sheet{max-width:820px;margin:0 auto;padding:clamp(34px,5.4vw,64px) 0 clamp(50px,7vw,86px)}
+  .sheet{max-width:860px;margin:0 auto;padding:clamp(34px,5.4vw,64px) 0 clamp(50px,7vw,86px)}
+
+  /* ── opening ─────────────────────────────────────────── */
+  .eyebrow{
+    display:flex;align-items:center;gap:14px;
+    font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--accent);
+    margin:0 0 clamp(12px,1.6vw,16px);
+  }
+  .eyebrow::after{content:'';flex:1;height:1px;background:var(--line-soft)}
   .name{
     font-family:var(--serif-mixed);font-weight:400;margin:0;
     font-size:clamp(1.9rem,5vw,2.7rem);line-height:1.1;letter-spacing:.01em;
   }
   .name .nm{display:block}
   .name .sub{display:block;font-size:.86rem;letter-spacing:.26em;color:var(--muted);margin-top:10px;text-transform:uppercase}
-  .headline{
-    margin:clamp(14px,2vw,18px) 0 0;font-family:var(--serif-mixed);
-    font-size:1.04rem;color:var(--accent);letter-spacing:.02em;
+  .tagline{
+    margin:clamp(18px,2.4vw,24px) 0 0;font-family:var(--serif-mixed);
+    font-size:clamp(1.22rem,2.6vw,1.5rem);line-height:1.35;color:var(--ink);
   }
+  .tagline span{display:block}
+  .tagline .second{color:var(--accent);font-size:clamp(1rem,2vw,1.18rem);margin-top:6px}
+  .lead{margin:clamp(16px,2.2vw,22px) 0 0;max-width:68ch}
+  .lead p{font-size:.96rem;line-height:1.8;color:#c9c2d1;margin:0 0 10px;text-wrap:pretty}
+  .lead p:last-child{margin-bottom:0}
+  .lead .hint{color:#948ca2}
+
   .contact{
-    margin:clamp(16px,2.2vw,22px) 0 0;color:var(--muted);font-size:.88rem;
+    margin:clamp(18px,2.4vw,24px) 0 0;color:var(--muted);font-size:.88rem;
     display:flex;flex-wrap:wrap;align-items:baseline;
   }
   .contact > *{white-space:nowrap}
@@ -88,13 +103,39 @@
     .contact{flex-direction:column;align-items:flex-start;gap:3px}
     .contact > *:not(:last-child)::after{display:none}
   }
-  .intent{
-    margin:clamp(22px,3vw,30px) 0 0;padding:clamp(14px,2vw,18px) clamp(16px,2.4vw,22px);
-    border:1px solid var(--line);border-radius:3px;font-size:.92rem;color:#dcd6e2;line-height:1.85;
-  }
-  .intent b{color:var(--accent);font-weight:600}
-  .nb{white-space:nowrap}
 
+  /* ── interest filter bar ─────────────────────────────── */
+  .lens{
+    margin:clamp(28px,4vw,38px) 0 0;padding:clamp(18px,2.4vw,24px) 0 clamp(16px,2vw,20px);
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft);
+  }
+  .lens-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+  .lens-head h2{
+    margin:0;font-family:var(--serif-mixed);font-weight:400;font-size:1.02rem;
+    letter-spacing:.02em;color:var(--ink);
+  }
+  .lens-head .lens-note{font-size:.8rem;color:var(--muted)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip-btn{
+    font:inherit;font-size:.84rem;line-height:1;letter-spacing:.02em;
+    padding:9px 15px;border:1px solid var(--line);border-radius:999px;
+    background:transparent;color:#d5cfdd;cursor:pointer;
+    transition:background .2s,color .2s,border-color .2s;
+  }
+  .chip-btn:hover{border-color:var(--accent);color:var(--ink)}
+  .chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#120b16}
+  .chip-btn[aria-pressed="true"]:hover{background:#ffa6da}
+  .lens-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between;margin-top:14px;min-height:1.4em}
+  .match-count{font-size:.82rem;color:var(--muted)}
+  .match-count b{color:var(--accent);font-weight:600}
+  .clear-btn{
+    font:inherit;font-size:.8rem;letter-spacing:.02em;padding:0;border:0;background:none;
+    color:var(--muted);cursor:pointer;border-bottom:1px solid var(--line);
+  }
+  .clear-btn:hover{color:var(--accent);border-color:var(--accent)}
+  .clear-btn[hidden]{display:none}
+
+  /* ── sections & entries ──────────────────────────────── */
   section{padding:clamp(30px,4.4vw,46px) 0 0}
   h2{
     font-family:var(--serif-mixed);font-weight:400;margin:0 0 clamp(14px,2vw,20px);
@@ -103,26 +144,39 @@
   }
   h2::after{content:'';flex:1;height:1px;background:var(--line)}
   p{margin:0 0 12px;color:#c9c2d1;text-wrap:pretty}
-  .adv p{font-size:.96rem;line-height:1.78}
-  .adv p:last-child{margin-bottom:0}
 
-  .job{padding:0 0 clamp(20px,2.6vw,28px)}
+  .job{padding:0 0 clamp(22px,2.8vw,30px);transition:opacity .25s}
   .job:last-child{padding-bottom:0}
+  .job.dim{opacity:.4}
   .job-head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
   .job-head h3{margin:0;font-family:var(--sans-mixed);font-size:1rem;font-weight:600}
   .job-head h3 .role{font-weight:500;color:var(--accent)}
   .job-date{color:var(--muted);font-size:.82rem;white-space:nowrap}
+  .ctx{
+    display:inline-block;margin-left:10px;padding:2px 9px;border:1px solid var(--line);border-radius:999px;
+    font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);vertical-align:.12em;
+  }
   .job-desc{margin:8px 0 10px;font-size:.92rem;color:#bfb8cc;line-height:1.7}
-  ul{margin:0;padding:0;list-style:none}
+  .job ul,.proj ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column}
   li{
     position:relative;padding-left:18px;margin-bottom:8px;
     font-size:.94rem;line-height:1.72;color:#c9c2d1;
+    transition:opacity .22s,color .22s,background .22s;
   }
   li::before{content:'';position:absolute;left:2px;top:.68em;width:5px;height:5px;background:var(--accent);border-radius:50%}
   li:last-child{margin-bottom:0}
+  li.off{opacity:.36}
+  li.on{color:var(--ink)}
+  li.on::before{box-shadow:0 0 0 3px rgba(255,143,208,.22)}
+  li.on{
+    margin-left:-12px;padding-left:30px;padding-right:12px;margin-right:-12px;
+    border-radius:3px;background:rgba(255,143,208,.07);
+  }
+  li.on::before{left:14px}
 
-  .proj{padding:0 0 clamp(18px,2.4vw,24px)}
+  .proj{padding:0 0 clamp(18px,2.4vw,24px);transition:opacity .25s}
   .proj:last-child{padding-bottom:0}
+  .proj.dim{opacity:.4}
   .proj h3{margin:0 0 6px;font-size:.98rem;font-weight:600}
   .proj h3 .role{font-weight:500;color:var(--accent)}
   .proj-date{color:var(--muted);font-size:.82rem;font-weight:400;margin-left:10px}
@@ -132,14 +186,19 @@
   .edu b{font-weight:600}
   .edu .edu-date{color:var(--muted);font-size:.84rem}
 
+  .toolkit{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px 26px}
+  .toolkit li{margin:0;padding:0;font-size:.9rem;color:#c9c2d1}
+  .toolkit li::before{display:none}
+  .toolkit li b{display:block;font-weight:600;color:var(--ink);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:3px}
+
   .actions{
     display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;
     margin-top:clamp(30px,4vw,44px);padding-top:clamp(22px,3vw,30px);border-top:1px solid var(--line-soft);
   }
   .btn{
-    display:inline-block;font-size:.85rem;letter-spacing:.04em;
+    display:inline-block;font-size:.85rem;letter-spacing:.04em;font-family:inherit;cursor:pointer;
     padding:12px 20px;border:1px solid var(--line);border-radius:999px;text-decoration:none;
-    color:var(--ink);transition:border-color .25s,color .25s,background .25s;
+    background:transparent;color:var(--ink);transition:border-color .25s,color .25s,background .25s;
   }
   .btn:hover{border-color:var(--accent);color:var(--accent)}
   .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--paper)}
@@ -149,8 +208,27 @@
 
   footer{padding:clamp(26px,3.6vw,40px) 0 clamp(40px,5vw,64px);border-top:1px solid var(--line-soft);color:var(--muted);font-size:.83rem}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  }
+
+  @media print{
+    :root{--paper:#fff;--ink:#111;--muted:#555;--accent:#111;--line:#bbb;--line-soft:#ddd}
+    html,body{background:#fff;color:#111;font-size:11pt;line-height:1.45}
+    header.top nav,.lang,.lens,.actions,.back,.eyebrow::after{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .sheet{max-width:none;padding:0}
+    .job,.proj{opacity:1!important;break-inside:avoid}
+    p,.job-desc,.lead p,.lead .hint,.proj p,.toolkit li,.contact,.job-date,.proj-date,.edu-date,li{color:#111!important}
+    li{opacity:1!important;background:none!important;margin:0!important;padding-left:16px!important}
+    .ctx{border-color:#888!important;color:#333!important}
+    li::before{background:#111;left:2px}
+    a{text-decoration:none}
+    footer{border-top:1px solid #bbb}
+  }
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/resume.html","jobTitle":"AI product · agentic delivery","sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/resume.html","jobTitle":"Partner & CMO, Robotist · Founder & CEO, Pulse Branding","sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
 </head>
 <body>
 
@@ -159,7 +237,7 @@
     <div class="sig">Lareesa Hu</div>
     <nav>
       <a href="./" data-en="Portfolio" data-zh="作品集">Portfolio</a>
-      <a href="resume.html" data-en="Résumé" data-zh="简历">Résumé</a>
+      <a href="resume.html" data-en="Profile" data-zh="档案">Profile</a>
       <span class="lang" role="group" aria-label="Language / 语言">
         <button type="button" data-lang-btn="en" class="on" aria-pressed="true">EN</button>
         <button type="button" data-lang-btn="zh" aria-pressed="false">中文</button>
@@ -172,99 +250,128 @@
 <main class="wrap">
 <div class="sheet">
 
+  <p class="eyebrow" data-en="Master profile" data-zh="主档案">Master profile</p>
   <h1 class="name"><span class="nm" data-en="Lareesa Hu" data-zh="胡宁沁">Lareesa Hu</span><span class="sub" data-en="Hu Ningqin · Hangzhou, China" data-zh="LAREESA HU · 中国 杭州">Hu Ningqin · Hangzhou, China</span></h1>
-  <p class="headline" data-en="AI product · agentic delivery" data-zh="AI 产品 · 多智能体（Agentic）交付">AI product · agentic delivery</p>
+  <p class="tagline">
+    <span data-en="Experience, in context." data-zh="同一份经历，换个角度看。">Experience, in context.</span>
+    <span class="second" data-en="One career. Different perspectives." data-zh="一段职业，几种视角。">One career. Different perspectives.</span>
+  </p>
 
   <div class="contact">
     <span data-en="Mobile 15000480928" data-zh="手机 15000480928">Mobile 15000480928</span>
     <span><a href="mailto:Lareesahu@gmail.com">Lareesahu@gmail.com</a></span>
     <span><a href="https://github.com/lareesahu" target="_blank" rel="noopener">github.com/lareesahu</a></span>
+    <span><a href="https://pulse-branding.com/" target="_blank" rel="noopener">pulse-branding.com</a></span>
   </div>
 
-  <p class="intent">
-    <b data-en="Seeking:" data-zh="求职意向：">Seeking:</b>
-    <span data-en="AI Product Lead｜Agentic workflows &amp; multi-agent delivery｜0→1 product commercialisation｜AI solutions｜" data-zh="AI 产品负责人｜Agentic 工作流 / 多智能体交付｜0-1 产品商业化｜AI 解决方案｜">AI Product Lead｜Agentic workflows &amp; multi-agent delivery｜0→1 product commercialisation｜AI solutions｜</span>
-    <span class="nb" data-en="Cross-border AI business" data-zh="跨境 AI 业务">Cross-border AI business</span><span class="nb" data-en="｜Hangzhou" data-zh="｜期望城市：杭州">｜Hangzhou</span><span class="nb" data-en="｜14 years' experience" data-zh="｜14 年经验">｜14 years' experience</span>
-  </p>
+  <div class="lead">
+    <p data-en="Fourteen years across strategy, brand, marketing and delivery — from Bulgari's high jewellery show and Discovery Asia's films to a robotics export platform and a set of live AI products I built myself. I work the business question, the human question and the technical detail together until they make sense as one thing." data-zh="做策略、品牌、营销和交付十四年。做过宝格丽高定珠宝年度大秀和 Discovery 亚洲的片子，也做过机器人出海平台，以及几款我自己用 AI 做出来、现在还在线的产品。商业判断、人的感受和技术细节，我习惯放在一起想到通为止。">Fourteen years across strategy, brand, marketing and delivery — from Bulgari's high jewellery show and Discovery Asia's films to a robotics export platform and a set of live AI products I built myself. I work the business question, the human question and the technical detail together until they make sense as one thing.</p>
+    <p class="hint" data-en="This is the whole record. Choose the interests you care about and the lines that match come forward. Nothing is hidden, and nothing is rewritten for the audience." data-zh="这是完整的记录。选你关心的方向，对得上的几行会浮到前面。内容不藏，也不为谁改写。">This is the whole record. Choose the interests you care about and the lines that match come forward. Nothing is hidden, and nothing is rewritten for the audience.</p>
+  </div>
 
-  <section class="adv">
-    <h2 data-en="Profile" data-zh="个人优势">Profile</h2>
-    <p data-en="I ship products with AI agents. Business case, product definition, design, code, deployment and live operations are handled end to end by one person driving a multi-agent pipeline I built myself. Ten-plus products are live on their own domains today: NeoLabCare, GramLingo, BrainyBaobei, Edenne, Pulse Instinct, Firefly Global and the Robotist site among them." data-zh="用 AI Agent 独立交付产品的人。从商业判断、产品定义、设计、开发、部署到上线运营，由一个人驾驭自建的多智能体流水线完成全流程交付；已落地并在线上运行的产品包括 NeoLabCare、GramLingo、BrainyBaobei、Edenne、Pulse Instinct、Firefly Global、Robotist 官网等 10 余个。">I ship products with AI agents. Business case, product definition, design, code, deployment and live operations are handled end to end by one person driving a multi-agent pipeline I built myself. Ten-plus products are live on their own domains today: NeoLabCare, GramLingo, BrainyBaobei, Edenne, Pulse Instinct, Firefly Global and the Robotist site among them.</p>
-    <p data-en="I built the agent stack underneath that delivery: multi-agent task orchestration, code generation and review, local-model memory and reasoning, and automated deployment with independent verification — which compresses &quot;brief to working product&quot; into a cycle one person can carry." data-zh="自建 Agent 交付底座：多智能体任务编排、代码生成与审查、本地大模型记忆推理、部署与独立验证自动化，把「需求 → 可运行产品」的周期压缩到一个人可完成的量级。">I built the agent stack underneath that delivery: multi-agent task orchestration, code generation and review, local-model memory and reasoning, and automated deployment with independent verification — which compresses "brief to working product" into a cycle one person can carry.</p>
-    <p data-en="Currently a partner at Robotist, responsible for taking robotics products global and from zero to commercial: investor-grade business plan, cross-border business model, the site built from scratch, and a self-built AI agent embedded in the site front end to handle inbound enquiries." data-zh="现任 Robotist 合伙人，负责机器人产品的全球化落地与 0-1 商业化：投资人级 BP、跨境商业模式设计、官网 0-1 开发，以及嵌入官网前端的自研 AI 智能体。">Currently a partner at Robotist, responsible for taking robotics products global and from zero to commercial: investor-grade business plan, cross-border business model, the site built from scratch, and a self-built AI agent embedded in the site front end to handle inbound enquiries.</p>
-    <p data-en="Fourteen years of hands-on commercial work informs the product calls — Bulgari's high jewellery annual show and gala, Discovery Asia, Nike, OnePlus, and the Westlake University WeKwikGene research platform. Product definition there comes from real user behaviour and a real business model, not a technology demo." data-zh="产品判断来自 14 年一线商业实操：宝格丽高定珠宝年度展会晚宴、Discovery 亚洲、Nike、一加、西湖大学 WeKwikGene 科研平台等项目的操盘经历，让产品定义基于真实用户洞察与商业模型，而不是技术演示。">Fourteen years of hands-on commercial work informs the product calls — Bulgari's high jewellery annual show and gala, Discovery Asia, Nike, OnePlus, and the Westlake University WeKwikGene research platform. Product definition there comes from real user behaviour and a real business model, not a technology demo.</p>
-  </section>
+  <div class="lens" role="group" aria-labelledby="lens-title">
+    <div class="lens-head">
+      <h2 id="lens-title" data-en="Filter by your interest" data-zh="按你的兴趣筛选">Filter by your interest</h2>
+      <span class="lens-note" data-en="Pick one or more." data-zh="可以多选。">Pick one or more.</span>
+    </div>
+    <div class="chips" id="chips">
+      <button type="button" class="chip-btn" data-tag="strategy" aria-pressed="false"><span data-en="Strategy" data-zh="策略">Strategy</span></button>
+      <button type="button" class="chip-btn" data-tag="brand" aria-pressed="false"><span data-en="Brand" data-zh="品牌">Brand</span></button>
+      <button type="button" class="chip-btn" data-tag="design" aria-pressed="false"><span data-en="Design" data-zh="设计">Design</span></button>
+      <button type="button" class="chip-btn" data-tag="development" aria-pressed="false"><span data-en="Development" data-zh="开发">Development</span></button>
+      <button type="button" class="chip-btn" data-tag="ai" aria-pressed="false"><span data-en="AI" data-zh="AI">AI</span></button>
+      <button type="button" class="chip-btn" data-tag="growth" aria-pressed="false"><span data-en="Growth" data-zh="增长">Growth</span></button>
+      <button type="button" class="chip-btn" data-tag="video" aria-pressed="false"><span data-en="Video" data-zh="影像">Video</span></button>
+      <button type="button" class="chip-btn" data-tag="operations" aria-pressed="false"><span data-en="Operations" data-zh="运营">Operations</span></button>
+    </div>
+    <div class="lens-foot">
+      <span class="match-count" id="match-count" aria-live="polite">Full record · 30 lines</span>
+      <button type="button" class="clear-btn" id="clear" hidden data-en="Clear" data-zh="清除">Clear</button>
+    </div>
+  </div>
 
   <section>
     <h2 data-en="Experience" data-zh="工作经历">Experience</h2>
 
     <div class="job">
       <div class="job-head">
-        <h3>Robotist.com.au<span class="role" data-en="｜Partner (CMO)" data-zh="｜合伙人（CMO）">｜Partner (CMO)</span></h3>
+        <h3>Robotist.com.au<span class="role" data-en="｜Partner (CMO)" data-zh="｜合伙人（CMO）">｜Partner (CMO)</span><span class="ctx" data-en="Startup" data-zh="创业">Startup</span></h3>
         <div class="job-date" data-en="Feb 2026 – Present" data-zh="2026.02 - 至今">Feb 2026 – Present</div>
       </div>
-      <p class="job-desc" data-en="Own the zero-to-one loop of a robotics export platform, from strategy to delivery, focused on cross-border commercialisation and taking the products global." data-zh="负责机器人出海平台从战略到落地的 0-1 全闭环，聚焦机器人产品的跨境商业化与全球化落地。">Own the zero-to-one loop of a robotics export platform, from strategy to delivery, focused on cross-border commercialisation and taking the products global.</p>
+      <p class="job-desc" data-en="Responsible for the zero-to-one loop of a robotics export platform — strategy through delivery — and for taking its products into overseas markets." data-zh="负责机器人出海平台从战略到落地的 0 到 1 全流程，把产品带进海外市场。">Responsible for the zero-to-one loop of a robotics export platform — strategy through delivery — and for taking its products into overseas markets.</p>
       <ul>
-        <li data-en="Wrote the investor-grade business plan and designed a differentiated &quot;retail + integration + service&quot; cross-border model, building the trust chain from domestic supply chain to overseas market;" data-zh="主导投资人级 BP 撰写，设计「零售+集成+服务」差异化跨境商业模式，打通国内供应链至海外市场的跨境信任链路；">Wrote the investor-grade business plan and designed a differentiated "retail + integration + service" cross-border model, building the trust chain from domestic supply chain to overseas market;</li>
-        <li data-en="Directed internal and external resources to build the brand system, design and develop the website from zero, and optimise page performance; set up the Shanghai–Hangzhou–Sydney operating base;" data-zh="统筹内外资源完成品牌 VI 体系搭建、官网 0-1 设计开发与页面性能优化，搭建上海-杭州-悉尼三地全球化运营底座；">Directed internal and external resources to build the brand system, design and develop the website from zero, and optimise page performance; set up the Shanghai–Hangzhou–Sydney operating base;</li>
-        <li data-en="Built an AI agent into the site front end to handle inbound customer enquiries, closing the product–commercial–digital loop behind both business development and fundraising." data-zh="自研 AI 智能体嵌入官网前端承接前置客户咨询，打通「产品-商业-数字化」阵地闭环，支撑业务拓展与融资推进。">Built an AI agent into the site front end to handle inbound customer enquiries, closing the product–commercial–digital loop behind both business development and fundraising.</li>
+        <li data-tags="strategy,growth" data-en="Wrote the investor-grade business plan and designed a differentiated &quot;retail + integration + service&quot; cross-border model, from domestic supply chain to overseas buyers." data-zh="主导投资人级 BP，设计「零售 + 集成 + 服务」的差异化跨境模式，从国内供应链一路接到海外买家。">Wrote the investor-grade business plan and designed a differentiated "retail + integration + service" cross-border model, from domestic supply chain to overseas buyers.</li>
+        <li data-tags="brand,development" data-en="Built the brand system and designed and developed the website from zero, with page-performance work." data-zh="从零搭品牌视觉体系，设计并开发官网，并做页面性能优化。">Built the brand system and designed and developed the website from zero, with page-performance work.</li>
+        <li data-tags="operations" data-en="Set up the operating base across Shanghai, Hangzhou and Sydney." data-zh="搭建上海、杭州、悉尼三地运营底座。">Set up the operating base across Shanghai, Hangzhou and Sydney.</li>
+        <li data-tags="ai,development" data-en="Built an AI agent into the site front end to answer inbound enquiries, closing the loop between product, business development and fundraising." data-zh="自研 AI 智能体嵌进官网前端，承接前置客户咨询，把产品、业务拓展和融资串成一条线。">Built an AI agent into the site front end to answer inbound enquiries, closing the loop between product, business development and fundraising.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <h3>Pulse Branding<span class="role" data-en="｜Founder &amp; CEO" data-zh="｜创始人 &amp; CEO">｜Founder &amp; CEO</span></h3>
+        <h3>Pulse Branding<span class="role" data-en="｜Founder &amp; CEO" data-zh="｜创始人 &amp; CEO">｜Founder &amp; CEO</span><span class="ctx" data-en="Startup" data-zh="创业">Startup</span></h3>
         <div class="job-date" data-en="Sep 2019 – Present" data-zh="2019.09 - 至今">Sep 2019 – Present</div>
       </div>
-      <p class="job-desc" data-en="A brand and digital-product studio run as a one-person full-stack operation: I own the whole project and direct external design and development partners to deliver strategy, design and engineering as one package." data-zh="科技类品牌与数字产品全案服务商，一人驱动全栈项目：一手统筹项目全流程，对接外部设计、开发等合作方完成交付，输出策略、设计、技术开发一体化解决方案。">A brand and digital-product studio run as a one-person full-stack operation: I own the whole project and direct external design and development partners to deliver strategy, design and engineering as one package.</p>
+      <p class="job-desc" data-en="A brand and digital-product studio run as a one-person full-stack operation: I own the whole project and direct external design and development partners." data-zh="品牌与数字产品工作室，一个人当全栈用：项目从头到尾自己统筹，外部设计和开发伙伴按需协作。">A brand and digital-product studio run as a one-person full-stack operation: I own the whole project and direct external design and development partners.</p>
       <ul>
-        <li data-en="Built an agent swarm that runs the studio's own workflows: long-running task orchestration, code supervision and iteration, local-model memory and reasoning — covering content generation, review and multi-platform distribution, and cutting delivery cycles sharply;" data-zh="搭建自研 Agent Swarm 多智能体自动化工作流：实现长线任务编排执行、代码监管迭代、本地大模型记忆推理；覆盖内容生成-审核-多平台分发、业务流程自动化与策略辅助分析，大幅压缩项目交付周期；">Built an agent swarm that runs the studio's own workflows: long-running task orchestration, code supervision and iteration, local-model memory and reasoning — covering content generation, review and multi-platform distribution, and cutting delivery cycles sharply;</li>
-        <li data-en="Built Pulse Growth Engine, a full content engine with its own server, front end, test suite and database schema, wired to text and image generation models;" data-zh="自研 Pulse Growth Engine 全自动内容引擎，完整搭建服务端、前端、测试与数据库 schema 底层架构，集成文本与图像生成能力，实现客户业务自动化运营；">Built Pulse Growth Engine, a full content engine with its own server, front end, test suite and database schema, wired to text and image generation models;</li>
-        <li data-en="Took several products from zero to one: GramLingo (English learning product), NeoLabCare (premium skincare DTC store with a Shopify Collabs creator programme), the EDEN companion prototype, and a culture-and-technology site for classical Chinese scientific texts;" data-zh="主导多款产品 0-1 落地：GramLingo 英语学习产品、NeoLabCare 高端护肤 DTC 独立站（含 Shopify Collabs 达人分销体系）、EDEN 陪伴原型、中国传统科学典籍文化科技网站；">Took several products from zero to one: GramLingo (English learning product), NeoLabCare (premium skincare DTC store with a Shopify Collabs creator programme), the EDEN companion prototype, and a culture-and-technology site for classical Chinese scientific texts;</li>
-        <li data-en="Incubated and single-handedly ran Pulse Instinct, a web app that reads subconscious preference signals for brand and design teams: market research, feasibility validation, team assembly, MVP definition, a year-long build to launch and continuous iteration — plus its brand identity, website and promo film;" data-zh="孵化并独立操盘 Pulse Instinct 潜意识偏好洞察 Web 应用：完整主导市场调研、需求可行性验证、团队搭建、MVP 方案定义，历经一年周期完成研发上线并持续迭代；独立完成该产品全套品牌形象、官方网站与宣传广告片；">Incubated and single-handedly ran Pulse Instinct, a web app that reads subconscious preference signals for brand and design teams: market research, feasibility validation, team assembly, MVP definition, a year-long build to launch and continuous iteration — plus its brand identity, website and promo film;</li>
-        <li data-en="Coordinated clients and external suppliers across multi-party delivery; flagship project: Westlake University's WeKwikGene research platform." data-zh="对接客户与外部服务商推进跨方协同交付；标杆项目：西湖大学 WeKwikGene 科研平台。">Coordinated clients and external suppliers across multi-party delivery; flagship project: Westlake University's WeKwikGene research platform.</li>
+        <li data-tags="ai,operations" data-en="Built an agent swarm that runs the studio's own workflows — long-running task orchestration, code supervision and iteration, local-model memory — covering content generation, review and multi-platform distribution." data-zh="搭建自研 Agent Swarm 跑工作室自己的流程：长线任务编排、代码监管迭代、本地大模型记忆；覆盖内容生成、审核与多平台分发。">Built an agent swarm that runs the studio's own workflows — long-running task orchestration, code supervision and iteration, local-model memory — covering content generation, review and multi-platform distribution.</li>
+        <li data-tags="ai,growth" data-en="Built Pulse Growth Engine, a content engine with its own server, front end, test suite and database schema, wired to text and image generation models." data-zh="自研 Pulse Growth Engine 内容引擎，服务端、前端、测试与数据库结构全部自建，接上文本与图像生成模型。">Built Pulse Growth Engine, a content engine with its own server, front end, test suite and database schema, wired to text and image generation models.</li>
+        <li data-tags="strategy,development" data-en="Took three products from zero to one: GramLingo (English learning), NeoLabCare (skincare DTC with a Shopify Collabs creator programme) and An Ancient Science of China, an archive of classical Chinese scientific texts." data-zh="主导三款产品 0 到 1：GramLingo 英语学习产品、NeoLabCare 高端护肤 DTC 独立站（含 Shopify Collabs 达人合作体系），以及中国传统科学典籍档案站。">Took products from zero to one: GramLingo (English learning), NeoLabCare (skincare DTC with a Shopify Collabs creator programme), the EDEN companion prototype, and An Ancient Science of China, an archive of classical Chinese scientific texts.</li>
+        <li data-tags="ai,design" data-en="Built the EDEN companion prototype — identity, welcome site and a phone-only app prototype for an AI companion world." data-zh="做出 EDEN 陪伴原型：AI 陪伴世界的品牌形象、欢迎站和只做手机端的 App 原型。">Built the EDEN companion prototype — identity, welcome site and a phone-only app prototype for an AI companion world.</li>
+        <li data-tags="strategy,video" data-en="Incubated and ran Pulse Instinct alone: market research, feasibility, team, MVP definition, a year-long build to launch, plus its identity, site and promo film." data-zh="孵化并独立操盘 Pulse Instinct：市场调研、可行性验证、组队、MVP 定义，一年做到上线，外加整套品牌形象、网站和宣传片。">Incubated and ran Pulse Instinct alone: market research, feasibility, team, MVP definition, a year-long build to launch, plus its identity, site and promo film.</li>
+        <li data-tags="growth,development" data-en="Structured client content and sites to be read by search and AI answer engines: NeoLabCare's evidence-anchored science blog (115 posts), the Ancient Science of China archive, and Pulse Branding's own insight library." data-zh="把客户的内容和网站做成搜索引擎和 AI 问答引擎都读得懂的结构：NeoLabCare 以证据为锚的科学博客（115 篇）、中国古科学档案站，以及 Pulse Branding 自己的洞察专栏。">Structured client content and sites to be read by search and AI answer engines: NeoLabCare's evidence-anchored science blog (115 posts), the Ancient Science of China archive, and Pulse Branding's own insight library.</li>
+        <li data-tags="operations" data-en="Coordinated clients and external suppliers across multi-party delivery; flagship project: Westlake University's WeKwikGene research platform." data-zh="对接客户与外部服务商推进多方协同交付；标杆项目：西湖大学 WeKwikGene 科研平台。">Coordinated clients and external suppliers across multi-party delivery; flagship project: Westlake University's WeKwikGene research platform.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <h3><span data-en="Shanghai Xiersen Children Service Centre" data-zh="上海希尔森儿童服务中心">Shanghai Xiersen Children Service Centre</span><span class="role">｜CMO</span></h3>
+        <h3><span data-en="Shanghai Xiersen Children Service Centre" data-zh="上海希尔森儿童服务中心">Shanghai Xiersen Children Service Centre</span><span class="role">｜CMO</span><span class="ctx" data-en="Nonprofit" data-zh="公益">Nonprofit</span></h3>
         <div class="job-date" data-en="Oct 2019 – Jan 2025" data-zh="2019.10 - 2025.01">Oct 2019 – Jan 2025</div>
       </div>
-      <p class="job-desc" data-en="Full ownership of a non-profit's brand, content production, social channels at home and abroad, visual design, copywriting, video editing and motion design, and website development, delivered through external partners." data-zh="全权负责公益项目品牌建设、内容生产、海内外社媒运营、视觉内容设计、文案撰写、视频拍摄剪辑动态设计、网站开发全流程，联动外部合作资源落地项目。">Full ownership of a non-profit's brand, content production, social channels at home and abroad, visual design, copywriting, video editing and motion design, and website development, delivered through external partners.</p>
+      <p class="job-desc" data-en="Owned a non-profit's brand, content and channels at home and abroad: visual design, copywriting, video editing and motion design, social channels and website development, delivered with external partners." data-zh="全权负责一家公益机构的品牌、内容与海内外社媒：视觉设计、文案、视频剪辑与动态设计、网站开发，带外部合作方一起交付。">Owned a non-profit's brand, content and channels at home and abroad: visual design, copywriting, video editing and motion design, social channels and website development, delivered with external partners.</p>
       <ul>
-        <li data-en="Created &quot;Extraordinary Silhouettes&quot;, the first Chinese public-interest comic series centred on people with special needs: story development, cover and interior design, visual identity, social distribution, events and merchandise;" data-zh="打造国内首部聚焦特殊人群的公益漫画《非凡剪影》，全权负责剧情开发、封面及插页设计、VI 视觉体系、社交媒体传播、活动策划与周边衍生开发；">Created "Extraordinary Silhouettes", the first Chinese public-interest comic series centred on people with special needs: story development, cover and interior design, visual identity, social distribution, events and merchandise;</li>
-        <li data-en="Used neuroscience methods to collect user preference data that guided content and product iteration; the project raised over RMB 200,000 in donations." data-zh="运用脑科学技术采集用户偏好数据，指导内容与产品设计迭代优化；该项目累计获得公益捐款 20 万+。">Used neuroscience methods to collect user preference data that guided content and product iteration; the project raised over RMB 200,000 in donations.</li>
+        <li data-tags="brand,design" data-en="Created &quot;Extraordinary Silhouettes&quot;, the first Chinese public-interest comic series centred on people with special needs: story, cover and interior design, visual identity, social distribution, events and merchandise." data-zh="打造国内首部聚焦特殊人群的公益漫画《非凡剪影》，负责剧情开发、封面及插页设计、VI 视觉体系、社交媒体传播、活动策划与周边衍生开发。">Created "Extraordinary Silhouettes", the first Chinese public-interest comic series centred on people with special needs: story, cover and interior design, visual identity, social distribution, events and merchandise.</li>
+        <li data-tags="video,brand" data-en="Produced and edited the organisation's films: the founder's story intercut with the comic, and the ELG school films — community life, the co-founder on its approach, and parents on support." data-zh="策划并剪辑机构影片：创始人的讲述与漫画画面穿插，以及 ELG 学校的系列片子——社区生活、联合创始人讲方法、家长讲支持。">Produced and edited the organisation's films: the founder's story intercut with the comic, and the ELG school films — community life, the co-founder on its approach, and parents on support.</li>
+        <li data-tags="strategy,growth" data-en="Used neuroscience methods to collect user preference data that guided content and product iteration; the project raised over RMB 200,000 in donations." data-zh="运用脑科学技术采集用户偏好数据，指导内容与产品迭代；该项目累计获得公益捐款 20 万以上。">Used neuroscience methods to collect user preference data that guided content and product iteration; the project raised over RMB 200,000 in donations.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <h3>Alchemist Films<span class="role" data-en="｜Producer" data-zh="｜制片人">｜Producer</span></h3>
+        <h3>Alchemist Films<span class="role" data-en="｜Producer" data-zh="｜制片人">｜Producer</span><span class="ctx" data-en="Film" data-zh="影视">Film</span></h3>
         <div class="job-date" data-en="Feb 2018 – Jan 2019" data-zh="2018.02 - 2019.01">Feb 2018 – Jan 2019</div>
       </div>
-      <p class="job-desc" data-en="Ran end-to-end production management for commercial documentaries and brand films: locations, equipment and crew partners, permits, travel, budgets, localised content and full post-production oversight, plus client management." data-zh="统筹商业纪录片、品牌宣传片全流程制片管理，对接勘景、设备租赁、摄制团队等各类外部合作方，负责拍摄许可报批、行程规划、预算管控、本地化内容制作与后期全流程监督。">Ran end-to-end production management for commercial documentaries and brand films: locations, equipment and crew partners, permits, travel, budgets, localised content and full post-production oversight, plus client management.</p>
+      <p class="job-desc" data-en="Ran end-to-end production management for commercial documentaries and brand films: locations, equipment and crew, permits, travel, budgets, localised content, post-production and client management." data-zh="统筹商业纪录片和品牌宣传片的制片全流程：勘景、设备与摄制团队、拍摄许可、行程、预算、本地化内容、后期监督，以及客户对接。">Ran end-to-end production management for commercial documentaries and brand films: locations, equipment and crew, permits, travel, budgets, localised content, post-production and client management.</p>
       <ul>
-        <li data-en="Co-produced Discovery Asia's &quot;Beauty And The Feast&quot;;" data-zh="参与 Discovery 亚洲《Beauty And The Feast》联合制作；">Co-produced Discovery Asia's "Beauty And The Feast";</li>
-        <li data-en="Supported Wanda's &quot;Fly Over Sichuan&quot; 5D film, working with overseas producer Tipping Point Studio on joint production;" data-zh="协助万达《飞越四川》5D 电影项目，对接海外制作团队 Tipping Point Studio 完成联合生产；">Supported Wanda's "Fly Over Sichuan" 5D film, working with overseas producer Tipping Point Studio on joint production;</li>
-        <li data-en="Delivered full production for the Nike × The One Crew campaign film and OnePlus's Marvel-themed promotion." data-zh="落地 Nike × The One Crew 联名宣传片、一加手机漫威主题推广片的全流程拍摄制作。">Delivered full production for the Nike × The One Crew campaign film and OnePlus's Marvel-themed promotion.</li>
+        <li data-tags="video,operations" data-en="Co-produced Discovery Asia's &quot;Beauty And The Feast&quot;." data-zh="参与 Discovery 亚洲《Beauty And The Feast》联合制作。">Co-produced Discovery Asia's "Beauty And The Feast".</li>
+        <li data-tags="video,operations" data-en="Supported Wanda's &quot;Fly Over Sichuan&quot; 5D film with overseas producer Tipping Point Studio." data-zh="协助万达《飞越四川》5D 电影，对接海外制作团队 Tipping Point Studio 联合制作。">Supported Wanda's "Fly Over Sichuan" 5D film with overseas producer Tipping Point Studio.</li>
+        <li data-tags="video,brand" data-en="Delivered full production for the Nike × The One Crew campaign film and OnePlus's Marvel-themed promotion." data-zh="落地 Nike × The One Crew 联名宣传片、一加手机漫威主题推广片的整条拍摄制作。">Delivered full production for the Nike × The One Crew campaign film and OnePlus's Marvel-themed promotion.</li>
       </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <h3><span data-en="Perfume Holding Co., Ltd." data-zh="香水控股有限公司">Perfume Holding Co., Ltd.</span><span class="role" data-en="｜Brand Manager" data-zh="｜品牌经理">｜Brand Manager</span></h3>
+        <h3><span data-en="Perfume Holding Co., Ltd." data-zh="香水控股有限公司">Perfume Holding Co., Ltd.</span><span class="role" data-en="｜Brand Manager" data-zh="｜品牌经理">｜Brand Manager</span><span class="ctx" data-en="Corporate" data-zh="企业">Corporate</span></h3>
         <div class="job-date" data-en="Dec 2016 – Aug 2017" data-zh="2016.12 - 2017.08">Dec 2016 – Aug 2017</div>
       </div>
-      <p class="job-desc" data-en="Brand awareness, distributor and client liaison, distributor registration, import and licensing administration, seasonal promotions, internal and sales training." data-zh="负责品牌知名度建设、经销商与客户对接，以及经销商注册、进口、授权等事务；策划并监管季节性促销活动落地，承担内部与销售培训。">Brand awareness, distributor and client liaison, distributor registration, import and licensing administration, seasonal promotions, internal and sales training.</p>
+      <p class="job-desc" data-en="Brand building and commercial operations for an imported fragrance house: distributors, licensing, promotions and sales training." data-zh="进口香水公司的品牌建设与商务运营：经销商、授权、促销和销售培训。">Brand building and commercial operations for an imported fragrance house: distributors, licensing, promotions and sales training.</p>
+      <ul>
+        <li data-tags="brand,operations" data-en="Built brand awareness and managed distributor and client relationships, distributor registration, import and licensing administration." data-zh="负责品牌知名度建设、经销商与客户对接，以及经销商注册、进口、授权等事务。">Built brand awareness and managed distributor and client relationships, distributor registration, import and licensing administration.</li>
+        <li data-tags="growth,operations" data-en="Planned and oversaw seasonal promotions, and ran internal and sales training." data-zh="策划并监管季节性促销活动落地，承担内部和销售培训。">Planned and oversaw seasonal promotions, and ran internal and sales training.</li>
+      </ul>
     </div>
 
     <div class="job">
       <div class="job-head">
-        <h3><span data-en="Talika Marketing Co., Ltd." data-zh="塔莉卡市场营销有限公司">Talika Marketing Co., Ltd.</span><span class="role" data-en="｜Marketing" data-zh="｜市场营销">｜Marketing</span></h3>
+        <h3><span data-en="Talika Marketing Co., Ltd." data-zh="塔莉卡市场营销有限公司">Talika Marketing Co., Ltd.</span><span class="role" data-en="｜Marketing" data-zh="｜市场营销">｜Marketing</span><span class="ctx" data-en="Luxury" data-zh="奢侈品">Luxury</span></h3>
         <div class="job-date" data-en="Jan 2014 – Dec 2015" data-zh="2014.01 - 2015.12">Jan 2014 – Dec 2015</div>
       </div>
-      <p class="job-desc" data-en="China business with the APAC director: marketing strategy, new-product positioning, logistics and import clearance, launches and PR, sales training and channel strategy, WeChat/Weibo operations." data-zh="协同亚太区总监管理中国区业务：中国市场营销策略、新品市场定位、物流与进口报关、产品发布会与公关活动、销售培训与渠道策略，运营微信微博等平台。">China business with the APAC director: marketing strategy, new-product positioning, logistics and import clearance, launches and PR, sales training and channel strategy, WeChat/Weibo operations.</p>
+      <p class="job-desc" data-en="Ran the China business with the APAC director: marketing strategy, launches and PR, channel operations, imports and social channels." data-zh="协同亚太区总监做中国区业务：市场营销策略、发布会与公关、渠道运营、进口通关和社媒。">Ran the China business with the APAC director: marketing strategy, launches and PR, channel operations, imports and social channels.</p>
+      <ul>
+        <li data-tags="strategy,growth" data-en="Set the China marketing strategy and new-product positioning, and ran launches, PR, sales training and channel strategy." data-zh="制定中国市场营销策略和新品定位，负责发布会、公关、销售培训和渠道策略。">Set the China marketing strategy and new-product positioning, and ran launches, PR, sales training and channel strategy.</li>
+        <li data-tags="operations,growth" data-en="Handled logistics and import clearance, and ran WeChat and Weibo operations." data-zh="负责物流与进口报关，运营微信和微博。">Handled logistics and import clearance, and ran WeChat and Weibo operations.</li>
+      </ul>
     </div>
   </section>
 
@@ -272,23 +379,42 @@
     <h2 data-en="Selected projects" data-zh="项目经历">Selected projects</h2>
 
     <div class="proj">
-      <h3><span data-en="NeoLabCare skincare" data-zh="NeoLabCare 极简护肤品牌">NeoLabCare skincare</span><span class="role" data-en="｜Founder" data-zh="｜主理人">｜Founder</span><span class="proj-date" data-en="Oct 2025 – Present" data-zh="2025.10 - 至今">Oct 2025 – Present</span></h3>
-      <p data-en="Zero-to-one across the whole chain: product direction, brand strategy, a pre-order business model, the DTC store build and a creator distribution programme, run with external partners." data-zh="0-1 全链路落地：参与产品方向研判、品牌策划、预购商业模式设计、DTC 独立站开发与达人分销体系搭建，一手统筹项目并联动外部合作资源。">Zero-to-one across the whole chain: product direction, brand strategy, a pre-order business model, the DTC store build and a creator distribution programme, run with external partners.</p>
+      <h3><span data-en="NeoLabCare skincare" data-zh="NeoLabCare 极简护肤品牌">NeoLabCare skincare</span><span class="role" data-en="｜Founder" data-zh="｜主理人">｜Founder</span><span class="ctx" data-en="Startup" data-zh="创业">Startup</span><span class="proj-date" data-en="Oct 2025 – Present" data-zh="2025.10 - 至今">Oct 2025 – Present</span></h3>
+      <ul>
+        <li data-tags="strategy,brand" data-en="Zero to one across the whole chain: product direction, brand strategy, a pre-order model, the DTC store build and a creator distribution programme, run with external partners." data-zh="0 到 1 全链路：产品方向、品牌策略、预购模式、DTC 独立站搭建和达人分销体系，带外部合作方一起落地。">Zero to one across the whole chain: product direction, brand strategy, a pre-order model, the DTC store build and a creator distribution programme, run with external partners.</li>
+        <li data-tags="growth,design" data-en="Wrote and published an evidence-anchored science blog of 115 posts, produced through content pipelines with human review on every release." data-zh="写出并上线 115 篇以证据为锚的科学博客，用内容流水线生产，每次发布都过人工审核。">Wrote and published an evidence-anchored science blog of 115 posts, produced through content pipelines with human review on every release.</li>
+      </ul>
     </div>
 
     <div class="proj">
-      <h3><span data-en="Westlake University WeKwikGene" data-zh="西湖大学 WeKwikGene 科研平台">Westlake University WeKwikGene</span><span class="role" data-en="｜Product lead" data-zh="｜产品负责人">｜Product lead</span><span class="proj-date" data-en="Jan 2022 – Oct 2025" data-zh="2022.01 - 2025.10">Jan 2022 – Oct 2025</span></h3>
-      <p data-en="A research platform delivered as one package: brand strategy, visual design and platform development through to launch, coordinating multiple external suppliers." data-zh="科研平台从品牌策划、视觉设计到平台开发上线的完整全案交付，统筹多方外部服务商推进落地。">A research platform delivered as one package: brand strategy, visual design and platform development through to launch, coordinating multiple external suppliers.</p>
+      <h3><span data-en="Westlake University WeKwikGene" data-zh="西湖大学 WeKwikGene 科研平台">Westlake University WeKwikGene</span><span class="role" data-en="｜Product lead" data-zh="｜产品负责人">｜Product lead</span><span class="ctx" data-en="Research" data-zh="科研">Research</span><span class="proj-date" data-en="Jan 2022 – Oct 2025" data-zh="2022.01 - 2025.10">Jan 2022 – Oct 2025</span></h3>
+      <ul>
+        <li data-tags="brand,design" data-en="A research platform delivered as one package: brand strategy, visual design and platform development through to launch, coordinating multiple external suppliers." data-zh="科研平台一站式交付：品牌策略、视觉设计到平台开发上线，统筹多家外部服务商。">A research platform delivered as one package: brand strategy, visual design and platform development through to launch, coordinating multiple external suppliers.</li>
+        <li data-tags="design,development" data-en="Identity, a searchable catalogue, an admin dashboard and a 3D plasmid model built as one system — research material that was hard to find became something a scientist can search and deposit." data-zh="品牌识别、可检索目录、管理后台和 3D 质粒模型做成一套系统——原本难找的科研材料，变成科学家可以搜索和提交的东西。">Identity, a searchable catalogue, an admin dashboard and a 3D plasmid model built as one system — research material that was hard to find became something a scientist can search and deposit.</li>
+      </ul>
     </div>
 
     <div class="proj">
-      <h3><span data-en="GramLingo" data-zh="GramLingo 英语速通产品">GramLingo</span><span class="role" data-en="｜Founder" data-zh="｜主理人">｜Founder</span><span class="proj-date" data-en="Jun 2026 – Aug 2026" data-zh="2026.06 - 2026.08">Jun 2026 – Aug 2026</span></h3>
-      <p data-en="Drove product planning, brand positioning, modular curriculum, a word-family memory system, the testing framework, app development and the landing-page launch with external partners." data-zh="一手驱动产品策划、品牌定位、模块化课程、词族记忆系统、课程测试体系、APP 开发与落地页部署上线，协同外部合作方完成交付。">Drove product planning, brand positioning, modular curriculum, a word-family memory system, the testing framework, app development and the landing-page launch with external partners.</p>
+      <h3><span data-en="GramLingo" data-zh="GramLingo 英语速通产品">GramLingo</span><span class="role" data-en="｜Founder" data-zh="｜主理人">｜Founder</span><span class="ctx" data-en="Startup" data-zh="创业">Startup</span><span class="proj-date" data-en="Jun 2026 – Aug 2026" data-zh="2026.06 - 2026.08">Jun 2026 – Aug 2026</span></h3>
+      <ul>
+        <li data-tags="brand,design" data-en="Product planning, brand positioning, a modular curriculum, a word-family memory system, the testing framework, app development and the landing-page launch with external partners." data-zh="产品策划、品牌定位、模块化课程、词族记忆系统、课程测试体系、APP 开发与落地页上线，带外部伙伴一起做完。">Product planning, brand positioning, a modular curriculum, a word-family memory system, the testing framework, app development and the landing-page launch with external partners.</li>
+        <li data-tags="development,strategy" data-en="Built around play rather than placement tests: 282 questions and lessons rendered from one dataset, in Chinese, English and Spanish." data-zh="靠玩来学，不做分级测试：282 道题和课程由同一份数据渲染，中文、英文、西班牙语三语。">Built around play rather than placement tests: 282 questions and lessons rendered from one dataset, in Chinese, English and Spanish.</li>
+      </ul>
     </div>
 
     <div class="proj">
-      <h3><span data-en="Bulgari high jewellery gala" data-zh="宝格丽高定珠宝年度展会晚宴">Bulgari high jewellery gala</span><span class="role" data-en="｜Event project manager" data-zh="｜活动项目经理">｜Event project manager</span><span class="proj-date" data-en="Jan 2019 – Nov 2020" data-zh="2019.01 - 2020.11">Jan 2019 – Nov 2020</span></h3>
-      <p data-en="Two consecutive years on Bulgari's annual high jewellery show: campaign planning, content planning and on-site delivery." data-zh="连续两年参与宝格丽高定珠宝年度大秀，负责市场活动策划、内容策划与现场执行落地。">Two consecutive years on Bulgari's annual high jewellery show: campaign planning, content planning and on-site delivery.</p>
+      <h3><span data-en="Bulgari high jewellery gala" data-zh="宝格丽高定珠宝年度展会晚宴">Bulgari high jewellery gala</span><span class="role" data-en="｜Event project manager" data-zh="｜活动项目经理">｜Event project manager</span><span class="ctx" data-en="Luxury" data-zh="奢侈品">Luxury</span><span class="proj-date" data-en="Jan 2019 – Nov 2020" data-zh="2019.01 - 2020.11">Jan 2019 – Nov 2020</span></h3>
+      <ul>
+        <li data-tags="operations,brand" data-en="Two consecutive years on Bulgari's annual high jewellery show and gala: campaign planning, content planning and on-site delivery." data-zh="连续两年参与宝格丽高定珠宝年度大秀和晚宴：活动策划、内容策划与现场执行。">Two consecutive years on Bulgari's annual high jewellery show and gala: campaign planning, content planning and on-site delivery.</li>
+      </ul>
+    </div>
+
+    <div class="proj">
+      <h3><span data-en="Firefly Global" data-zh="Firefly Global">Firefly Global</span><span class="role" data-en="｜Marketing &amp; site" data-zh="｜市场与官网">｜Marketing &amp; site</span><span class="ctx" data-en="Healthcare" data-zh="医疗">Healthcare</span><span class="proj-date" data-en="2026" data-zh="2026">2026</span></h3>
+      <ul>
+        <li data-tags="design,growth" data-en="Rebuilt the site of a California psychiatric practice — David Fairbanks, a psychiatric nurse practitioner with twenty-two years in behavioural health — as one page: what he treats, evening and weekend hours, published prices, and booking that finishes on the page instead of at a second site." data-zh="把加州一家精神科诊所的官网重做成一页——David Fairbanks，在行为健康领域做了二十二年的精神科执业护师：看什么、晚间和周末的出诊时间、公开价目，预约在页面上直接完成，不用跳去第二个网站。">Rebuilt the site of a California psychiatric practice — David Fairbanks, a psychiatric nurse practitioner with twenty-two years in behavioural health — as one page: what he treats, evening and weekend hours, published prices, and booking that finishes on the page instead of at a second site.</li>
+        <li data-tags="video,growth" data-en="Produced the paid social films: a 16-second vertical ad for the matching quiz and a 14-second motion-graphics version of the same journey." data-zh="制作投放用的社交短片：匹配问卷的 16 秒竖版广告，以及同一条路径的 14 秒动态图形版。">Produced the paid social films: a 16-second vertical ad for the matching quiz and a 14-second motion-graphics version of the same journey.</li>
+      </ul>
     </div>
   </section>
 
@@ -300,9 +426,20 @@
     </div>
   </section>
 
+  <section>
+    <h2 data-en="Technical toolkit" data-zh="工具与技术">Technical toolkit</h2>
+    <ul class="toolkit">
+      <li><b data-en="AI &amp; agents" data-zh="AI 与智能体">AI &amp; agents</b><span data-en="Multi-agent orchestration, long-running task pipelines, code generation and review, local-model memory, structured LLM output." data-zh="多智能体编排、长线任务流水线、代码生成与审查、本地大模型记忆、结构化 LLM 输出。">Multi-agent orchestration, long-running task pipelines, code generation and review, local-model memory, structured LLM output.</span></li>
+      <li><b data-en="Web &amp; product" data-zh="网站与产品">Web &amp; product</b><span data-en="Static and Node services, React interfaces, Supabase auth, Shopify, PayPal checkout, custom domains and TLS." data-zh="静态与 Node 服务、React 界面、Supabase 账号体系、Shopify、PayPal 结账、自有域名与 TLS。">Static and Node services, React interfaces, Supabase auth, Shopify, PayPal checkout, custom domains and TLS.</span></li>
+      <li><b data-en="Growth &amp; media" data-zh="增长与媒介">Growth &amp; media</b><span data-en="GA4 analytics, search and answer-engine structure, Meta, TikTok, Google and LinkedIn ad accounts, email outreach." data-zh="GA4 数据、面向搜索与 AI 问答引擎的结构、Meta / TikTok / Google / LinkedIn 广告账户、邮件触达。">GA4 analytics, search and answer-engine structure, Meta, TikTok, Google and LinkedIn ad accounts, email outreach.</span></li>
+      <li><b data-en="Design &amp; film" data-zh="设计与影像">Design &amp; film</b><span data-en="Brand and identity systems, editorial and web layout, motion graphics, short-form video editing and production." data-zh="品牌与识别系统、编辑与网页版式、动态图形、短视频剪辑与制片。">Brand and identity systems, editorial and web layout, motion graphics, short-form video editing and production.</span></li>
+    </ul>
+  </section>
+
   <div class="actions">
     <a class="btn primary" href="assets/Lareesa_Hu_Resume_EN.pdf" download data-en="Download PDF — English" data-zh="下载英文 PDF">Download PDF — English</a>
     <a class="btn" href="assets/Lareesa_Hu_Resume_CN.pdf" download data-en="Download PDF — 中文" data-zh="下载中文 PDF">Download PDF — 中文</a>
+    <button type="button" class="btn" id="print-btn" data-en="Print this page" data-zh="打印本页">Print this page</button>
     <a class="back" href="./" data-en="← Back to the portfolio" data-zh="← 返回作品集">← Back to the portfolio</a>
   </div>
 
@@ -311,7 +448,7 @@
 
 <footer>
   <div class="wrap">
-    <div data-en="Lareesa Hu · AI product · agentic delivery · Hangzhou, China" data-zh="胡宁沁 Lareesa Hu · AI 产品 · 多智能体交付 · 中国 杭州">Lareesa Hu · AI product · agentic delivery · Hangzhou, China</div>
+    <div data-en="Lareesa Hu · Master profile · Hangzhou, China" data-zh="胡宁沁 Lareesa Hu · 主档案 · 中国 杭州">Lareesa Hu · Master profile · Hangzhou, China</div>
   </div>
 </footer>
 
@@ -319,15 +456,98 @@
 (function () {
   var KEY = 'lareesa-portfolio-lang';
   var TITLE = {
-    en: 'Lareesa Hu — Résumé | AI product, agentic delivery',
-    zh: '胡宁沁 Lareesa Hu — 简历 | AI 产品 · 多智能体交付'
+    en: 'Lareesa Hu — Experience, in context | Master profile',
+    zh: '胡宁沁 Lareesa Hu — 同一份经历，换个角度看 | 主档案'
   };
   var DESC = {
-    en: 'Lareesa Hu — AI product and agentic delivery. Résumé: multi-agent pipelines, zero-to-one product work and live products.',
-    zh: '胡宁沁 Lareesa Hu — AI 产品与多智能体交付。简历：多智能体流水线、0-1 产品落地与在线上运行的产品。'
+    en: 'Lareesa Hu — fourteen years across strategy, brand, design, development, growth and video. One career, read through the interests you care about.',
+    zh: '胡宁沁 Lareesa Hu — 十四年横跨策略、品牌、设计、开发、增长与影像。一段职业，按你关心的方向来读。'
   };
+  var LABEL = {
+    en: { strategy: 'Strategy', brand: 'Brand', design: 'Design', development: 'Development', ai: 'AI', growth: 'Growth', video: 'Video', operations: 'Operations' },
+    zh: { strategy: '策略', brand: '品牌', design: '设计', development: '开发', ai: 'AI', growth: '增长', video: '影像', operations: '运营' }
+  };
+  var curLang = 'en';
+
+  var chips = document.querySelectorAll('.chip-btn');
+  var items = document.querySelectorAll('li[data-tags]');
+  var groups = document.querySelectorAll('.job, .proj');
+  var countEl = document.getElementById('match-count');
+  var clearEl = document.getElementById('clear');
+  var active = [];
+
+  function itemTags(el) {
+    return (el.getAttribute('data-tags') || '').split(',').map(function (t) { return t.trim(); });
+  }
+
+  function render() {
+    var on = active.length > 0;
+    var total = items.length;
+    var matchedTotal = 0;
+
+    for (var g = 0; g < groups.length; g++) {
+      var groupMatched = 0;
+      var list = groups[g].querySelectorAll('li[data-tags]');
+      for (var i = 0; i < list.length; i++) {
+        var tags = itemTags(list[i]);
+        var hit = !on;
+        if (on) {
+          for (var k = 0; k < active.length; k++) {
+            if (tags.indexOf(active[k]) !== -1) { hit = true; break; }
+          }
+        }
+        if (hit && on) groupMatched++;
+        list[i].classList.toggle('on', on && hit);
+        list[i].classList.toggle('off', on && !hit);
+        list[i].style.order = (on && hit) ? (i) : (100 + i);
+      }
+      matchedTotal += groupMatched;
+      groups[g].classList.toggle('dim', on && groupMatched === 0);
+    }
+
+    if (!on) {
+      countEl.textContent = curLang === 'zh'
+        ? ('完整记录 · ' + total + ' 行')
+        : ('Full record · ' + total + ' lines');
+    } else if (matchedTotal === 0) {
+      countEl.textContent = curLang === 'zh'
+        ? '这几个方向放在一起还没有对得上的行，下面是完整记录。'
+        : 'No single line carries all of those yet — showing the full record.';
+    } else {
+      var names = active.map(function (t) { return LABEL[curLang][t] || t; }).join(' · ');
+      countEl.innerHTML = curLang === 'zh'
+        ? (total + ' 行里有 <b>' + matchedTotal + '</b> 行对得上：' + names)
+        : ('<b>' + matchedTotal + '</b> of ' + total + ' lines match ' + names);
+    }
+    clearEl.hidden = !on;
+  }
+
+  for (var c = 0; c < chips.length; c++) {
+    chips[c].addEventListener('click', function () {
+      var tag = this.getAttribute('data-tag');
+      var idx = active.indexOf(tag);
+      if (idx === -1) { active.push(tag); this.setAttribute('aria-pressed', 'true'); }
+      else { active.splice(idx, 1); this.setAttribute('aria-pressed', 'false'); }
+      render();
+    });
+  }
+
+  function clearAll() {
+    active = [];
+    for (var c = 0; c < chips.length; c++) chips[c].setAttribute('aria-pressed', 'false');
+    render();
+  }
+  clearEl.addEventListener('click', clearAll);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && active.length) clearAll();
+  });
+
+  var printBtn = document.getElementById('print-btn');
+  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+
   function apply(lang) {
     if (lang !== 'zh') lang = 'en';
+    curLang = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
     document.title = TITLE[lang];
     var md = document.querySelector('meta[name="description"]');
@@ -344,6 +564,7 @@
       btns[j].classList.toggle('on', on);
       btns[j].setAttribute('aria-pressed', on ? 'true' : 'false');
     }
+    render();
   }
   var btns = document.querySelectorAll('[data-lang-btn]');
   for (var i = 0; i < btns.length; i++) {
