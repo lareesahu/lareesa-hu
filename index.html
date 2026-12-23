@@ -507,6 +507,86 @@
     .loader,.loader__name,.loader__role,.loader__name .ldr-dot{transition:none}
     .loader__name .l{animation:none;opacity:1;transform:none}
   }
+
+  /* ---- How I work (2026-12-23): left lead, right five nodes on one thread ---- */
+  .how-grid{
+    display:grid;grid-template-columns:minmax(0,38fr) minmax(0,62fr);
+    gap:clamp(28px,4vw,64px);align-items:start;
+  }
+  .how-lead .section-intro{margin-top:clamp(14px,1.8vw,22px)}
+  .how-nodes{position:relative;list-style:none;margin:0;padding:0}
+  .how-nodes::before{
+    content:'';position:absolute;left:15.5px;top:38px;bottom:38px;width:1px;
+    background:var(--line);pointer-events:none;
+  }
+  .how-node{border-top:1px solid var(--line-soft)}
+  .how-node:last-child{border-bottom:1px solid var(--line-soft)}
+  .how-node h3{margin:0;font-weight:400}
+  .how-btn{
+    display:grid;grid-template-columns:32px minmax(0,1fr);gap:20px;align-items:start;
+    width:100%;padding:22px 0;border:0;background:none;color:inherit;
+    font:inherit;text-align:left;cursor:pointer;
+  }
+  .how-num{
+    display:inline-flex;align-items:center;justify-content:center;
+    width:32px;height:32px;border-radius:50%;
+    background:var(--paper);border:1px solid var(--line);
+    font-family:var(--sans);font-size:.72rem;letter-spacing:.06em;
+    font-variant-numeric:tabular-nums;color:var(--muted);
+    transition:color .25s,border-color .25s;
+  }
+  .how-title{
+    font-family:var(--serif);font-weight:400;font-size:clamp(1.06rem,1.5vw,1.3rem);
+    line-height:1.32;letter-spacing:-.002em;color:var(--soft);
+    padding-top:2px;text-wrap:pretty;transition:color .25s;
+  }
+  .how-btn:hover .how-title{color:var(--ink)}
+  .how-btn:hover .how-num{border-color:rgba(255,143,208,.55);color:var(--soft)}
+  .how-node.is-open .how-title{color:var(--ink)}
+  .how-node.is-open .how-num{color:var(--accent);border-color:rgba(255,143,208,.7)}
+  .how-panel{
+    display:grid;grid-template-rows:0fr;opacity:0;
+    transition:grid-template-rows .38s cubic-bezier(.22,.8,.24,1),opacity .3s ease;
+  }
+  .how-node.is-open .how-panel{grid-template-rows:1fr;opacity:1}
+  .how-panel > div{overflow:hidden;min-height:0}
+  .how-panel p{
+    margin:0 0 14px;padding-left:52px;max-width:64ch;
+    font-size:.96rem;line-height:1.66;color:var(--soft);text-wrap:pretty;
+  }
+  .how-panel p:last-child{margin-bottom:24px}
+  .how-proof{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+  .how-proof-k{
+    color:var(--muted);font-size:.68rem;letter-spacing:.15em;text-transform:uppercase;
+  }
+  .how-links{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px}
+  .how-links a{
+    display:inline-block;padding:5px 0;font-size:.88rem;color:var(--soft);
+    text-decoration:none;border-bottom:1px solid rgba(255,143,208,.38);
+    transition:color .2s,border-color .2s;
+  }
+  .how-links a:hover{color:var(--accent);border-bottom-color:var(--accent)}
+  .how-dot{color:var(--muted);opacity:.7}
+  html[lang="zh"] .how-title{font-family:var(--serif-mixed);letter-spacing:0;line-height:1.5}
+  html[lang="zh"] .how-panel p{line-height:1.85}
+  @media (prefers-reduced-motion:no-preference){
+    .how-reveal{opacity:0;transform:translateY(14px);
+      transition:opacity .6s cubic-bezier(.22,.8,.24,1),transform .6s cubic-bezier(.22,.8,.24,1)}
+    .how-reveal.in{opacity:1;transform:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .how-panel{transition:none}
+    .how-reveal{opacity:1;transform:none;transition:none}
+  }
+  @media (max-width:1023px){
+    .how-grid{grid-template-columns:1fr}
+    .how-lead{margin-bottom:clamp(22px,3.4vw,34px)}
+  }
+  @media (max-width:767px){
+    .how-btn{gap:16px;padding:20px 0;min-height:44px}
+    .how-panel p{padding-left:48px}
+    .how-nodes::before{left:15.5px}
+  }
   </style>
 <link rel="stylesheet" href="assets/opener/opener.css?v=25">
 <link rel="stylesheet" href="assets/circular-carousel.css?v=5">
@@ -684,7 +764,138 @@
 </section>
 </div>
 <div class="wrap">
-  <section class="entry" aria-label="Explore the work">
+<section class="how" id="how-i-work" aria-labelledby="how-title">
+  <div class="how-grid">
+    <div class="how-lead">
+      <p class="label" data-en="HOW I WORK" data-zh="我的工作方式">HOW I WORK</p>
+      <h2 id="how-title" data-en="Different disciplines. One connected way of working." data-zh="不同的学科，一种连通的做事方式。">Different disciplines. One connected way of working.</h2>
+      <p class="section-intro" data-en="I move between the human question, the business problem and the technical detail until they make sense as one thing. Sometimes that means defining the idea. Sometimes designing the experience, building the system or figuring out how it reaches the world." data-zh="我在人的问题、生意的问题和技术的细节之间来回走，直到它们说得通、变成同一件事。有时候是把想法定义清楚，有时候是设计体验、把系统做出来，或者想清楚它怎么走进真实世界。">I move between the human question, the business problem and the technical detail until they make sense as one thing. Sometimes that means defining the idea. Sometimes designing the experience, building the system or figuring out how it reaches the world.</p>
+    </div>
+
+    <ol class="how-nodes">
+      <li class="how-node is-open">
+        <h3>
+          <button type="button" class="how-btn" id="how-btn-1" aria-expanded="true" aria-controls="how-panel-1">
+            <span class="how-num" aria-hidden="true">01</span>
+            <span class="how-title" data-en="Understand what is really happening" data-zh="先弄清楚真正发生了什么">Understand what is really happening</span>
+          </button>
+        </h3>
+        <div class="how-panel" id="how-panel-1" role="region" aria-labelledby="how-btn-1">
+          <div>
+            <p data-en="I look beyond the initial brief to understand what people actually do, what the material contains and where the existing structure gets in the way." data-zh="我不止看第一版 brief，而是看人实际怎么做、材料里到底有什么、现有的结构卡在哪里。">I look beyond the initial brief to understand what people actually do, what the material contains and where the existing structure gets in the way.</p>
+            <p class="how-proof">
+              <span class="how-proof-k" data-en="Proof" data-zh="代表项目">Proof</span>
+              <span class="how-links">
+                <a href="https://app2.pulseinstinct.com/" target="_blank" rel="noopener">Pulse Instinct</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://ancientscienceofchina.com/" target="_blank" rel="noopener">Ancient Science of China</a>
+              </span>
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-node">
+        <h3>
+          <button type="button" class="how-btn" id="how-btn-2" aria-expanded="false" aria-controls="how-panel-2">
+            <span class="how-num" aria-hidden="true">02</span>
+            <span class="how-title" data-en="Find the idea that holds it together" data-zh="找到把一切串起来的那个想法">Find the idea that holds it together</span>
+          </button>
+        </h3>
+        <div class="how-panel" id="how-panel-2" role="region" aria-labelledby="how-btn-2">
+          <div>
+            <p data-en="I look for the central idea that makes a business, its offering and its identity make sense together. It becomes the thread connecting what something is, who it's for and why it matters." data-zh="我去找一个中心想法，让这门生意、它的产品和它的身份放在一起说得通。它是一条线：这件事是什么、为谁做、为什么重要。">I look for the central idea that makes a business, its offering and its identity make sense together. It becomes the thread connecting what something is, who it's for and why it matters.</p>
+            <p class="how-proof">
+              <span class="how-proof-k" data-en="Proof" data-zh="代表项目">Proof</span>
+              <span class="how-links">
+                <a href="https://robotist.com.au/" target="_blank" rel="noopener">Robotist</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://neolabcare.com/" target="_blank" rel="noopener">NeoLabCare</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://pulse-branding.com/portfolio-collection/vodkiss.html" target="_blank" rel="noopener">Vodkiss</a>
+              </span>
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-node">
+        <h3>
+          <button type="button" class="how-btn" id="how-btn-3" aria-expanded="false" aria-controls="how-panel-3">
+            <span class="how-num" aria-hidden="true">03</span>
+            <span class="how-title" data-en="Make complexity feel natural" data-zh="让复杂变自然">Make complexity feel natural</span>
+          </button>
+        </h3>
+        <div class="how-panel" id="how-panel-3" role="region" aria-labelledby="how-btn-3">
+          <div>
+            <p data-en="I turn unfamiliar ideas, dense information and complicated systems into experiences people can understand and use. The language, visual design, interaction and underlying logic all need to work together." data-zh="我把陌生的概念、密集的信息和复杂的系统，变成人能看懂、能用的体验。语言、视觉、交互和底下的逻辑得一起工作。">I turn unfamiliar ideas, dense information and complicated systems into experiences people can understand and use. The language, visual design, interaction and underlying logic all need to work together.</p>
+            <p class="how-proof">
+              <span class="how-proof-k" data-en="Proof" data-zh="代表项目">Proof</span>
+              <span class="how-links">
+                <a href="https://pulse-branding.com/portfolio-collection/wekwikgene.html" target="_blank" rel="noopener">WeKwikGene</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://brainybaobei.com/" target="_blank" rel="noopener">BrainyBaobei</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://gramlingo.online/" target="_blank" rel="noopener">GramLingo</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://edenne.life/" target="_blank" rel="noopener">Edenne</a>
+              </span>
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-node">
+        <h3>
+          <button type="button" class="how-btn" id="how-btn-4" aria-expanded="false" aria-controls="how-panel-4">
+            <span class="how-num" aria-hidden="true">04</span>
+            <span class="how-title" data-en="Build beyond the surface" data-zh="把东西真正做出来">Build beyond the surface</span>
+          </button>
+        </h3>
+        <div class="how-panel" id="how-panel-4" role="region" aria-labelledby="how-btn-4">
+          <div>
+            <p data-en="I work across product structure, interface and implementation, bringing the different pieces into a functioning whole. Where specialist expertise is needed, I work with the right collaborators rather than pretending every discipline belongs to one person." data-zh="我跨产品结构、界面和实现工作，把不同的部分拼成一个能运转的整体。需要更专的专长时，我找对的合作者，而不是假装一个人什么都懂。">I work across product structure, interface and implementation, bringing the different pieces into a functioning whole. Where specialist expertise is needed, I work with the right collaborators rather than pretending every discipline belongs to one person.</p>
+            <p class="how-proof">
+              <span class="how-proof-k" data-en="Proof" data-zh="代表项目">Proof</span>
+              <span class="how-links">
+                <a href="https://pulse-branding.com/portfolio-collection/wekwikgene.html" target="_blank" rel="noopener">WeKwikGene</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://pulse-branding.com/portfolio-collection/pulse-growth-engine.html" target="_blank" rel="noopener">Pulse Growth Engine</a>
+              </span>
+            </p>
+          </div>
+        </div>
+      </li>
+
+      <li class="how-node">
+        <h3>
+          <button type="button" class="how-btn" id="how-btn-5" aria-expanded="false" aria-controls="how-panel-5">
+            <span class="how-num" aria-hidden="true">05</span>
+            <span class="how-title" data-en="Connect it to the real world" data-zh="让它走到真实世界">Connect it to the real world</span>
+          </button>
+        </h3>
+        <div class="how-panel" id="how-panel-5" role="region" aria-labelledby="how-btn-5">
+          <div>
+            <p data-en="A good idea needs somewhere to go next. I think about how people discover, understand, interact with and act on what we've built, including the systems that support what happens afterwards." data-zh="一个好的想法要有下一步。我会想人怎么发现它、理解它、用它、采取行动，也会想它之后运转起来需要什么系统。">A good idea needs somewhere to go next. I think about how people discover, understand, interact with and act on what we've built, including the systems that support what happens afterwards.</p>
+            <p class="how-proof">
+              <span class="how-proof-k" data-en="Proof" data-zh="代表项目">Proof</span>
+              <span class="how-links">
+                <a href="https://fireflyglobal.org/" target="_blank" rel="noopener">Firefly Global</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://robotist.com.au/" target="_blank" rel="noopener">Robotist</a>
+                <span class="how-dot" aria-hidden="true">·</span>
+                <a href="https://pulse-branding.com/portfolio-collection/pulse-growth-engine.html" target="_blank" rel="noopener">Pulse Growth Engine</a>
+              </span>
+            </p>
+          </div>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+</div>
+<div class="wrap">
+<section class="entry" aria-label="Explore the work">
     <p class="label" data-en="Explore the work" data-zh="案例与作品">Explore the work</p>
     <div class="entry-grid">
       <a class="entry-card" href="#work">
@@ -1510,6 +1721,43 @@ document.addEventListener('DOMContentLoaded', function () {
       c.hidden = f !== 'all' && (c.getAttribute('data-tags') || '').split(' ').indexOf(f) < 0;
     });
   });
+})();
+</script>
+<script>
+/* How I work: one node open at a time; gentle reveal on viewport entry only. */
+(function () {
+  var sec = document.getElementById('how-i-work');
+  if (!sec) return;
+  var nodes = [].slice.call(sec.querySelectorAll('.how-node'));
+  function open(i) {
+    nodes.forEach(function (n, j) {
+      var on = j === i;
+      n.classList.toggle('is-open', on);
+      var b = n.querySelector('.how-btn');
+      if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false');
+    });
+  }
+  nodes.forEach(function (n, i) {
+    var b = n.querySelector('.how-btn');
+    if (b) b.addEventListener('click', function () {
+      if (n.classList.contains('is-open')) return;
+      open(i);
+    });
+  });
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var els = [sec.querySelector('.how-lead')].concat(nodes);
+  els.forEach(function (el) { if (el) el.classList.add('how-reveal'); });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      var el = en.target, i = els.indexOf(el);
+      el.style.transitionDelay = (Math.max(0, i) * 60) + 'ms';
+      el.classList.add('in');
+      io.unobserve(el);
+    });
+  }, { rootMargin: '0px 0px -6% 0px', threshold: 0.12 });
+  requestAnimationFrame(function () { els.forEach(function (el) { if (el) io.observe(el); }); });
 })();
 </script>
 <script src="assets/opener/opener.js?v=24" defer></script>
