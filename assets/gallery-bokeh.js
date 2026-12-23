@@ -2,8 +2,7 @@
    .opener__showcase (index: #gallery-bokeh). While the carousel showcase is up
    it floats a dense field of warm dust in front of the cards: mostly tiny gold /
    white / pink sparks, some mid dust, and a few soft bokeh discs. The drift
-   mirrors the landing-page Particles background (assets/particles-bg.js,
-   drift:"forward"): particles stream outward from the centre toward the edges,
+   streams outward from the centre toward the edges,
    speeding up and growing as they approach, fading in near the middle and out at
    the rim, while twinkling gently. Only animates while `.opener.is-showcase` is
    on and the tab is visible. Respects prefers-reduced-motion (one static frame,

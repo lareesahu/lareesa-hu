@@ -95,10 +95,6 @@
   hr.rule{border:0;border-top:1px solid var(--line-soft);margin:0}
 
   .hero{padding:clamp(38px,7vw,104px) 0 clamp(30px,4.6vw,68px);position:relative;isolation:isolate}
-  /* Full-page particle background (React Bits Particles, assets/particles-bg.js):
-     fixed behind every section on the black base */
-  .bg-particles{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-  .bg-particles canvas{position:absolute;inset:0;display:block;width:100%;height:100%}
   .hero::before{
     content:'';position:absolute;left:-4%;top:0;width:108%;height:106%;
     z-index:-2;pointer-events:none;
@@ -587,6 +583,26 @@
     .how-panel p{padding-left:48px}
     .how-nodes::before{left:15.5px}
   }
+  /* Phones: every control keeps its look but gets a 44px thumb target. */
+  @media (max-width:700px){
+    header.top nav a{position:relative}
+    header.top nav a::after{content:'';position:absolute;left:-6px;right:-6px;top:-11px;bottom:-11px}
+    .lang{position:relative}
+    .lang button{position:relative}
+    .lang button::after{content:'';position:absolute;left:-1px;right:-1px;top:-9px;bottom:-9px}
+    .filters{gap:10px}
+    .filters button{padding:11px 15px}
+    .how-proof{gap:0 12px}
+    .how-proof-k{align-self:center}
+    .how-links a{display:inline-block;padding:10px 0}
+    .how-panel p:last-child{margin-bottom:14px}
+    .card .live{padding:11px 0}
+    .vcase{padding:12px 0 9px}
+    footer .foot a{display:inline-block;padding:12px 0}
+    footer .foot{gap:4px 30px}
+    .reel-x,.reel-snd{width:44px;height:44px}
+    .reel-bar{height:58px}
+  }
   </style>
 <link rel="stylesheet" href="assets/opener/opener.css?v=25">
 <link rel="stylesheet" href="assets/circular-carousel.css?v=5">
@@ -610,16 +626,22 @@
   root.classList.add('is-loading');
   var pct = loader.querySelector('.loader__pct');
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var phone = window.matchMedia && window.matchMedia('(max-width: 700px)').matches;
   var vids = [];
   function findVids() {
     var op = document.querySelector('[data-opener]');
     if (!op) return;
     ['0', '1', '2', '3'].forEach(function (n) {
       var v = op.querySelector('video[data-clip="' + n + '"]');
-      if (v) vids.push(v);
+      if (!v) return;
+      /* Phones get the 720px clips (~0.65 MB for all four, not 12 MB), picked before the fetch starts. */
+      var want = v.getAttribute(phone ? 'data-src-m' : 'data-src');
+      if (want && !v.getAttribute('src')) { v.setAttribute('src', want); v.load(); }
+      vids.push(v);
     });
   }
-  var t0 = performance.now(), minShow = 1200, done = false, maxWait = 16000;
+  /* Phones are not held behind desktop video weight: the curtain lifts after minShow even if a clip is still streaming. */
+  var t0 = performance.now(), minShow = phone ? 700 : 1200, done = false, maxWait = phone ? 2600 : 16000;
 
   function frac(v) {
     try {
@@ -670,7 +692,7 @@
     setP(Math.min(f, 0.985));
     var all = vids.length ? vids.every(fully) : true;
     var el = performance.now() - t0;
-    if ((all && el >= minShow) || el > maxWait) { finish(); return; }
+    if (((all || phone) && el >= minShow) || el > maxWait) { finish(); return; }
     requestAnimationFrame(step);
   }
   function start() {
@@ -682,8 +704,6 @@
   else start();
 })();
 </script>
-<div class="bg-particles" id="bg-wrap" aria-hidden="true"><canvas id="bg" class="particles-canvas"></canvas></div>
-
 <div class="wrap site-nav">
   <header class="top">
     <div class="sig">Lareesa Hu</div>
@@ -705,16 +725,20 @@
   <div class="opener__pin">
     <div class="opener__stage" aria-hidden="true">
       <video class="opener__clip is-active" data-clip="0" data-dur="4.04"
-             src="assets/opener/01-gaze.mp4?v=2" poster="assets/opener/01-gaze.jpg?v=2"
+             data-src="assets/opener/01-gaze.mp4?v=2" data-src-m="assets/opener/m/01-gaze.mp4"
+             poster="assets/opener/01-gaze.jpg?v=2"
              muted playsinline preload="auto"></video>
       <video class="opener__clip" data-clip="1" data-dur="5.04"
-             src="assets/opener/02-rise.mp4" poster="assets/opener/02-rise.jpg"
+             data-src="assets/opener/02-rise.mp4" data-src-m="assets/opener/m/02-rise.mp4"
+             poster="assets/opener/02-rise.jpg"
              muted playsinline preload="auto"></video>
       <video class="opener__clip" data-clip="2" data-dur="4.04"
-             src="assets/opener/03-hand.mp4" poster="assets/opener/03-hand.jpg"
+             data-src="assets/opener/03-hand.mp4" data-src-m="assets/opener/m/03-hand.mp4"
+             poster="assets/opener/03-hand.jpg"
              muted playsinline preload="auto"></video>
       <video class="opener__clip" data-clip="3" data-dur="4.04"
-             src="assets/opener/04-hand-loop.mp4" poster="assets/opener/04-hand-loop.jpg"
+             data-src="assets/opener/04-hand-loop.mp4" data-src-m="assets/opener/m/04-hand-loop.mp4"
+             poster="assets/opener/04-hand-loop.jpg"
              muted playsinline preload="auto"></video>
       <div class="opener__shade opener__shade--intro"></div>
       <div class="opener__shade opener__shade--finale"></div>
@@ -1294,10 +1318,9 @@
   </div>
 </footer>
 
-<script src="assets/particles-bg.js?v=2" defer></script>
 <script src="assets/circular-carousel.js?v=10" defer></script>
 <script>
-/* Particles background preset (fixed palette on the black base — no scroll retint). */
+/* Project carousel preset. */
 document.addEventListener('DOMContentLoaded', function () {
   if (window.createCircularCarousel) {
     window.lareesaCarousel = window.createCircularCarousel(document.getElementById('projects-carousel'), {
@@ -1324,28 +1347,8 @@ document.addEventListener('DOMContentLoaded', function () {
       autoStart: false   /* dormant until opener.js starts the palm loop: then the spin intro fades in */
     });
   }
-  if (!window.createParticlesBackground) return;
-  window.createParticlesBackground(document.getElementById('bg-wrap'), document.getElementById('bg'), {
-    particleColors: ["#fde68a", "#f59e0b", "#fef3c7"],
-    particleCount: 1060,
-    particleSpread: 12,
-    speed: 0.07,
-    particleBaseSize: 145,
-    glow: 1.15,
-    twinkle: 0.8,
-    moveParticlesOnHover: true,
-    hoverEffect: "attract",
-    shape: "sparkle",
-    sizeRandomness: 1.15,
-    depthOfField: 0.05,
-    drift: "forward",
-    driftSpeed: 0.15,
-    particleHoverFactor: 0.3,
-    hoverRadius: 100,
-    alphaParticles: true,
-    disableRotation: true
-  });
 });
+
 </script>
 <script>
 (function () {
