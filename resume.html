@@ -38,7 +38,7 @@
   *{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%;background:#000}
   body{
-    margin:0;background:var(--paper);color:var(--ink);
+    margin:0;background:var(--paper);color:var(--ink);padding-bottom:96px;
     font-family:var(--sans-mixed);font-size:17px;line-height:1.7;
     font-weight:400;letter-spacing:.002em;-webkit-font-smoothing:antialiased;
   }
@@ -104,36 +104,72 @@
     .contact > *:not(:last-child)::after{display:none}
   }
 
-  /* ── interest filter bar ─────────────────────────────── */
-  .lens{
-    margin:clamp(28px,4vw,38px) 0 0;padding:clamp(18px,2.4vw,24px) 0 clamp(16px,2vw,20px);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line-soft);
+  /* ── keywords line: what the current view covers ─────── */
+  .keys{
+    margin:clamp(12px,1.6vw,16px) 0 0;font-size:.76rem;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);
   }
-  .lens-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
-  .lens-head h2{
-    margin:0;font-family:var(--serif-mixed);font-weight:400;font-size:1.02rem;
-    letter-spacing:.02em;color:var(--ink);
+  .keys em{font-style:normal;color:var(--accent);margin-right:4px}
+
+  /* ── tailor & export dock (bottom of the window, never in the top block) ── */
+  .dock{
+    position:fixed;left:50%;bottom:clamp(12px,2.2vh,24px);transform:translateX(-50%);
+    z-index:60;width:min(860px,calc(100vw - 2*clamp(14px,3.6vw,28px)));
+    display:flex;flex-direction:column;gap:10px;pointer-events:none;
   }
-  .lens-head .lens-note{font-size:.8rem;color:var(--muted)}
+  .dock > *{pointer-events:auto}
+  .dock-sheet{
+    border:1px solid var(--line);border-radius:16px;background:#0d0a12;
+    padding:clamp(16px,2.2vw,22px) clamp(16px,2.4vw,24px);
+    box-shadow:0 28px 70px rgba(0,0,0,.62);
+  }
+  .dock-sheet[hidden]{display:none}
+  .dock-head{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+  .dock-head h2{
+    margin:0;font-family:var(--serif-mixed);font-weight:400;font-size:1rem;
+    letter-spacing:.02em;display:block;
+  }
+  .dock-head h2::after{display:none}
+  .dock-close{
+    font:inherit;font-size:1.1rem;line-height:1;width:36px;height:36px;border-radius:999px;
+    border:1px solid var(--line);background:none;color:var(--muted);cursor:pointer;flex:none;
+  }
+  .dock-close:hover{color:var(--ink);border-color:var(--accent)}
+  .dock-note{margin:8px 0 14px;font-size:.86rem;line-height:1.6;color:#a79fb5;max-width:62ch}
   .chips{display:flex;flex-wrap:wrap;gap:8px}
   .chip-btn{
-    font:inherit;font-size:.84rem;line-height:1;letter-spacing:.02em;
-    padding:9px 15px;border:1px solid var(--line);border-radius:999px;
+    font:inherit;font-size:.86rem;line-height:1;letter-spacing:.02em;
+    padding:11px 16px;border:1px solid var(--line);border-radius:999px;
     background:transparent;color:#d5cfdd;cursor:pointer;
     transition:background .2s,color .2s,border-color .2s;
   }
   .chip-btn:hover{border-color:var(--accent);color:var(--ink)}
   .chip-btn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#120b16}
   .chip-btn[aria-pressed="true"]:hover{background:#ffa6da}
-  .lens-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between;margin-top:14px;min-height:1.4em}
+  .dock-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:baseline;justify-content:space-between;margin-top:14px}
   .match-count{font-size:.82rem;color:var(--muted)}
   .match-count b{color:var(--accent);font-weight:600}
   .clear-btn{
-    font:inherit;font-size:.8rem;letter-spacing:.02em;padding:0;border:0;background:none;
+    font:inherit;font-size:.82rem;letter-spacing:.02em;padding:6px 0;border:0;background:none;
     color:var(--muted);cursor:pointer;border-bottom:1px solid var(--line);
   }
   .clear-btn:hover{color:var(--accent);border-color:var(--accent)}
   .clear-btn[hidden]{display:none}
+  .dock-export{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;padding-top:16px;
+    border-top:1px solid var(--line-soft);
+  }
+  .dock-export .btn{font-size:.83rem;padding:11px 16px}
+  .dock-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
+    padding:13px 20px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(12,10,16,.88);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    color:var(--ink);font:inherit;font-size:.86rem;letter-spacing:.04em;cursor:pointer;text-align:left;
+  }
+  .dock-bar:hover{border-color:var(--accent)}
+  .dock-bar .dock-title{font-family:var(--serif-mixed);font-size:.95rem;letter-spacing:.02em}
+  .dock-bar .dock-sub{color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  [hidden]{display:none!important}
 
   /* ── sections & entries ──────────────────────────────── */
   section{padding:clamp(30px,4.4vw,46px) 0 0}
@@ -145,9 +181,8 @@
   h2::after{content:'';flex:1;height:1px;background:var(--line)}
   p{margin:0 0 12px;color:#c9c2d1;text-wrap:pretty}
 
-  .job{padding:0 0 clamp(22px,2.8vw,30px);transition:opacity .25s}
+  .job{padding:0 0 clamp(22px,2.8vw,30px)}
   .job:last-child{padding-bottom:0}
-  .job.dim{opacity:.4}
   .job-head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline}
   .job-head h3{margin:0;font-family:var(--sans-mixed);font-size:1rem;font-weight:600}
   .job-head h3 .role{font-weight:500;color:var(--accent)}
@@ -161,22 +196,12 @@
   li{
     position:relative;padding-left:18px;margin-bottom:8px;
     font-size:.94rem;line-height:1.72;color:#c9c2d1;
-    transition:opacity .22s,color .22s,background .22s;
   }
   li::before{content:'';position:absolute;left:2px;top:.68em;width:5px;height:5px;background:var(--accent);border-radius:50%}
   li:last-child{margin-bottom:0}
-  li.off{opacity:.36}
-  li.on{color:var(--ink)}
-  li.on::before{box-shadow:0 0 0 3px rgba(255,143,208,.22)}
-  li.on{
-    margin-left:-12px;padding-left:30px;padding-right:12px;margin-right:-12px;
-    border-radius:3px;background:rgba(255,143,208,.07);
-  }
-  li.on::before{left:14px}
 
-  .proj{padding:0 0 clamp(18px,2.4vw,24px);transition:opacity .25s}
+  .proj{padding:0 0 clamp(18px,2.4vw,24px)}
   .proj:last-child{padding-bottom:0}
-  .proj.dim{opacity:.4}
   .proj h3{margin:0 0 6px;font-size:.98rem;font-weight:600}
   .proj h3 .role{font-weight:500;color:var(--accent)}
   .proj-date{color:var(--muted);font-size:.82rem;font-weight:400;margin-left:10px}
@@ -209,6 +234,26 @@
   footer{padding:clamp(26px,3.6vw,40px) 0 clamp(40px,5vw,64px);border-top:1px solid var(--line-soft);color:var(--muted);font-size:.83rem}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 
+  /* Phones: 44px targets, dock spans the width, export buttons two per row. */
+  @media (max-width:700px){
+    body{padding-bottom:96px}
+    header.top nav a{position:relative}
+    header.top nav a::after{content:'';position:absolute;left:-7px;right:-7px;top:-11px;bottom:-11px}
+    .lang{position:relative}
+    .lang button{position:relative}
+    .lang button::after{content:'';position:absolute;left:-1px;right:-1px;top:-9px;bottom:-9px}
+    .contact a{display:inline-block;padding:10px 0}
+    .back{padding:10px 0;border-bottom:0}
+    .dock{width:calc(100vw - 24px);bottom:10px}
+    .dock-sheet{padding:16px 16px 18px;max-height:calc(100vh - 110px);overflow:auto;-webkit-overflow-scrolling:touch}
+    .dock-close{width:44px;height:44px;font-size:1.25rem}
+    .chip-btn{padding:14px 17px}
+    .clear-btn{padding:11px 0}
+    .dock-export .btn{flex:1 1 calc(50% - 5px);justify-content:center;text-align:center;padding:13px 10px}
+    .dock-bar{padding:15px 18px;min-height:48px}
+    .dock-bar .dock-sub{max-width:52vw}
+  }
+
   @media (prefers-reduced-motion:reduce){
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
@@ -216,7 +261,9 @@
   @media print{
     :root{--paper:#fff;--ink:#111;--muted:#555;--accent:#111;--line:#bbb;--line-soft:#ddd}
     html,body{background:#fff;color:#111;font-size:11pt;line-height:1.45}
-    header.top nav,.lang,.lens,.actions,.back,.eyebrow::after{display:none!important}
+    body{padding-bottom:0}
+    header.top nav,.lang,.actions,.back,.eyebrow::after,.dock,.lead .hint{display:none!important}
+    .keys{color:#555!important}
     .wrap{max-width:none;padding:0}
     .sheet{max-width:none;padding:0}
     .job,.proj{opacity:1!important;break-inside:avoid}
@@ -254,8 +301,9 @@
   <h1 class="name"><span class="nm" data-en="Lareesa Hu" data-zh="胡宁沁">Lareesa Hu</span><span class="sub" data-en="Hu Ningqin · Hangzhou, China" data-zh="LAREESA HU · 中国 杭州">Hu Ningqin · Hangzhou, China</span></h1>
   <p class="tagline">
     <span data-en="Experience, in context." data-zh="同一份经历，换个角度看。">Experience, in context.</span>
-    <span class="second" data-en="One career. Different perspectives." data-zh="一段职业，几种视角。">One career. Different perspectives.</span>
+    <span class="second" id="tagline-second" data-en="One career. Different perspectives." data-zh="一段职业，几种视角。">One career. Different perspectives.</span>
   </p>
+  <p class="keys" id="keys" aria-live="polite">Strategy · Brand · Design · Development · AI · Growth · Video · Operations</p>
 
   <div class="contact">
     <span data-en="Mobile 15000480928" data-zh="手机 15000480928">Mobile 15000480928</span>
@@ -266,28 +314,7 @@
 
   <div class="lead">
     <p data-en="Fourteen years across strategy, brand, marketing and delivery — from Bulgari's high jewellery show and Discovery Asia's films to a robotics export platform and a set of live AI products I built myself. I work the business question, the human question and the technical detail together until they make sense as one thing." data-zh="做策略、品牌、营销和交付十四年。做过宝格丽高定珠宝年度大秀和 Discovery 亚洲的片子，也做过机器人出海平台，以及几款我自己用 AI 做出来、现在还在线的产品。商业判断、人的感受和技术细节，我习惯放在一起想到通为止。">Fourteen years across strategy, brand, marketing and delivery — from Bulgari's high jewellery show and Discovery Asia's films to a robotics export platform and a set of live AI products I built myself. I work the business question, the human question and the technical detail together until they make sense as one thing.</p>
-    <p class="hint" data-en="This is the whole record. Choose the interests you care about and the lines that match come forward. Nothing is hidden, and nothing is rewritten for the audience." data-zh="这是完整的记录。选你关心的方向，对得上的几行会浮到前面。内容不藏，也不为谁改写。">This is the whole record. Choose the interests you care about and the lines that match come forward. Nothing is hidden, and nothing is rewritten for the audience.</p>
-  </div>
-
-  <div class="lens" role="group" aria-labelledby="lens-title">
-    <div class="lens-head">
-      <h2 id="lens-title" data-en="Filter by your interest" data-zh="按你的兴趣筛选">Filter by your interest</h2>
-      <span class="lens-note" data-en="Pick one or more." data-zh="可以多选。">Pick one or more.</span>
-    </div>
-    <div class="chips" id="chips">
-      <button type="button" class="chip-btn" data-tag="strategy" aria-pressed="false"><span data-en="Strategy" data-zh="策略">Strategy</span></button>
-      <button type="button" class="chip-btn" data-tag="brand" aria-pressed="false"><span data-en="Brand" data-zh="品牌">Brand</span></button>
-      <button type="button" class="chip-btn" data-tag="design" aria-pressed="false"><span data-en="Design" data-zh="设计">Design</span></button>
-      <button type="button" class="chip-btn" data-tag="development" aria-pressed="false"><span data-en="Development" data-zh="开发">Development</span></button>
-      <button type="button" class="chip-btn" data-tag="ai" aria-pressed="false"><span data-en="AI" data-zh="AI">AI</span></button>
-      <button type="button" class="chip-btn" data-tag="growth" aria-pressed="false"><span data-en="Growth" data-zh="增长">Growth</span></button>
-      <button type="button" class="chip-btn" data-tag="video" aria-pressed="false"><span data-en="Video" data-zh="影像">Video</span></button>
-      <button type="button" class="chip-btn" data-tag="operations" aria-pressed="false"><span data-en="Operations" data-zh="运营">Operations</span></button>
-    </div>
-    <div class="lens-foot">
-      <span class="match-count" id="match-count" aria-live="polite">Full record · 30 lines</span>
-      <button type="button" class="clear-btn" id="clear" hidden data-en="Clear" data-zh="清除">Clear</button>
-    </div>
+    <p class="hint" data-en="This is the whole record. Hiring for a role, or writing an introduction? Open Tailor &amp; export at the bottom: pick what matters, and only those lines stay — on the page and in the file." data-zh="这是完整的记录。要投岗位，或者请人引荐？用页面底部的「定制与导出」：选你在意的方向，页面上只留对得上的行，导出的文件也是同一版。">This is the whole record. Hiring for a role, or writing an introduction? Open Tailor &amp; export at the bottom: pick what matters, and only those lines stay — on the page and in the file.</p>
   </div>
 
   <section>
@@ -429,17 +456,17 @@
   <section>
     <h2 data-en="Technical toolkit" data-zh="工具与技术">Technical toolkit</h2>
     <ul class="toolkit">
-      <li><b data-en="AI &amp; agents" data-zh="AI 与智能体">AI &amp; agents</b><span data-en="Multi-agent orchestration, long-running task pipelines, code generation and review, local-model memory, structured LLM output." data-zh="多智能体编排、长线任务流水线、代码生成与审查、本地大模型记忆、结构化 LLM 输出。">Multi-agent orchestration, long-running task pipelines, code generation and review, local-model memory, structured LLM output.</span></li>
-      <li><b data-en="Web &amp; product" data-zh="网站与产品">Web &amp; product</b><span data-en="Static and Node services, React interfaces, Supabase auth, Shopify, PayPal checkout, custom domains and TLS." data-zh="静态与 Node 服务、React 界面、Supabase 账号体系、Shopify、PayPal 结账、自有域名与 TLS。">Static and Node services, React interfaces, Supabase auth, Shopify, PayPal checkout, custom domains and TLS.</span></li>
-      <li><b data-en="Growth &amp; media" data-zh="增长与媒介">Growth &amp; media</b><span data-en="GA4 analytics, search and answer-engine structure, Meta, TikTok, Google and LinkedIn ad accounts, email outreach." data-zh="GA4 数据、面向搜索与 AI 问答引擎的结构、Meta / TikTok / Google / LinkedIn 广告账户、邮件触达。">GA4 analytics, search and answer-engine structure, Meta, TikTok, Google and LinkedIn ad accounts, email outreach.</span></li>
-      <li><b data-en="Design &amp; film" data-zh="设计与影像">Design &amp; film</b><span data-en="Brand and identity systems, editorial and web layout, motion graphics, short-form video editing and production." data-zh="品牌与识别系统、编辑与网页版式、动态图形、短视频剪辑与制片。">Brand and identity systems, editorial and web layout, motion graphics, short-form video editing and production.</span></li>
+      <li data-tags="ai,development"><b data-en="AI &amp; agents" data-zh="AI 与智能体">AI &amp; agents</b><span data-en="Multi-agent orchestration, long-running task pipelines, code generation and review, local-model memory, structured LLM output." data-zh="多智能体编排、长线任务流水线、代码生成与审查、本地大模型记忆、结构化 LLM 输出。">Multi-agent orchestration, long-running task pipelines, code generation and review, local-model memory, structured LLM output.</span></li>
+      <li data-tags="development,design"><b data-en="Web &amp; product" data-zh="网站与产品">Web &amp; product</b><span data-en="Static and Node services, React interfaces, Supabase auth, Shopify, PayPal checkout, custom domains and TLS." data-zh="静态与 Node 服务、React 界面、Supabase 账号体系、Shopify、PayPal 结账、自有域名与 TLS。">Static and Node services, React interfaces, Supabase auth, Shopify, PayPal checkout, custom domains and TLS.</span></li>
+      <li data-tags="growth,operations"><b data-en="Growth &amp; media" data-zh="增长与媒介">Growth &amp; media</b><span data-en="GA4 analytics, search and answer-engine structure, Meta, TikTok, Google and LinkedIn ad accounts, email outreach." data-zh="GA4 数据、面向搜索与 AI 问答引擎的结构、Meta / TikTok / Google / LinkedIn 广告账户、邮件触达。">GA4 analytics, search and answer-engine structure, Meta, TikTok, Google and LinkedIn ad accounts, email outreach.</span></li>
+      <li data-tags="brand,design,video"><b data-en="Design &amp; film" data-zh="设计与影像">Design &amp; film</b><span data-en="Brand and identity systems, editorial and web layout, motion graphics, short-form video editing and production." data-zh="品牌与识别系统、编辑与网页版式、动态图形、短视频剪辑与制片。">Brand and identity systems, editorial and web layout, motion graphics, short-form video editing and production.</span></li>
     </ul>
   </section>
 
   <div class="actions">
     <a class="btn primary" href="assets/Lareesa_Hu_Resume_EN.pdf" download data-en="Download PDF — English" data-zh="下载英文 PDF">Download PDF — English</a>
     <a class="btn" href="assets/Lareesa_Hu_Resume_CN.pdf" download data-en="Download PDF — 中文" data-zh="下载中文 PDF">Download PDF — 中文</a>
-    <button type="button" class="btn" id="print-btn" data-en="Print this page" data-zh="打印本页">Print this page</button>
+    <button type="button" class="btn" id="tailor-open" data-en="Tailor &amp; export" data-zh="定制与导出">Tailor &amp; export</button>
     <a class="back" href="./" data-en="← Back to the portfolio" data-zh="← 返回作品集">← Back to the portfolio</a>
   </div>
 
@@ -452,9 +479,44 @@
   </div>
 </footer>
 
+<div class="dock" id="dock">
+  <div class="dock-sheet" id="dock-panel" hidden role="dialog" aria-labelledby="dock-h">
+    <div class="dock-head">
+      <h2 id="dock-h" data-en="Tailor this profile" data-zh="按需要定制这一页">Tailor this profile</h2>
+      <button type="button" class="dock-close" id="dock-close" aria-label="Close">×</button>
+    </div>
+    <p class="dock-note" data-en="Pick the interests that matter to you. Lines that don't match are hidden on the page and left out of the export — the result is a clean file for a job application or an introduction." data-zh="选你关心的方向。对不上的行会从页面上隐藏，也不会写进导出文件——得到的是一份拿去投岗位或请人引荐的干净版本。">Pick the interests that matter to you. Lines that don't match are hidden on the page and left out of the export — the result is a clean file for a job application or an introduction.</p>
+    <div class="chips" id="chips">
+      <button type="button" class="chip-btn" data-tag="strategy" aria-pressed="false"><span data-en="Strategy" data-zh="策略">Strategy</span></button>
+      <button type="button" class="chip-btn" data-tag="brand" aria-pressed="false"><span data-en="Brand" data-zh="品牌">Brand</span></button>
+      <button type="button" class="chip-btn" data-tag="design" aria-pressed="false"><span data-en="Design" data-zh="设计">Design</span></button>
+      <button type="button" class="chip-btn" data-tag="development" aria-pressed="false"><span data-en="Development" data-zh="开发">Development</span></button>
+      <button type="button" class="chip-btn" data-tag="ai" aria-pressed="false"><span data-en="AI" data-zh="AI">AI</span></button>
+      <button type="button" class="chip-btn" data-tag="growth" aria-pressed="false"><span data-en="Growth" data-zh="增长">Growth</span></button>
+      <button type="button" class="chip-btn" data-tag="video" aria-pressed="false"><span data-en="Video" data-zh="影像">Video</span></button>
+      <button type="button" class="chip-btn" data-tag="operations" aria-pressed="false"><span data-en="Operations" data-zh="运营">Operations</span></button>
+    </div>
+    <div class="dock-foot">
+      <span class="match-count" id="match-count" aria-live="polite">Full record · 34 lines</span>
+      <button type="button" class="clear-btn" id="clear" hidden data-en="Clear filter" data-zh="取消筛选">Clear filter</button>
+    </div>
+    <div class="dock-export">
+      <button type="button" class="btn primary" id="exp-md" data-en="Download .md" data-zh="下载 .md">Download .md</button>
+      <button type="button" class="btn" id="exp-copy" data-en="Copy text" data-zh="复制文本">Copy text</button>
+      <button type="button" class="btn" id="exp-pdf" data-en="Print / Save PDF" data-zh="打印 / 存 PDF">Print / Save PDF</button>
+      <button type="button" class="btn" id="exp-link" data-en="Copy link" data-zh="复制链接">Copy link</button>
+    </div>
+  </div>
+  <button type="button" class="dock-bar" id="dock-toggle" aria-expanded="false" aria-controls="dock-panel">
+    <span class="dock-title" data-en="Tailor &amp; export" data-zh="定制与导出">Tailor &amp; export</span>
+    <span class="dock-sub" id="dock-state">Full record</span>
+  </button>
+</div>
+
 <script>
 (function () {
   var KEY = 'lareesa-portfolio-lang';
+  var TAGS = ['strategy', 'brand', 'design', 'development', 'ai', 'growth', 'video', 'operations'];
   var TITLE = {
     en: 'Lareesa Hu — Experience, in context | Master profile',
     zh: '胡宁沁 Lareesa Hu — 同一份经历，换个角度看 | 主档案'
@@ -468,90 +530,287 @@
     zh: { strategy: '策略', brand: '品牌', design: '设计', development: '开发', ai: 'AI', growth: '增长', video: '影像', operations: '运营' }
   };
   var curLang = 'en';
+  var active = [];
 
-  var chips = document.querySelectorAll('.chip-btn');
-  var items = document.querySelectorAll('li[data-tags]');
-  var groups = document.querySelectorAll('.job, .proj');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.chip-btn'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('li[data-tags]'));
+  var groups = Array.prototype.slice.call(document.querySelectorAll('.job, .proj'));
+  var blocks = Array.prototype.slice.call(document.querySelectorAll('section')).filter(function (s) {
+    return s.querySelector('li[data-tags]');
+  });
   var countEl = document.getElementById('match-count');
   var clearEl = document.getElementById('clear');
-  var active = [];
+  var keysEl = document.getElementById('keys');
+  var tagline2 = document.getElementById('tagline-second');
+  var dockState = document.getElementById('dock-state');
 
   function itemTags(el) {
     return (el.getAttribute('data-tags') || '').split(',').map(function (t) { return t.trim(); });
   }
+  function matches(tags) {
+    for (var i = 0; i < active.length; i++) if (tags.indexOf(active[i]) !== -1) return true;
+    return false;
+  }
+  function label(t) { return LABEL[curLang][t] || t; }
+  function anyVisible(list) {
+    for (var i = 0; i < list.length; i++) if (!list[i].hidden) return true;
+    return false;
+  }
 
+  /* Filter = hide. Non-matching lines, empty entries and empty sections are removed from the page. */
   function render() {
     var on = active.length > 0;
     var total = items.length;
-    var matchedTotal = 0;
+    var shown = 0;
+    var present = {};
 
-    for (var g = 0; g < groups.length; g++) {
-      var groupMatched = 0;
-      var list = groups[g].querySelectorAll('li[data-tags]');
-      for (var i = 0; i < list.length; i++) {
-        var tags = itemTags(list[i]);
-        var hit = !on;
-        if (on) {
-          for (var k = 0; k < active.length; k++) {
-            if (tags.indexOf(active[k]) !== -1) { hit = true; break; }
-          }
-        }
-        if (hit && on) groupMatched++;
-        list[i].classList.toggle('on', on && hit);
-        list[i].classList.toggle('off', on && !hit);
-        list[i].style.order = (on && hit) ? (i) : (100 + i);
-      }
-      matchedTotal += groupMatched;
-      groups[g].classList.toggle('dim', on && groupMatched === 0);
+    items.forEach(function (li) {
+      li.hidden = on && !matches(itemTags(li));
+    });
+    groups.forEach(function (g) {
+      g.hidden = on && !anyVisible(Array.prototype.slice.call(g.querySelectorAll('li[data-tags]')));
+    });
+    blocks.forEach(function (s) {
+      s.hidden = on && !anyVisible(Array.prototype.slice.call(s.querySelectorAll('li[data-tags]')));
+    });
+    items.forEach(function (li) {
+      if (li.hidden) return;
+      shown++;
+      itemTags(li).forEach(function (t) { present[t] = true; });
+    });
+
+    /* the top block's keywords follow what is actually on the page */
+    var names = TAGS.filter(function (t) { return present[t]; }).map(label);
+    keysEl.textContent = '';
+    if (on) {
+      var em = document.createElement('em');
+      em.textContent = curLang === 'zh' ? '这个版本' : 'In this view';
+      keysEl.appendChild(em);
     }
+    keysEl.appendChild(document.createTextNode((on ? ' ' : '') + names.join(' · ')));
 
-    if (!on) {
-      countEl.textContent = curLang === 'zh'
-        ? ('完整记录 · ' + total + ' 行')
-        : ('Full record · ' + total + ' lines');
-    } else if (matchedTotal === 0) {
-      countEl.textContent = curLang === 'zh'
-        ? '这几个方向放在一起还没有对得上的行，下面是完整记录。'
-        : 'No single line carries all of those yet — showing the full record.';
-    } else {
-      var names = active.map(function (t) { return LABEL[curLang][t] || t; }).join(' · ');
+    var activeNames = TAGS.filter(function (t) { return active.indexOf(t) !== -1; }).map(label);
+    if (on) {
+      var an = activeNames.join(curLang === 'zh' ? '、' : ' · ');
+      var pad = curLang === 'zh' && /^[A-Za-z0-9]/.test(an) ? ' ' : '';
+      tagline2.textContent = curLang === 'zh'
+        ? ('一段职业，按' + pad + an + (pad ? ' ' : '') + '来读。')
+        : ('One career, read through ' + an + '.');
       countEl.innerHTML = curLang === 'zh'
-        ? (total + ' 行里有 <b>' + matchedTotal + '</b> 行对得上：' + names)
-        : ('<b>' + matchedTotal + '</b> of ' + total + ' lines match ' + names);
+        ? ('留下 <b>' + shown + '</b> / ' + total + ' 行')
+        : ('<b>' + shown + '</b> of ' + total + ' lines kept');
+      dockState.textContent = curLang === 'zh'
+        ? (shown + ' 行 · ' + activeNames.join(' · '))
+        : (shown + ' lines · ' + activeNames.join(' · '));
+    } else {
+      tagline2.textContent = tagline2.getAttribute('data-' + curLang) || tagline2.getAttribute('data-en');
+      countEl.textContent = curLang === 'zh' ? ('完整记录 · ' + total + ' 行') : ('Full record · ' + total + ' lines');
+      dockState.textContent = curLang === 'zh' ? '完整记录' : 'Full record';
     }
     clearEl.hidden = !on;
+
+    document.title = on
+      ? (curLang === 'zh'
+        ? ('胡宁沁 Lareesa Hu — ' + activeNames.join('、') + ' | 主档案')
+        : ('Lareesa Hu — ' + activeNames.join(' · ') + ' | Master profile'))
+      : TITLE[curLang];
+    var md = document.querySelector('meta[name="description"]');
+    if (md) {
+      md.setAttribute('content', on
+        ? (curLang === 'zh'
+          ? ('胡宁沁 Lareesa Hu — 按' + activeNames.join('、') + '整理的定制档案。')
+          : ('Lareesa Hu — master profile tailored to ' + activeNames.join(', ') + '.'))
+        : DESC[curLang]);
+    }
+    syncURL();
   }
 
-  for (var c = 0; c < chips.length; c++) {
-    chips[c].addEventListener('click', function () {
-      var tag = this.getAttribute('data-tag');
-      var idx = active.indexOf(tag);
-      if (idx === -1) { active.push(tag); this.setAttribute('aria-pressed', 'true'); }
-      else { active.splice(idx, 1); this.setAttribute('aria-pressed', 'false'); }
-      render();
+  function query() {
+    var p = [];
+    if (active.length) p.push('focus=' + active.join(','));
+    if (curLang === 'zh') p.push('lang=zh');
+    return p.length ? '?' + p.join('&') : '';
+  }
+  function syncURL() {
+    try { history.replaceState(null, '', location.pathname + query() + location.hash); } catch (e) {}
+  }
+
+  function setPressed() {
+    chips.forEach(function (b) {
+      b.setAttribute('aria-pressed', active.indexOf(b.getAttribute('data-tag')) !== -1 ? 'true' : 'false');
     });
   }
 
+  chips.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var tag = b.getAttribute('data-tag');
+      var idx = active.indexOf(tag);
+      if (idx === -1) active.push(tag); else active.splice(idx, 1);
+      active = TAGS.filter(function (t) { return active.indexOf(t) !== -1; });
+      setPressed();
+      render();
+    });
+  });
+
   function clearAll() {
     active = [];
-    for (var c = 0; c < chips.length; c++) chips[c].setAttribute('aria-pressed', 'false');
+    setPressed();
     render();
   }
   clearEl.addEventListener('click', clearAll);
-  document.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && active.length) clearAll();
+
+  /* dock */
+  var panel = document.getElementById('dock-panel');
+  var toggle = document.getElementById('dock-toggle');
+  function setPanel(open) {
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  toggle.addEventListener('click', function () { setPanel(panel.hidden); });
+  document.getElementById('dock-close').addEventListener('click', function () { setPanel(false); });
+  document.getElementById('tailor-open').addEventListener('click', function () { setPanel(true); });
+  document.addEventListener('click', function (e) {
+    if (!panel.hidden && !document.getElementById('dock').contains(e.target)) setPanel(false);
   });
 
-  var printBtn = document.getElementById('print-btn');
-  if (printBtn) printBtn.addEventListener('click', function () { window.print(); });
+  /* print / save as PDF: whatever the filter leaves on the page is what prints */
+  document.getElementById('exp-pdf').addEventListener('click', function () { window.print(); });
+
+  /* export: the same cut as the page, as clean Markdown */
+  function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+  function exportMarkdown() {
+    var zh = curLang === 'zh';
+    var L = [];
+    var h1 = clean(document.querySelector('.nm').textContent);
+    var eyebrow = clean(document.querySelector('.eyebrow').textContent);
+    var activeNames = TAGS.filter(function (t) { return active.indexOf(t) !== -1; }).map(label);
+    L.push('# ' + h1 + ' — ' + eyebrow + (active.length ? (zh ? '（' + activeNames.join('、') + '）' : ' (' + activeNames.join(' · ') + ')') : ''));
+    L.push('');
+    L.push('> ' + clean(document.querySelector('.tagline span:not(.second)').textContent) + ' ' + clean(tagline2.textContent));
+    L.push('');
+    var contact = Array.prototype.slice.call(document.querySelectorAll('.contact > *')).map(function (e) { return clean(e.textContent); });
+    L.push(contact.join(' · '));
+    L.push('');
+    L.push(clean(document.querySelector('.lead p:not(.hint)').textContent));
+    L.push('');
+    var names = TAGS.filter(function (t) {
+      return items.some(function (li) { return !li.hidden && itemTags(li).indexOf(t) !== -1; });
+    }).map(label);
+    L.push('**' + (zh ? '关键词' : 'Keywords') + ':** ' + names.join(' · '));
+    L.push('');
+
+    blocks.forEach(function (s) {
+      if (s.hidden) return;
+      L.push('## ' + clean(s.querySelector('h2').textContent));
+      L.push('');
+      Array.prototype.forEach.call(s.children, function (ch) {
+        if (ch.hidden || ch.tagName === 'H2') return;
+        if (ch.matches('.job, .proj')) {
+          var h3 = ch.querySelector('h3');
+          var clone = h3.cloneNode(true);
+          Array.prototype.forEach.call(clone.querySelectorAll('.role, .ctx, .proj-date'), function (n) { n.remove(); });
+          var org = clean(clone.textContent);
+          var roleEl = h3.querySelector('.role');
+          var ctxEl = h3.querySelector('.ctx');
+          var dateEl = ch.querySelector('.job-date, .proj-date');
+          var role = roleEl ? clean(roleEl.textContent).replace(/^[｜|]\s*/, '') : '';
+          var ctx = ctxEl ? clean(ctxEl.textContent) : '';
+          var date = dateEl ? clean(dateEl.textContent) : '';
+          L.push('### ' + org + (role ? ' — ' + role : '') + (ctx ? ' (' + ctx + ')' : '') + (date ? ' · ' + date : ''));
+          L.push('');
+          var desc = ch.querySelector('.job-desc');
+          if (desc) { L.push(clean(desc.textContent)); L.push(''); }
+          Array.prototype.forEach.call(ch.querySelectorAll('li[data-tags]'), function (li) {
+            if (!li.hidden) L.push('- ' + clean(li.textContent));
+          });
+          L.push('');
+        } else if (ch.matches('.edu')) {
+          var b = ch.querySelector('b');
+          var sp = ch.querySelector('div:not(.edu-date) span');
+          var d = ch.querySelector('.edu-date');
+          L.push('- ' + clean(b ? b.textContent : '') + (sp ? ' — ' + clean(sp.textContent).replace(/^[｜|]\s*/, '') : '') + (d ? ' · ' + clean(d.textContent) : ''));
+          L.push('');
+        } else if (ch.matches('.toolkit')) {
+          Array.prototype.forEach.call(ch.querySelectorAll('li'), function (li) {
+            if (li.hidden) return;
+            var kb = li.querySelector('b');
+            var ks = li.querySelector('span');
+            L.push('- **' + clean(kb ? kb.textContent : '') + '**: ' + clean(ks ? ks.textContent : ''));
+          });
+          L.push('');
+        }
+      });
+    });
+
+    L.push('---');
+    L.push((zh ? '来源：' : 'Source: ') + 'https://lareesahu.github.io/lareesa-hu/resume.html' + query());
+    return L.join('\n').replace(/\n{3,}/g, '\n\n').trim() + '\n';
+  }
+
+  function exportName() {
+    return 'Lareesa-Hu-profile' + (active.length ? '-' + active.join('-') : '') + (curLang === 'zh' ? '-zh' : '-en') + '.md';
+  }
+  function flash(btn, msg) {
+    if (btn._t) clearTimeout(btn._t);
+    btn.textContent = msg;
+    btn._t = setTimeout(function () {
+      btn.innerHTML = btn.getAttribute('data-' + curLang) || btn.textContent;
+    }, 1800);
+  }
+  function copyText(txt) {
+    if (navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(txt);
+    return new Promise(function (res, rej) {
+      var ta = document.createElement('textarea');
+      ta.value = txt;
+      ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); res(); } catch (e) { rej(e); }
+      ta.remove();
+    });
+  }
+
+  document.getElementById('exp-md').addEventListener('click', function () {
+    var btn = this;
+    var blob = new Blob([exportMarkdown()], { type: 'text/markdown;charset=utf-8' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = exportName();
+    a.rel = 'noopener';
+    a.addEventListener('click', function (ev) { ev.stopPropagation(); });
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+    flash(btn, curLang === 'zh' ? '已下载' : 'Downloaded');
+  });
+  document.getElementById('exp-copy').addEventListener('click', function () {
+    var btn = this;
+    copyText(exportMarkdown()).then(function () {
+      flash(btn, curLang === 'zh' ? '已复制' : 'Copied');
+    }).catch(function () {
+      flash(btn, curLang === 'zh' ? '复制失败' : 'Copy failed');
+    });
+  });
+  document.getElementById('exp-link').addEventListener('click', function () {
+    var btn = this;
+    var url = location.origin + location.pathname + query();
+    copyText(url).then(function () {
+      flash(btn, curLang === 'zh' ? '链接已复制' : 'Link copied');
+    }).catch(function () {
+      flash(btn, curLang === 'zh' ? '复制失败' : 'Copy failed');
+    });
+  });
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (!panel.hidden) { setPanel(false); return; }
+    if (active.length) clearAll();
+  });
 
   function apply(lang) {
     if (lang !== 'zh') lang = 'en';
     curLang = lang;
     document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-    document.title = TITLE[lang];
-    var md = document.querySelector('meta[name="description"]');
-    if (md) md.setAttribute('content', DESC[lang]);
     var nodes = document.querySelectorAll('[data-en]');
     for (var i = 0; i < nodes.length; i++) {
       var v = nodes[i].getAttribute('data-' + lang);
@@ -589,9 +848,17 @@
     } catch (e) {}
     return 'en';
   }
+
+  /* a tailored view is a link: ?focus=ai,design&lang=zh applies on load */
+  var params = new URLSearchParams(location.search);
+  var focus = (params.get('focus') || '').split(',').map(function (t) { return t.trim().toLowerCase(); });
+  active = TAGS.filter(function (t) { return focus.indexOf(t) !== -1; });
+  setPressed();
+  var urlLang = (params.get('lang') || '').toLowerCase();
   var saved = null;
   try { saved = localStorage.getItem(KEY); } catch (e) {}
-  apply(saved || systemPrefers());
+  var startLang = (urlLang === 'zh' || urlLang === 'en') ? urlLang : (saved || systemPrefers());
+  apply(startLang);
 })();
 </script>
 
