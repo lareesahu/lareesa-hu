@@ -592,9 +592,10 @@
     var activeNames = TAGS.filter(function (t) { return active.indexOf(t) !== -1; }).map(label);
     if (on) {
       var an = activeNames.join(curLang === 'zh' ? '、' : ' · ');
-      var pad = curLang === 'zh' && /^[A-Za-z0-9]/.test(an) ? ' ' : '';
+      var pad = curLang === 'zh' ? (/^[A-Za-z0-9]/.test(an) ? ' ' : '') : '';
+      var padE = curLang === 'zh' ? (/[A-Za-z0-9]$/.test(an) ? ' ' : '') : '';
       tagline2.textContent = curLang === 'zh'
-        ? ('一段职业，按' + pad + an + (pad ? ' ' : '') + '来读。')
+        ? ('一段职业，按' + pad + an + padE + '来读。')
         : ('One career, read through ' + an + '.');
       countEl.innerHTML = curLang === 'zh'
         ? ('留下 <b>' + shown + '</b> / ' + total + ' 行')
