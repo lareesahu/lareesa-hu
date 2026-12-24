@@ -160,6 +160,7 @@
     border-top:1px solid var(--line-soft);
   }
   .dock-export .btn{font-size:.83rem;padding:11px 16px}
+  .dock-tip{flex:1 0 100%;margin:2px 0 0;font-size:.76rem;line-height:1.5;color:#8f86a0}
   .dock-bar{
     display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;
     padding:13px 20px;border:1px solid var(--line);border-radius:999px;
@@ -258,21 +259,64 @@
     *,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   }
 
+  /* Print / Save as PDF: white paper, her burgundy accent (#8b1a4a) — the same designed
+     language as the static résumé PDFs, applied to whatever the filter leaves on the page. */
+  @page{size:A4;margin:15mm 14mm 14mm}
   @media print{
-    :root{--paper:#fff;--ink:#111;--muted:#555;--accent:#111;--line:#bbb;--line-soft:#ddd}
-    html,body{background:#fff;color:#111;font-size:11pt;line-height:1.45}
-    body{padding-bottom:0}
-    header.top nav,.lang,.actions,.back,.eyebrow::after,.dock,.lead .hint{display:none!important}
-    .keys{color:#555!important}
-    .wrap{max-width:none;padding:0}
-    .sheet{max-width:none;padding:0}
-    .job,.proj{opacity:1!important;break-inside:avoid}
-    p,.job-desc,.lead p,.lead .hint,.proj p,.toolkit li,.contact,.job-date,.proj-date,.edu-date,li{color:#111!important}
-    li{opacity:1!important;background:none!important;margin:0!important;padding-left:16px!important}
-    .ctx{border-color:#888!important;color:#333!important}
-    li::before{background:#111;left:2px}
-    a{text-decoration:none}
-    footer{border-top:1px solid #bbb}
+    :root{--paper:#fff;--ink:#1f1f1f;--muted:#555;--accent:#8b1a4a;--line:#ddd;--line-soft:#e6e6e6}
+    html,body{
+      background:#fff!important;color:#1f1f1f!important;
+      -webkit-print-color-adjust:exact;print-color-adjust:exact;
+    }
+    body{padding-bottom:0;font-size:9.4pt;line-height:1.5}
+    header.top,hr.rule,.actions,.back,.dock,.lead .hint,footer,.eyebrow::after{display:none!important}
+    .wrap,.sheet{max-width:none;margin:0;padding:0}
+
+    .eyebrow{margin:0 0 5pt;font-size:7.2pt;letter-spacing:.28em;color:#8b1a4a}
+    .name{font-size:25pt;font-weight:600;line-height:1.04;letter-spacing:.01em;color:#8b1a4a}
+    .name .sub{margin-top:6pt;font-size:7.4pt;letter-spacing:.24em;color:#555}
+    .tagline{margin:12pt 0 0;font-size:12pt;font-weight:400;line-height:1.35;color:#1f1f1f}
+    .tagline .second{margin-top:3pt;font-size:9.6pt;color:#8b1a4a}
+    .keys{margin:8pt 0 0;font-size:7pt;letter-spacing:.16em;color:#555;text-transform:uppercase}
+    .keys em{color:#8b1a4a}
+    .contact{
+      margin:10pt 0 0;padding-bottom:10pt;border-bottom:1.2pt solid #1f1f1f;
+      font-size:8.4pt;color:#555;
+    }
+    .contact > *:not(:last-child)::after{color:#b98da0}
+    .lead{margin:11pt 0 0;max-width:none}
+    .lead p{font-size:9.4pt;line-height:1.62;color:#1f1f1f;margin:0 0 7pt}
+
+    section{padding:17pt 0 0}
+    h2{
+      display:block;margin:0 0 9pt;padding-bottom:4pt;border-bottom:1px solid #ddd;
+      font-size:9pt;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#8b1a4a;
+      break-after:avoid;
+    }
+    h2::after{display:none}
+
+    .job{padding:0 0 13pt;break-inside:avoid}
+    .proj{padding:0 0 11pt;break-inside:avoid}
+    .job-head{break-after:avoid}
+    .job-head h3,.proj h3{font-size:10.6pt;font-weight:600;color:#1f1f1f}
+    .job-head h3 .role,.proj h3 .role{color:#8b1a4a;font-weight:600}
+    .ctx{
+      margin-left:7pt;padding:1pt 5pt;border:0.6pt solid #cfa9bb;border-radius:2pt;
+      font-size:6.4pt;letter-spacing:.14em;text-transform:uppercase;color:#8b1a4a;background:none;
+    }
+    .job-date,.proj-date{margin-left:0;font-size:8.2pt;color:#555;font-weight:400}
+    .job-desc{margin:4pt 0 6pt;font-size:8.8pt;line-height:1.55;color:#555}
+    li{font-size:8.8pt;line-height:1.52;color:#1f1f1f;padding-left:13pt;margin-bottom:3.6pt;break-inside:avoid}
+    li::before{left:1pt;top:.5em;width:4pt;height:4pt;background:#8b1a4a}
+    li:last-child{margin-bottom:0}
+
+    .edu{gap:3pt 14pt;font-size:9.2pt}
+    .edu b{font-weight:600;color:#1f1f1f}
+    .edu .edu-date{font-size:8.4pt;color:#555}
+    .toolkit{grid-template-columns:1fr 1fr;gap:9pt 22pt}
+    .toolkit li{font-size:8.6pt;color:#1f1f1f;break-inside:avoid}
+    .toolkit li b{margin-bottom:1.5pt;font-size:7pt;letter-spacing:.16em;color:#8b1a4a}
+    a{text-decoration:none;color:inherit}
   }
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Lareesa Hu","alternateName":"胡宁沁","url":"https://lareesahu.github.io/lareesa-hu/resume.html","jobTitle":"Partner & CMO, Robotist · Founder & CEO, Pulse Branding","sameAs":["https://github.com/lareesahu","https://pulse-branding.com/"]}}</script>
@@ -505,6 +549,7 @@
       <button type="button" class="btn" id="exp-copy" data-en="Copy text" data-zh="复制文本">Copy text</button>
       <button type="button" class="btn" id="exp-pdf" data-en="Print / Save PDF" data-zh="打印 / 存 PDF">Print / Save PDF</button>
       <button type="button" class="btn" id="exp-link" data-en="Copy link" data-zh="复制链接">Copy link</button>
+      <p class="dock-tip" data-en="Saving as PDF: keep paper A4 and margins Default, and untick &ldquo;Headers and footers&rdquo;." data-zh="存 PDF 时：纸张选 A4，边距保持「默认」，取消勾选「页眉和页脚」。">Saving as PDF: keep paper A4 and margins Default, and untick &ldquo;Headers and footers&rdquo;.</p>
     </div>
   </div>
   <button type="button" class="dock-bar" id="dock-toggle" aria-expanded="false" aria-controls="dock-panel">
